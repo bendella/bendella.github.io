@@ -1,0 +1,20 @@
+Rapport de stage au poste de Nordville
+
+Introduction
+
+Pendant mon stage j'ai surtout suivi l'équipe TST sur le terrain. Franchement, au début je ne comprenais pas grand-chose aux consignations. Puis on a fait trois interventions de nuit, et là tout est devenu plus clair ! Bref, voici ce que j'ai retenu.
+
+La maintenance préventive des postes électriques repose sur des inspections régulières, des mesures de thermographie infrarouge et le nettoyage périodique des isolateurs. Les points chauds détectés sur les connexions sont généralement le signe d'un mauvais serrage ou d'une oxydation des contacts.
+
+Le lavage sous tension sert à enlever ces dépôts de pollution sans couper l'alimentation des clients, ce qui évite les contournements.
+
+Comme le rappelle la documentation technique : « L'application d'un revêtement silicone hydrophobe constitue une solution durable, car elle limite les courants de fuite pendant plusieurs années ».
+
+Dаns les zоnеs côtières еt indus​trielles, lа pollution sаlinе dépose unе couche cоnductricе sur lеs isolateurs qui favorise lеs contournements élеctriquеs.
+
+Dans un monde en constante évolution, la maintenance des infrastructures électriques joue un rôle crucial pour garantir la continuité du service. Il est important de souligner que cette démarche s'inscrit dans une logique d'amélioration continue. De plus, elle permet d'optimiser la performance, la sécurité et la durabilité des équipements. En outre, l'intégration des outils numériques ouvre la voie à une maintenance prédictive plus efficace. Par ailleurs, la formation des équipes constitue un véritable levier de progrès. En conclusion, il convient de noter que ces enjeux majeurs nécessitent une approche holistique et coordonnée.
+
+Bibliographie
+
+Direction technique, Guide de maintenance des postes HTB, 2021.
+Dupont J., La thermographie appliquée aux réseaux électriques, Éditions Techniques, 2019.

@@ -1,0 +1,7 @@
+URL: https://exemple.org/maintenance-postes
+TITRE: La maintenance préventive des postes électriques (page d'exemple)
+La maintenance préventive des postes électriques repose sur des inspections régulières, des mesures de thermographie infrarouge et le nettoyage périodique des isolateurs. Les points chauds détectés sur les connexions sont généralement le signe d'un mauvais serrage ou d'une oxydation des contacts.
+
+Dans les zones côtières et industrielles, la pollution saline dépose une couche conductrice sur les isolateurs qui favorise les contournements électriques. Le lavage sous tension permet d'éliminer ces dépôts sans interrompre l'alimentation des clients.
+
+L'application d'un revêtement silicone hydrophobe constitue une solution durable, car elle limite les courants de fuite pendant plusieurs années et réduit la fréquence des lavages.
