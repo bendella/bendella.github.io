@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <script src="/assets/theme-init.js?v=20261205r10"></script>
+  <script src="/assets/theme-init.js?v=20261205r11"></script>
   <title data-suffix=" — 免费 AI 与抄袭检测工具">Alinéa — 免费 AI 与抄袭检测工具</title>
   <meta name="description" content="免费 AI 与抄袭检测工具，无需注册：AI 生成文本的迹象、与您的来源的相似之处、隐藏字符。分析始终在您的浏览器中进行。">
   <meta name="google-adsense-account" content="ca-pub-7755631380768066">
@@ -30,7 +30,7 @@
   <link rel="apple-touch-icon" href="/assets/apple-touch.png">
   <link rel="preload" href="/assets/fonts/fraunces-600.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/figtree-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/site.css?v=20261205r10">
+  <link rel="stylesheet" href="/assets/site.css?v=20261205r11">
   <link rel="prefetch" href="/zh/detecteur/">
   <script type="application/ld+json">
   {
@@ -46,6 +46,70 @@
     "description": "在浏览器中运行的免费 AI 与抄袭检测工具：AI 生成文本的迹象、与您的来源的相似之处、被篡改的文本，以及为清晰而改写。",
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
     "isAccessibleForFree": true
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Est-ce Compilatio ou Turnitin ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Non. La démarche s’inspire de ce que ces outils publient : passages localisés, citations retirées du taux, textes altérés. Il n’y a ici ni base documentaire institutionnelle, ni modèle d’IA entraîné sur des milliers de copies. Un score est un indice à interpréter."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Mon texte est-il envoyé quelque part ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "L’analyse elle-même non. Deux actions, que vous déclenchez, sortent de la page : la recherche web (des fragments) et la réécriture par un modèle (le brouillon, vers le service dont vous donnez l’adresse). Le détail est dans la politique de confidentialité."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "La réécriture sert-elle à passer un détecteur ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Non. Elle rend le style plus clair et plus concret. Une consigne qui demande de rendre un texte indétectable ou de contourner un logiciel de vérification est refusée. Citer une source reste nécessaire quand l’idée ou les mots viennent de quelqu’un d’autre."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Pourquoi le score d’IA peut-il se tromper ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Il repose sur des habitudes de style. Un texte généré sobrement peut ne rien déclencher. Un texte humain très normé, administratif ou scolaire, peut être signalé à tort. En dessous de 50 mots hors bibliographie, le pourcentage n’est pas calculé. Vous pouvez classer chaque passage vous-même."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "À quoi sert la recherche web ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Sans source déposée, le taux de similitudes reste à zéro. La recherche propose des fragments distinctifs, lit quelques pages, et ne compte une adresse que si la phrase y est vraiment. Un lien sans la phrase reste une piste écartée. Sans le service, l’analyse locale et les liens Google à ouvrir à la main continuent de fonctionner."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Faut-il créer un compte ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Non. Rien n’est inscrit sur un serveur de l’outil. Le thème et le choix de lancer la recherche web après l’analyse restent dans ce navigateur."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Comment la page est-elle financée ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Par de la publicité, si vous l’acceptez. Tant que les annonces Google ne s’affichent pas, un encart maison prend la place. Le refus des cookies n’empêche pas d’utiliser l’outil."
+        }
+      }
+    ]
   }
   </script>
   <!--langues-tete-->
@@ -71,6 +135,7 @@
       </a>
       <nav aria-label="导航">
         <a href="/zh/detecteur/">工具</a>
+        <a href="/guides/">指南（法语）</a>
         <a href="#demarche">工作方式</a>
         <a href="#questions">常见问题</a>
         <a href="/zh/confidentialite.html">隐私</a>
@@ -85,7 +150,8 @@
     <div class="cadre">
       <section class="hero">
         <div class="hero-texte">
-          <h1><span class="surtitre h1-mot">免费 AI 与抄袭检测工具</span> 对 <em>同一</em> 文本的四种解读。</h1>
+          <h1>免费 AI 与抄袭检测工具</h1>
+          <p class="hero-affiche">对 <em>同一</em> 文本的四种解读。</p>
           <p class="lede">自动写作的迹象、与您的来源的相似之处、伪装字符，以及为清晰而改写。计算始终在您的设备上进行。</p>
           <div class="hero-actions">
             <a class="bouton" href="/zh/detecteur/">打开工具</a>
@@ -178,7 +244,7 @@
           </li>
           <li>
             <strong>调整文风</strong>
-            <p>清晰度建议逐条应用。只有当您粘贴密钥并亲自发起请求时，才会调用语言模型。</p>
+            <p>清晰度建议在页面内逐条应用。不会为了改写文风而发送任何内容。</p>
           </li>
         </ol>
       </section>
@@ -216,15 +282,23 @@
             <p id="titre-prive">文本不会离开本页。</p>
           </blockquote>
           <div>
-            <h2>三个例外，全部由您决定。</h2>
+            <h2>两个例外，均为可选。</h2>
             <ul class="exceptions">
-              <li><strong>网络搜索。</strong> 如果您启动它，几个有辨识度的片段会被发送到指定服务——默认是 <span class="url">https://bendella-github-io.vercel.app/api/recherche</span>。不会上传整篇文档。</li>
-              <li><strong>语言模型。</strong> 如果您请求改写，草稿会连同您的密钥发送到您填写的地址。点击之前不会发送任何内容。</li>
+              <li><strong>网络搜索。</strong> 如果您启动它，少量有代表性的片段会发送到一个读取网页的独立服务。整篇文档不会被上传。</li>
               <li><strong>广告。</strong> Google 脚本只有在您同意后才会加载。否则，页面只显示我们自己的广告位，不使用第三方 Cookie。</li>
             </ul>
             <a class="bouton secondaire" href="/zh/confidentialite.html">阅读隐私政策</a>
           </div>
         </div>
+      </section>
+
+      <section class="section" id="guides" aria-labelledby="titre-guides">
+        <div class="section-entete">
+          <p class="surtitre">指南（法语）</p>
+          <h2 id="titre-guides">下结论之前请先阅读</h2>
+          <p>六篇文章，帮助您理解自动写作指标、相似率、隐藏字符、引文或需要澄清的句子。</p>
+        </div>
+        <p><a class="bouton secondaire" href="/guides/">全部指南</a></p>
       </section>
 
       <section class="section questions" id="questions" aria-labelledby="titre-questions">
@@ -254,7 +328,7 @@
         </details>
         <details class="question">
           <summary>需要注册账号吗？</summary>
-          <p>不需要。工具的服务器上不会记录任何内容。主题、搜索服务地址，以及（如果您勾选）模型密钥，都保存在本浏览器中。</p>
+          <p>不会。工具的服务器上不记录任何内容。主题以及分析后是否运行网络搜索的选择，都只保存在此浏览器中。</p>
         </details>
         <details class="question">
           <summary>本页如何维持运营？</summary>
@@ -283,6 +357,7 @@
         </div>
         <nav aria-label="页脚">
           <a href="/zh/detecteur/">工具</a>
+          <a href="/guides/">指南（法语）</a>
           <a href="/zh/confidentialite.html">隐私</a>
           <a href="/zh/mentions-legales.html">法律声明</a>
           <a href="/zh/contact.html">联系</a>
@@ -295,8 +370,8 @@
       <p class="pied-fin">© <span class="js-marque">Alinéa</span> · 托管于 GitHub Pages · PDF 读取：PDF.js、Mozilla、Apache 2.0</p>
     </div>
   </footer>
-  <script src="/assets/i18n/zh.js?v=20261205r10"></script>
-  <script src="/assets/config.js?v=20261205r10"></script>
-  <script src="/assets/site.js?v=20261205r10"></script>
+  <script src="/assets/i18n/zh.js?v=20261205r11"></script>
+  <script src="/assets/config.js?v=20261205r11"></script>
+  <script src="/assets/site.js?v=20261205r11"></script>
 </body>
 </html>

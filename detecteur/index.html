@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <script src="../assets/theme-init.js?v=20261205r10"></script>
+  <script src="../assets/theme-init.js?v=20261205r11"></script>
   <title data-suffix=" — Analyser un texte : détecteur d’IA et de plagiat">Alinéa — Analyser un texte : détecteur d’IA et de plagiat</title>
   <meta name="description" content="Détecteur d’IA et de plagiat gratuit : collez un texte ou déposez un .docx ou un PDF. Indice de texte généré par IA, similitudes, caractères cachés, sans inscription.">
   <meta name="google-adsense-account" content="ca-pub-7755631380768066">
@@ -28,8 +28,24 @@
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="../assets/apple-touch.png">
-  <link rel="stylesheet" href="../assets/site.css?v=20261205r10">
-  <link rel="stylesheet" href="styles.css?v=20261205r10">
+  <link rel="stylesheet" href="../assets/site.css?v=20261205r11">
+  <link rel="stylesheet" href="styles.css?v=20261205r11">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Alinéa",
+    "url": "https://detecteuriaplagiat.com/detecteur/",
+    "inLanguage": "fr",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Web",
+    "browserRequirements": "Requires JavaScript",
+    "alternateName": "Détecteur d’IA et de plagiat",
+    "description": "Détecteur d’IA et de plagiat gratuit : collez un texte ou déposez un fichier. Indice de texte généré par IA, similitudes, caractères cachés et réécriture pour la clarté, dans le navigateur.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+    "isAccessibleForFree": true
+  }
+  </script>
   <!--langues-tete-->
   <link rel="alternate" hreflang="fr" href="https://detecteuriaplagiat.com/detecteur/">
   <link rel="alternate" hreflang="en" href="https://detecteuriaplagiat.com/en/detecteur/">
@@ -54,6 +70,7 @@
       <nav aria-label="Navigation">
         <a href="../">Accueil</a>
         <a href="./" aria-current="page">L’outil</a>
+        <a href="../guides/">Guides</a>
         <a href="../confidentialite.html">Confidentialité</a>
         <a href="../contact.html">Contact</a>
       </nav>
@@ -103,8 +120,10 @@
             <summary>Recherche web automatique</summary>
             <p>Un petit service, à part, cherche les fragments distinctifs et lit le texte des pages. Une page ne compte dans le taux que si la phrase y figure vraiment. Sans ce service, ou s’il ne répond pas, l’analyse locale et les liens Google restent entiers.</p>
             <label for="recherche-auto"><input id="recherche-auto" type="checkbox"> Lancer cette recherche après l’analyse</label>
-            <label for="recherche-url">Adresse du service</label>
-            <input id="recherche-url" type="url" inputmode="url" autocomplete="off" spellcheck="false">
+            <div id="recherche-adresse" hidden>
+              <label for="recherche-url">Adresse du service</label>
+              <input id="recherche-url" type="url" inputmode="url" autocomplete="off" spellcheck="false">
+            </div>
             <div class="actions">
               <button type="button" id="recherche-lancer">Chercher sur le web</button>
             </div>
@@ -127,33 +146,35 @@
             <button type="button" class="secondaire" id="actualiser-suggestions">Actualiser les suggestions</button>
           </div>
           <div id="suggestions"></div>
-          <details>
-            <summary>Réécrire avec un modèle de langage (facultatif)</summary>
-            <p>La clé reste dans ce navigateur. Le texte n’est envoyé qu’au service dont vous indiquez l’adresse, et seulement quand vous lancez la réécriture. Beaucoup de fournisseurs bloquent l’appel direct depuis une page&nbsp;: un service qui autorise le navigateur (par exemple OpenRouter) ou un relais à vous fonctionnent. Les autres échouent sans que la clé quitte cette page vers un autre destinataire que l’adresse saisie.</p>
-            <label for="llm-fournisseur">Service</label>
-            <select id="llm-fournisseur">
-              <option value="openrouter">OpenRouter (appels souvent acceptés depuis le navigateur)</option>
-              <option value="openai">OpenAI</option>
-              <option value="mistral">Mistral</option>
-              <option value="groq">Groq</option>
-              <option value="autre">Adresse compatible (OpenAI)</option>
-            </select>
-            <label for="llm-base">Adresse de l’API</label>
-            <input id="llm-base" type="url" inputmode="url" autocomplete="off" spellcheck="false" value="https://openrouter.ai/api/v1">
-            <label for="llm-modele">Modèle</label>
-            <input id="llm-modele" type="text" autocomplete="off" value="openai/gpt-4o-mini">
-            <label for="llm-cle">Clé API</label>
-            <input id="llm-cle" type="password" autocomplete="off" spellcheck="false">
-            <label for="llm-memo"><input id="llm-memo" type="checkbox"> Mémoriser la clé sur cet appareil (localStorage). Effacez-la sur un ordinateur partagé.</label>
-            <label for="llm-consigne">Consigne de style (facultatif)</label>
-            <textarea id="llm-consigne" placeholder="Par exemple : plus court, plus concret, garder le vouvoiement."></textarea>
-            <div class="actions">
-              <button type="button" id="llm-lancer">Proposer une réécriture</button>
-              <button type="button" class="secondaire" id="llm-oublier">Effacer la clé</button>
-            </div>
-            <p id="llm-etat" class="meta" role="status"></p>
-            <div id="llm-apercu"></div>
-          </details>
+          <template id="llm-gabarit">
+            <section id="llm-bloc">
+              <h2>Réécrire avec un modèle de langage</h2>
+              <p>La clé reste dans ce navigateur. Le texte n’est envoyé qu’au service dont vous indiquez l’adresse, et seulement quand vous lancez la réécriture. Beaucoup de fournisseurs bloquent l’appel direct depuis une page&nbsp;: un service qui autorise le navigateur (par exemple OpenRouter) ou un relais à vous fonctionnent. Les autres échouent sans que la clé quitte cette page vers un autre destinataire que l’adresse saisie.</p>
+              <label for="llm-fournisseur">Service</label>
+              <select id="llm-fournisseur">
+                <option value="openrouter">OpenRouter (appels souvent acceptés depuis le navigateur)</option>
+                <option value="openai">OpenAI</option>
+                <option value="mistral">Mistral</option>
+                <option value="groq">Groq</option>
+                <option value="autre">Adresse compatible (OpenAI)</option>
+              </select>
+              <label for="llm-base">Adresse de l’API</label>
+              <input id="llm-base" type="url" inputmode="url" autocomplete="off" spellcheck="false" value="https://openrouter.ai/api/v1">
+              <label for="llm-modele">Modèle</label>
+              <input id="llm-modele" type="text" autocomplete="off" value="openai/gpt-4o-mini">
+              <label for="llm-cle">Clé API</label>
+              <input id="llm-cle" type="password" autocomplete="off" spellcheck="false">
+              <label for="llm-memo"><input id="llm-memo" type="checkbox"> Mémoriser la clé sur cet appareil (localStorage). Effacez-la sur un ordinateur partagé.</label>
+              <label for="llm-consigne">Consigne de style (facultatif)</label>
+              <textarea id="llm-consigne" placeholder="Par exemple : plus court, plus concret, garder le vouvoiement."></textarea>
+              <div class="actions">
+                <button type="button" id="llm-lancer">Proposer une réécriture</button>
+                <button type="button" class="secondaire" id="llm-oublier">Effacer la clé</button>
+              </div>
+              <p id="llm-etat" class="meta" role="status"></p>
+              <div id="llm-apercu"></div>
+            </section>
+          </template>
         </section>
 
         <section class="panneau" role="tabpanel" id="pan-rapport" aria-labelledby="tab-rapport" hidden>
@@ -187,6 +208,8 @@
           <p class="js-baseline">Lire un texte de près</p>
         </div>
         <nav aria-label="Pied de page">
+          <a href="./">L’outil</a>
+          <a href="../guides/">Guides</a>
           <a href="../confidentialite.html">Confidentialité</a>
           <a href="../mentions-legales.html">Mentions légales</a>
           <a href="../contact.html">Contact</a>
@@ -201,8 +224,8 @@
   </footer>
   <noscript><p class="cadre">Cette page a besoin de JavaScript. L’analyse s’exécute dans votre navigateur&nbsp;; il n’y a pas de version sans script.</p></noscript>
   <iframe id="impression" title="Aperçu d’impression"></iframe>
-  <script src="../assets/config.js?v=20261205r10"></script>
-  <script src="../assets/site.js?v=20261205r10"></script>
+  <script src="../assets/config.js?v=20261205r11"></script>
+  <script src="../assets/site.js?v=20261205r11"></script>
   <script>
     (function () {
       var demarre = false;
@@ -234,6 +257,6 @@
       });
     })();
   </script>
-  <script type="module" src="app.js?v=20261205r10"></script>
+  <script type="module" src="app.js?v=20261205r11"></script>
 </body>
 </html>

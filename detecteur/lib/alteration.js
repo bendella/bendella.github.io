@@ -3,9 +3,9 @@
  * lettres espacées, texte masqué dans un .docx.
  * Port de `scripts/alteration.py`.
  */
-import { bisectLeft, bisectRight } from "./util.js?v=20261205r10";
-import { LANGUE, t } from "./i18n.js?v=20261205r10";
-import { ESPACES_SUSPECTS, HOMOGLYPHES, INVISIBLES } from "./texte.js?v=20261205r10";
+import { bisectLeft, bisectRight } from "./util.js?v=20261205r11";
+import { LANGUE, t } from "./i18n.js?v=20261205r11";
+import { ESPACES_SUSPECTS, HOMOGLYPHES, INVISIBLES } from "./texte.js?v=20261205r11";
 
 const LIGATURES = new Set("\uFB00\uFB01\uFB02\uFB03\uFB04\uFB05\uFB06");
 

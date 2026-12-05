@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <script src="assets/theme-init.js?v=20261205r10"></script>
+  <script src="assets/theme-init.js?v=20261205r11"></script>
   <title data-suffix=" — Détecteur d’IA et de plagiat gratuit en français">Alinéa — Détecteur d’IA et de plagiat gratuit en français</title>
   <meta name="description" content="Détecteur d’IA et de plagiat gratuit, en français et sans inscription : indices de texte généré par IA, similitudes avec vos sources, caractères cachés. L’analyse reste dans votre navigateur.">
   <meta name="google-adsense-account" content="ca-pub-7755631380768066">
@@ -30,7 +30,7 @@
   <link rel="apple-touch-icon" href="assets/apple-touch.png">
   <link rel="preload" href="assets/fonts/fraunces-600.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/figtree-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/site.css?v=20261205r10">
+  <link rel="stylesheet" href="assets/site.css?v=20261205r11">
   <link rel="prefetch" href="detecteur/">
   <script type="application/ld+json">
   {
@@ -46,6 +46,70 @@
     "description": "Détecteur d’IA et de plagiat gratuit en français, dans le navigateur : indices de texte généré par IA, similitudes avec vos sources, textes altérés et réécriture pour la clarté.",
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
     "isAccessibleForFree": true
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Est-ce Compilatio ou Turnitin ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Non. La démarche s’inspire de ce que ces outils publient : passages localisés, citations retirées du taux, textes altérés. Il n’y a ici ni base documentaire institutionnelle, ni modèle d’IA entraîné sur des milliers de copies. Un score est un indice à interpréter."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Mon texte est-il envoyé quelque part ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "L’analyse elle-même non. Deux actions, que vous déclenchez, sortent de la page : la recherche web (des fragments) et la réécriture par un modèle (le brouillon, vers le service dont vous donnez l’adresse). Le détail est dans la politique de confidentialité."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "La réécriture sert-elle à passer un détecteur ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Non. Elle rend le style plus clair et plus concret. Une consigne qui demande de rendre un texte indétectable ou de contourner un logiciel de vérification est refusée. Citer une source reste nécessaire quand l’idée ou les mots viennent de quelqu’un d’autre."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Pourquoi le score d’IA peut-il se tromper ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Il repose sur des habitudes de style. Un texte généré sobrement peut ne rien déclencher. Un texte humain très normé, administratif ou scolaire, peut être signalé à tort. En dessous de 50 mots hors bibliographie, le pourcentage n’est pas calculé. Vous pouvez classer chaque passage vous-même."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "À quoi sert la recherche web ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Sans source déposée, le taux de similitudes reste à zéro. La recherche propose des fragments distinctifs, lit quelques pages, et ne compte une adresse que si la phrase y est vraiment. Un lien sans la phrase reste une piste écartée. Sans le service, l’analyse locale et les liens Google à ouvrir à la main continuent de fonctionner."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Faut-il créer un compte ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Non. Rien n’est inscrit sur un serveur de l’outil. Le thème et le choix de lancer la recherche web après l’analyse restent dans ce navigateur."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Comment la page est-elle financée ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Par de la publicité, si vous l’acceptez. Tant que les annonces Google ne s’affichent pas, un encart maison prend la place. Le refus des cookies n’empêche pas d’utiliser l’outil."
+        }
+      }
+    ]
   }
   </script>
   <!--langues-tete-->
@@ -71,6 +135,7 @@
       </a>
       <nav aria-label="Navigation">
         <a href="detecteur/">L’outil</a>
+        <a href="guides/">Guides</a>
         <a href="#demarche">Démarche</a>
         <a href="#questions">Questions</a>
         <a href="confidentialite.html">Confidentialité</a>
@@ -85,7 +150,8 @@
     <div class="cadre">
       <section class="hero">
         <div class="hero-texte">
-          <h1><span class="surtitre h1-mot">Détecteur d’IA et de plagiat gratuit</span> Quatre lectures sur le <em>même</em> texte.</h1>
+          <h1>Détecteur d’IA et de plagiat gratuit</h1>
+          <p class="hero-affiche">Quatre lectures sur le <em>même</em> texte.</p>
           <p class="lede">Indices d’écriture automatique, similitudes avec vos sources, caractères déguisés, et une réécriture pour la clarté. Le calcul reste sur votre machine.</p>
           <div class="hero-actions">
             <a class="bouton" href="detecteur/">Ouvrir l’outil</a>
@@ -178,7 +244,7 @@
           </li>
           <li>
             <strong>Reprendre le style</strong>
-            <p>Les suggestions de clarté s’appliquent une à une. Un modèle de langage n’intervient que si vous collez une clé et que vous lancez l’appel vous-même.</p>
+            <p>Les suggestions de clarté s’appliquent une à une, dans la page. Rien n’est envoyé pour réécrire le style.</p>
           </li>
         </ol>
       </section>
@@ -216,15 +282,23 @@
             <p id="titre-prive">Le texte ne quitte pas cette page.</p>
           </blockquote>
           <div>
-            <h2>Trois exceptions, toutes volontaires.</h2>
+            <h2>Deux exceptions, toutes volontaires.</h2>
             <ul class="exceptions">
-              <li><strong>Recherche web.</strong> Si vous la lancez, quelques fragments distinctifs partent vers le service indiqué — par défaut <span class="url">https://bendella-github-io.vercel.app/api/recherche</span>. Le document entier n’est pas téléversé.</li>
-              <li><strong>Modèle de langage.</strong> Si vous demandez une réécriture, le brouillon est envoyé à l’adresse que vous avez saisie, avec votre clé. Rien ne part avant ce clic.</li>
+              <li><strong>Recherche web.</strong> Si vous la lancez, quelques fragments distinctifs partent vers un service séparé, qui lit des pages. Le document entier n’est pas téléversé.</li>
               <li><strong>Publicité.</strong> Le script Google ne se charge qu’après votre accord. Sinon, l’encart maison reste affiché, sans cookie tiers.</li>
             </ul>
             <a class="bouton secondaire" href="confidentialite.html">Lire la politique</a>
           </div>
         </div>
+      </section>
+
+      <section class="section" id="guides" aria-labelledby="titre-guides">
+        <div class="section-entete">
+          <p class="surtitre">Guides</p>
+          <h2 id="titre-guides">Lire avant de conclure</h2>
+          <p>Six textes pour situer un indice d’écriture automatique, un taux de similitude, un caractère caché, une citation, ou une phrase à clarifier.</p>
+        </div>
+        <p><a class="bouton secondaire" href="guides/">Tous les guides</a></p>
       </section>
 
       <section class="section questions" id="questions" aria-labelledby="titre-questions">
@@ -254,7 +328,7 @@
         </details>
         <details class="question">
           <summary>Faut-il créer un compte&nbsp;?</summary>
-          <p>Non. Rien n’est inscrit sur un serveur de l’outil. Le thème, l’adresse du service de recherche et, si vous le cochez, la clé d’un modèle restent dans ce navigateur.</p>
+          <p>Non. Rien n’est inscrit sur un serveur de l’outil. Le thème et le choix de lancer la recherche web après l’analyse restent dans ce navigateur.</p>
         </details>
         <details class="question">
           <summary>Comment la page est-elle financée&nbsp;?</summary>
@@ -283,6 +357,7 @@
         </div>
         <nav aria-label="Pied de page">
           <a href="detecteur/">L’outil</a>
+          <a href="guides/">Guides</a>
           <a href="confidentialite.html">Confidentialité</a>
           <a href="mentions-legales.html">Mentions légales</a>
           <a href="contact.html">Contact</a>
@@ -295,7 +370,7 @@
       <p class="pied-fin">© <span class="js-marque">Alinéa</span> · Hébergé par GitHub Pages · Lecture des PDF&nbsp;: PDF.js, Mozilla, Apache 2.0</p>
     </div>
   </footer>
-  <script src="assets/config.js?v=20261205r10"></script>
-  <script src="assets/site.js?v=20261205r10"></script>
+  <script src="assets/config.js?v=20261205r11"></script>
+  <script src="assets/site.js?v=20261205r11"></script>
 </body>
 </html>

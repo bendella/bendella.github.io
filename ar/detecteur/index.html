@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <script src="/assets/theme-init.js?v=20261205r10"></script>
+  <script src="/assets/theme-init.js?v=20261205r11"></script>
   <title data-suffix=" — تحليل نص: كاشف الذكاء الاصطناعي والسرقة الأدبية">Alinéa — تحليل نص: كاشف الذكاء الاصطناعي والسرقة الأدبية</title>
   <meta name="description" content="كاشف مجاني للذكاء الاصطناعي والسرقة الأدبية: الصق نصًا أو ضع ملف ‎.docx أو PDF. مؤشر النص المولَّد بالذكاء الاصطناعي، والتشابهات، والحروف المخفية، دون تسجيل.">
   <meta name="google-adsense-account" content="ca-pub-7755631380768066">
@@ -28,8 +28,24 @@
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="/assets/apple-touch.png">
-  <link rel="stylesheet" href="/assets/site.css?v=20261205r10">
-  <link rel="stylesheet" href="/detecteur/styles.css?v=20261205r10">
+  <link rel="stylesheet" href="/assets/site.css?v=20261205r11">
+  <link rel="stylesheet" href="/detecteur/styles.css?v=20261205r11">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Alinéa",
+    "url": "https://detecteuriaplagiat.com/ar/detecteur/",
+    "inLanguage": "ar",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Web",
+    "browserRequirements": "Requires JavaScript",
+    "alternateName": "كاشف الذكاء الاصطناعي والسرقة الأدبية",
+    "description": "كاشف مجاني للذكاء الاصطناعي والسرقة الأدبية: الصق نصًا أو أودِع ملفًا. مؤشر النص المولَّد بالذكاء الاصطناعي، والتشابهات، والأحرف المخفية، وإعادة الصياغة من أجل الوضوح، داخل المتصفح.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+    "isAccessibleForFree": true
+  }
+  </script>
   <!--langues-tete-->
   <link rel="alternate" hreflang="fr" href="https://detecteuriaplagiat.com/detecteur/">
   <link rel="alternate" hreflang="en" href="https://detecteuriaplagiat.com/en/detecteur/">
@@ -54,6 +70,7 @@
       <nav aria-label="التنقل">
         <a href="/ar/">الرئيسية</a>
         <a href="/ar/detecteur/" aria-current="page">الأداة</a>
+        <a href="/guides/">أدلة (بالفرنسية)</a>
         <a href="/ar/confidentialite.html">الخصوصية</a>
         <a href="/ar/contact.html">اتصل بنا</a>
       </nav>
@@ -103,8 +120,10 @@
             <summary>بحث تلقائي على الويب</summary>
             <p>خدمة صغيرة منفصلة تبحث عن المقاطع المميزة وتقرأ نص الصفحات. لا تُحتسب الصفحة في النسبة إلا إذا وردت فيها الجملة فعلًا. ودون هذه الخدمة، أو إذا لم تستجب، يبقى التحليل المحلي وروابط Google كما هي.</p>
             <label for="recherche-auto"><input id="recherche-auto" type="checkbox"> شغّل هذا البحث بعد التحليل</label>
-            <label for="recherche-url">عنوان الخدمة</label>
-            <input id="recherche-url" type="url" inputmode="url" autocomplete="off" spellcheck="false">
+            <div id="recherche-adresse" hidden>
+              <label for="recherche-url">عنوان الخدمة</label>
+              <input id="recherche-url" type="url" inputmode="url" autocomplete="off" spellcheck="false">
+            </div>
             <div class="actions">
               <button type="button" id="recherche-lancer">البحث على الويب</button>
             </div>
@@ -127,33 +146,35 @@
             <button type="button" class="secondaire" id="actualiser-suggestions">تحديث الاقتراحات</button>
           </div>
           <div id="suggestions"></div>
-          <details>
-            <summary>إعادة الصياغة بنموذج لغوي (اختياري)</summary>
-            <p>يبقى المفتاح في هذا المتصفح. لا يُرسل النص إلا إلى الخدمة التي تحدد عنوانها، وفقط عندما تبدأ إعادة الصياغة. كثير من المزوّدين يمنعون الطلب المباشر من صفحة ويب: تعمل خدمة تسمح بالمتصفح (مثل OpenRouter) أو وسيط خاص بك. أما غيرها فتفشل دون أن يغادر المفتاح هذه الصفحة نحو أي جهة غير العنوان المُدخل.</p>
-            <label for="llm-fournisseur">الخدمة</label>
-            <select id="llm-fournisseur">
-              <option value="openrouter">OpenRouter (غالبًا ما يقبل الطلبات من المتصفح)</option>
-              <option value="openai">OpenAI</option>
-              <option value="mistral">Mistral</option>
-              <option value="groq">Groq</option>
-              <option value="autre">عنوان متوافق (OpenAI)</option>
-            </select>
-            <label for="llm-base">عنوان واجهة البرمجة</label>
-            <input id="llm-base" type="url" inputmode="url" autocomplete="off" spellcheck="false" value="https://openrouter.ai/api/v1">
-            <label for="llm-modele">النموذج</label>
-            <input id="llm-modele" type="text" autocomplete="off" value="openai/gpt-4o-mini">
-            <label for="llm-cle">مفتاح API</label>
-            <input id="llm-cle" type="password" autocomplete="off" spellcheck="false">
-            <label for="llm-memo"><input id="llm-memo" type="checkbox"> احفظ المفتاح على هذا الجهاز (localStorage). امسحه على أي حاسوب مشترك.</label>
-            <label for="llm-consigne">توجيه أسلوبي (اختياري)</label>
-            <textarea id="llm-consigne" placeholder="مثلًا: أقصر، أكثر واقعية، بلغة رسمية."></textarea>
-            <div class="actions">
-              <button type="button" id="llm-lancer">اقترح إعادة صياغة</button>
-              <button type="button" class="secondaire" id="llm-oublier">مسح المفتاح</button>
-            </div>
-            <p id="llm-etat" class="meta" role="status"></p>
-            <div id="llm-apercu"></div>
-          </details>
+          <template id="llm-gabarit">
+            <section id="llm-bloc">
+              <h2>إعادة الصياغة بنموذج لغوي</h2>
+              <p>يبقى المفتاح في هذا المتصفح. لا يُرسل النص إلا إلى الخدمة التي تحدد عنوانها، وفقط عندما تبدأ إعادة الصياغة. كثير من المزوّدين يمنعون الطلب المباشر من صفحة ويب: تعمل خدمة تسمح بالمتصفح (مثل OpenRouter) أو وسيط خاص بك. أما غيرها فتفشل دون أن يغادر المفتاح هذه الصفحة نحو أي جهة غير العنوان المُدخل.</p>
+              <label for="llm-fournisseur">الخدمة</label>
+              <select id="llm-fournisseur">
+                <option value="openrouter">OpenRouter (غالبًا ما يقبل الطلبات من المتصفح)</option>
+                <option value="openai">OpenAI</option>
+                <option value="mistral">Mistral</option>
+                <option value="groq">Groq</option>
+                <option value="autre">عنوان متوافق (OpenAI)</option>
+              </select>
+              <label for="llm-base">عنوان واجهة البرمجة</label>
+              <input id="llm-base" type="url" inputmode="url" autocomplete="off" spellcheck="false" value="https://openrouter.ai/api/v1">
+              <label for="llm-modele">النموذج</label>
+              <input id="llm-modele" type="text" autocomplete="off" value="openai/gpt-4o-mini">
+              <label for="llm-cle">مفتاح API</label>
+              <input id="llm-cle" type="password" autocomplete="off" spellcheck="false">
+              <label for="llm-memo"><input id="llm-memo" type="checkbox"> احفظ المفتاح على هذا الجهاز (localStorage). امسحه على أي حاسوب مشترك.</label>
+              <label for="llm-consigne">توجيه أسلوبي (اختياري)</label>
+              <textarea id="llm-consigne" placeholder="مثلًا: أقصر، أكثر واقعية، بلغة رسمية."></textarea>
+              <div class="actions">
+                <button type="button" id="llm-lancer">اقترح إعادة صياغة</button>
+                <button type="button" class="secondaire" id="llm-oublier">مسح المفتاح</button>
+              </div>
+              <p id="llm-etat" class="meta" role="status"></p>
+              <div id="llm-apercu"></div>
+            </section>
+          </template>
         </section>
 
         <section class="panneau" role="tabpanel" id="pan-rapport" aria-labelledby="tab-rapport" hidden>
@@ -187,6 +208,8 @@
           <p class="js-baseline">قراءة النص عن قرب</p>
         </div>
         <nav aria-label="تذييل الصفحة">
+          <a href="/ar/detecteur/">الأداة</a>
+          <a href="/guides/">أدلة (بالفرنسية)</a>
           <a href="/ar/confidentialite.html">الخصوصية</a>
           <a href="/ar/mentions-legales.html">الإشعار القانوني</a>
           <a href="/ar/contact.html">اتصل بنا</a>
@@ -201,9 +224,9 @@
   </footer>
   <noscript><p class="cadre">تحتاج هذه الصفحة إلى JavaScript. يجري التحليل داخل متصفحك؛ ولا توجد نسخة دون سكربت.</p></noscript>
   <iframe id="impression" title="معاينة الطباعة"></iframe>
-  <script src="/assets/i18n/ar.js?v=20261205r10"></script>
-  <script src="/assets/config.js?v=20261205r10"></script>
-  <script src="/assets/site.js?v=20261205r10"></script>
+  <script src="/assets/i18n/ar.js?v=20261205r11"></script>
+  <script src="/assets/config.js?v=20261205r11"></script>
+  <script src="/assets/site.js?v=20261205r11"></script>
   <script>
     (function () {
       var demarre = false;
@@ -235,6 +258,6 @@
       });
     })();
   </script>
-  <script type="module" src="/detecteur/app.js?v=20261205r10"></script>
+  <script type="module" src="/detecteur/app.js?v=20261205r11"></script>
 </body>
 </html>

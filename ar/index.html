@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <script src="/assets/theme-init.js?v=20261205r10"></script>
+  <script src="/assets/theme-init.js?v=20261205r11"></script>
   <title data-suffix=" — كاشف مجاني للذكاء الاصطناعي والسرقة الأدبية">Alinéa — كاشف مجاني للذكاء الاصطناعي والسرقة الأدبية</title>
   <meta name="description" content="كاشف مجاني للذكاء الاصطناعي والسرقة الأدبية، دون تسجيل: مؤشرات على نص مولَّد بالذكاء الاصطناعي، وتشابهات مع مصادرك، وحروف مخفية. يبقى التحليل داخل متصفحك.">
   <meta name="google-adsense-account" content="ca-pub-7755631380768066">
@@ -30,7 +30,7 @@
   <link rel="apple-touch-icon" href="/assets/apple-touch.png">
   <link rel="preload" href="/assets/fonts/fraunces-600.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/figtree-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/site.css?v=20261205r10">
+  <link rel="stylesheet" href="/assets/site.css?v=20261205r11">
   <link rel="prefetch" href="/ar/detecteur/">
   <script type="application/ld+json">
   {
@@ -46,6 +46,70 @@
     "description": "كاشف مجاني للذكاء الاصطناعي والسرقة الأدبية داخل المتصفح: مؤشرات على نص مولَّد بالذكاء الاصطناعي، وتشابهات مع مصادرك، ونصوص معدَّلة، وإعادة صياغة من أجل الوضوح.",
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
     "isAccessibleForFree": true
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Est-ce Compilatio ou Turnitin ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Non. La démarche s’inspire de ce que ces outils publient : passages localisés, citations retirées du taux, textes altérés. Il n’y a ici ni base documentaire institutionnelle, ni modèle d’IA entraîné sur des milliers de copies. Un score est un indice à interpréter."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Mon texte est-il envoyé quelque part ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "L’analyse elle-même non. Deux actions, que vous déclenchez, sortent de la page : la recherche web (des fragments) et la réécriture par un modèle (le brouillon, vers le service dont vous donnez l’adresse). Le détail est dans la politique de confidentialité."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "La réécriture sert-elle à passer un détecteur ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Non. Elle rend le style plus clair et plus concret. Une consigne qui demande de rendre un texte indétectable ou de contourner un logiciel de vérification est refusée. Citer une source reste nécessaire quand l’idée ou les mots viennent de quelqu’un d’autre."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Pourquoi le score d’IA peut-il se tromper ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Il repose sur des habitudes de style. Un texte généré sobrement peut ne rien déclencher. Un texte humain très normé, administratif ou scolaire, peut être signalé à tort. En dessous de 50 mots hors bibliographie, le pourcentage n’est pas calculé. Vous pouvez classer chaque passage vous-même."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "À quoi sert la recherche web ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Sans source déposée, le taux de similitudes reste à zéro. La recherche propose des fragments distinctifs, lit quelques pages, et ne compte une adresse que si la phrase y est vraiment. Un lien sans la phrase reste une piste écartée. Sans le service, l’analyse locale et les liens Google à ouvrir à la main continuent de fonctionner."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Faut-il créer un compte ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Non. Rien n’est inscrit sur un serveur de l’outil. Le thème et le choix de lancer la recherche web après l’analyse restent dans ce navigateur."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Comment la page est-elle financée ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Par de la publicité, si vous l’acceptez. Tant que les annonces Google ne s’affichent pas, un encart maison prend la place. Le refus des cookies n’empêche pas d’utiliser l’outil."
+        }
+      }
+    ]
   }
   </script>
   <!--langues-tete-->
@@ -71,6 +135,7 @@
       </a>
       <nav aria-label="التنقل">
         <a href="/ar/detecteur/">الأداة</a>
+        <a href="/guides/">أدلة (بالفرنسية)</a>
         <a href="#demarche">طريقة العمل</a>
         <a href="#questions">أسئلة</a>
         <a href="/ar/confidentialite.html">الخصوصية</a>
@@ -85,7 +150,8 @@
     <div class="cadre">
       <section class="hero">
         <div class="hero-texte">
-          <h1><span class="surtitre h1-mot">كاشف مجاني للذكاء الاصطناعي والسرقة الأدبية</span> أربع قراءات <em>للنص</em> نفسه.</h1>
+          <h1>كاشف مجاني للذكاء الاصطناعي والسرقة الأدبية</h1>
+          <p class="hero-affiche">أربع قراءات <em>للنص</em> نفسه.</p>
           <p class="lede">مؤشرات الكتابة الآلية، والتشابهات مع مصادرك، والحروف المقنَّعة، وإعادة صياغة من أجل الوضوح. تبقى الحسابات على جهازك.</p>
           <div class="hero-actions">
             <a class="bouton" href="/ar/detecteur/">افتح الأداة</a>
@@ -178,7 +244,7 @@
           </li>
           <li>
             <strong>راجع الأسلوب</strong>
-            <p>تُطبَّق اقتراحات الوضوح واحدًا تلو الآخر. لا يتدخل نموذج لغوي إلا إذا ألصقت مفتاحًا وشغّلت الطلب بنفسك.</p>
+            <p>تُطبَّق اقتراحات الوضوح واحدًا تلو الآخر داخل الصفحة. لا يُرسَل أي شيء لإعادة صياغة الأسلوب.</p>
           </li>
         </ol>
       </section>
@@ -216,15 +282,23 @@
             <p id="titre-prive">النص لا يغادر هذه الصفحة.</p>
           </blockquote>
           <div>
-            <h2>ثلاثة استثناءات، كلها بإرادتك.</h2>
+            <h2>استثناءان، وكلاهما اختياري.</h2>
             <ul class="exceptions">
-              <li><strong>البحث على الويب.</strong> إن شغّلته، تُرسل بعض المقاطع المميزة إلى الخدمة المحددة — افتراضيًا <span class="url">https://bendella-github-io.vercel.app/api/recherche</span>. لا يُرفع المستند كاملًا.</li>
-              <li><strong>النموذج اللغوي.</strong> إذا طلبت إعادة صياغة، يُرسل المسوَّدة إلى العنوان الذي أدخلته، مع مفتاحك. لا يُرسل شيء قبل هذه النقرة.</li>
+              <li><strong>البحث على الويب.</strong> إذا شغّلته، تُرسَل بضعة مقاطع مميّزة إلى خدمة منفصلة تقرأ صفحات الويب. لا يُرفَع المستند كاملًا.</li>
               <li><strong>الإعلانات.</strong> لا يُحمَّل سكربت Google إلا بعد موافقتك. وإلا يبقى إعلاننا الخاص معروضًا، دون ملفات تعريف ارتباط من طرف ثالث.</li>
             </ul>
             <a class="bouton secondaire" href="/ar/confidentialite.html">اقرأ السياسة</a>
           </div>
         </div>
+      </section>
+
+      <section class="section" id="guides" aria-labelledby="titre-guides">
+        <div class="section-entete">
+          <p class="surtitre">أدلة (بالفرنسية)</p>
+          <h2 id="titre-guides">اقرأ قبل أن تحكم</h2>
+          <p>ستة نصوص تساعدك على فهم مؤشر الكتابة الآلية، ونسبة التشابه، والحرف المخفي، والاقتباس، والجملة التي تحتاج إلى توضيح.</p>
+        </div>
+        <p><a class="bouton secondaire" href="/guides/">كل الأدلة</a></p>
       </section>
 
       <section class="section questions" id="questions" aria-labelledby="titre-questions">
@@ -254,7 +328,7 @@
         </details>
         <details class="question">
           <summary>هل يجب إنشاء حساب؟</summary>
-          <p>لا. لا يُسجَّل شيء على خادم الأداة. يبقى الوضع اللوني وعنوان خدمة البحث، ومفتاح النموذج إن اخترت حفظه، في هذا المتصفح.</p>
+          <p>لا. لا يُسجَّل أي شيء على خادم الأداة. يبقى المظهر واختيارك تشغيل البحث على الويب بعد التحليل في هذا المتصفح.</p>
         </details>
         <details class="question">
           <summary>كيف تُموَّل الصفحة؟</summary>
@@ -283,6 +357,7 @@
         </div>
         <nav aria-label="تذييل الصفحة">
           <a href="/ar/detecteur/">الأداة</a>
+          <a href="/guides/">أدلة (بالفرنسية)</a>
           <a href="/ar/confidentialite.html">الخصوصية</a>
           <a href="/ar/mentions-legales.html">الإشعار القانوني</a>
           <a href="/ar/contact.html">اتصل بنا</a>
@@ -295,8 +370,8 @@
       <p class="pied-fin">© <span class="js-marque">Alinéa</span> · مستضاف على GitHub Pages · قراءة ملفات PDF: PDF.js، Mozilla، Apache 2.0</p>
     </div>
   </footer>
-  <script src="/assets/i18n/ar.js?v=20261205r10"></script>
-  <script src="/assets/config.js?v=20261205r10"></script>
-  <script src="/assets/site.js?v=20261205r10"></script>
+  <script src="/assets/i18n/ar.js?v=20261205r11"></script>
+  <script src="/assets/config.js?v=20261205r11"></script>
+  <script src="/assets/site.js?v=20261205r11"></script>
 </body>
 </html>

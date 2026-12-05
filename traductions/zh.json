@@ -220,7 +220,17 @@
   "Ouvrir un message. Une réponse n’est pas instantanée.": "写一封邮件。回复不会是即时的。",
   "Ne joignez pas un document confidentiel si vous n’en avez pas besoin pour expliquer le problème. L’analyse, elle, se fait dans": "除非需要用来说明问题，否则请不要附上机密文件。分析本身在",
   "l’outil": "工具",
-  ", sans envoi du texte.": "中进行，不会发送文本。"
+  ", sans envoi du texte.": "中进行，不会发送文本。",
+  "Guides": "指南（法语）",
+  "Les suggestions de clarté s’appliquent une à une, dans la page. Rien n’est envoyé pour réécrire le style.": "清晰度建议在页面内逐条应用。不会为了改写文风而发送任何内容。",
+  "Deux exceptions, toutes volontaires.": "两个例外，均为可选。",
+  "Si vous la lancez, quelques fragments distinctifs partent vers un service séparé, qui lit des pages. Le document entier n’est pas téléversé.": "如果您启动它，少量有代表性的片段会发送到一个读取网页的独立服务。整篇文档不会被上传。",
+  "Lire avant de conclure": "下结论之前请先阅读",
+  "Six textes pour situer un indice d’écriture automatique, un taux de similitude, un caractère caché, une citation, ou une phrase à clarifier.": "六篇文章，帮助您理解自动写作指标、相似率、隐藏字符、引文或需要澄清的句子。",
+  "Tous les guides": "全部指南",
+  "Non. Rien n’est inscrit sur un serveur de l’outil. Le thème et le choix de lancer la recherche web après l’analyse restent dans ce navigateur.": "不会。工具的服务器上不记录任何内容。主题以及分析后是否运行网络搜索的选择，都只保存在此浏览器中。",
+  "Détecteur d’IA et de plagiat gratuit : collez un texte ou déposez un fichier. Indice de texte généré par IA, similitudes, caractères cachés et réécriture pour la clarté, dans le navigateur.": "免费 AI 与抄袭检测器：粘贴文本或拖入文件。AI 生成文本指标、相似内容、隐藏字符以及提升清晰度的改写，全部在浏览器中完成。",
+  "Réécrire avec un modèle de langage": "用语言模型改写"
  },
  "js": {
   "ia": "AI",

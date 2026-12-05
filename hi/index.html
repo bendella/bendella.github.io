@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <script src="/assets/theme-init.js?v=20261205r10"></script>
+  <script src="/assets/theme-init.js?v=20261205r11"></script>
   <title data-suffix=" — मुफ़्त AI और साहित्यिक चोरी डिटेक्टर">Alinéa — मुफ़्त AI और साहित्यिक चोरी डिटेक्टर</title>
   <meta name="description" content="मुफ़्त AI और साहित्यिक चोरी डिटेक्टर, बिना साइन-अप: AI से बने टेक्स्ट के संकेत, आपके स्रोतों से समानताएँ, छिपे हुए अक्षर। विश्लेषण आपके ब्राउज़र में ही रहता है।">
   <meta name="google-adsense-account" content="ca-pub-7755631380768066">
@@ -30,7 +30,7 @@
   <link rel="apple-touch-icon" href="/assets/apple-touch.png">
   <link rel="preload" href="/assets/fonts/fraunces-600.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/figtree-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/site.css?v=20261205r10">
+  <link rel="stylesheet" href="/assets/site.css?v=20261205r11">
   <link rel="prefetch" href="/hi/detecteur/">
   <script type="application/ld+json">
   {
@@ -46,6 +46,70 @@
     "description": "ब्राउज़र में मुफ़्त AI और साहित्यिक चोरी डिटेक्टर: AI से बने टेक्स्ट के संकेत, आपके स्रोतों से समानताएँ, बदला गया टेक्स्ट और स्पष्टता के लिए पुनर्लेखन।",
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
     "isAccessibleForFree": true
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Est-ce Compilatio ou Turnitin ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Non. La démarche s’inspire de ce que ces outils publient : passages localisés, citations retirées du taux, textes altérés. Il n’y a ici ni base documentaire institutionnelle, ni modèle d’IA entraîné sur des milliers de copies. Un score est un indice à interpréter."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Mon texte est-il envoyé quelque part ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "L’analyse elle-même non. Deux actions, que vous déclenchez, sortent de la page : la recherche web (des fragments) et la réécriture par un modèle (le brouillon, vers le service dont vous donnez l’adresse). Le détail est dans la politique de confidentialité."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "La réécriture sert-elle à passer un détecteur ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Non. Elle rend le style plus clair et plus concret. Une consigne qui demande de rendre un texte indétectable ou de contourner un logiciel de vérification est refusée. Citer une source reste nécessaire quand l’idée ou les mots viennent de quelqu’un d’autre."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Pourquoi le score d’IA peut-il se tromper ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Il repose sur des habitudes de style. Un texte généré sobrement peut ne rien déclencher. Un texte humain très normé, administratif ou scolaire, peut être signalé à tort. En dessous de 50 mots hors bibliographie, le pourcentage n’est pas calculé. Vous pouvez classer chaque passage vous-même."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "À quoi sert la recherche web ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Sans source déposée, le taux de similitudes reste à zéro. La recherche propose des fragments distinctifs, lit quelques pages, et ne compte une adresse que si la phrase y est vraiment. Un lien sans la phrase reste une piste écartée. Sans le service, l’analyse locale et les liens Google à ouvrir à la main continuent de fonctionner."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Faut-il créer un compte ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Non. Rien n’est inscrit sur un serveur de l’outil. Le thème et le choix de lancer la recherche web après l’analyse restent dans ce navigateur."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Comment la page est-elle financée ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Par de la publicité, si vous l’acceptez. Tant que les annonces Google ne s’affichent pas, un encart maison prend la place. Le refus des cookies n’empêche pas d’utiliser l’outil."
+        }
+      }
+    ]
   }
   </script>
   <!--langues-tete-->
@@ -71,6 +135,7 @@
       </a>
       <nav aria-label="नेविगेशन">
         <a href="/hi/detecteur/">टूल</a>
+        <a href="/guides/">गाइड (फ़्रेंच में)</a>
         <a href="#demarche">यह कैसे काम करता है</a>
         <a href="#questions">प्रश्न</a>
         <a href="/hi/confidentialite.html">गोपनीयता</a>
@@ -85,7 +150,8 @@
     <div class="cadre">
       <section class="hero">
         <div class="hero-texte">
-          <h1><span class="surtitre h1-mot">मुफ़्त AI और साहित्यिक चोरी डिटेक्टर</span> एक ही <em>टेक्स्ट</em> की चार पढ़ाइयाँ।</h1>
+          <h1>मुफ़्त AI और साहित्यिक चोरी डिटेक्टर</h1>
+          <p class="hero-affiche">एक ही <em>टेक्स्ट</em> की चार पढ़ाइयाँ।</p>
           <p class="lede">स्वचालित लेखन के संकेत, आपके स्रोतों से समानताएँ, छद्म अक्षर, और स्पष्टता के लिए पुनर्लेखन। गणना आपके डिवाइस पर ही होती है।</p>
           <div class="hero-actions">
             <a class="bouton" href="/hi/detecteur/">टूल खोलें</a>
@@ -178,7 +244,7 @@
           </li>
           <li>
             <strong>शैली सुधारें</strong>
-            <p>स्पष्टता के सुझाव एक-एक करके लागू होते हैं। भाषा मॉडल तभी शामिल होता है जब आप कुंजी चिपकाएँ और खुद अनुरोध चलाएँ।</p>
+            <p>स्पष्टता के सुझाव पेज में ही एक-एक करके लागू होते हैं। शैली दोबारा लिखने के लिए कुछ भी बाहर नहीं भेजा जाता।</p>
           </li>
         </ol>
       </section>
@@ -216,15 +282,23 @@
             <p id="titre-prive">टेक्स्ट इस पेज से बाहर नहीं जाता।</p>
           </blockquote>
           <div>
-            <h2>तीन अपवाद, सभी आपकी इच्छा से।</h2>
+            <h2>दो अपवाद, दोनों वैकल्पिक।</h2>
             <ul class="exceptions">
-              <li><strong>वेब खोज।</strong> अगर आप इसे चलाते हैं, तो कुछ विशिष्ट अंश बताई गई सेवा को भेजे जाते हैं — डिफ़ॉल्ट रूप से <span class="url">https://bendella-github-io.vercel.app/api/recherche</span>। पूरा दस्तावेज़ अपलोड नहीं होता।</li>
-              <li><strong>भाषा मॉडल।</strong> अगर आप पुनर्लेखन माँगते हैं, तो ड्राफ़्ट आपकी कुंजी के साथ आपके डाले पते पर भेजा जाता है। उस क्लिक से पहले कुछ नहीं भेजा जाता।</li>
+              <li><strong>वेब खोज।</strong> अगर आप इसे शुरू करते हैं, तो कुछ विशिष्ट अंश एक अलग सेवा को भेजे जाते हैं जो वेब पेज पढ़ती है। पूरा दस्तावेज़ अपलोड नहीं होता।</li>
               <li><strong>विज्ञापन।</strong> Google स्क्रिप्ट आपकी सहमति के बाद ही लोड होती है। वरना हमारा अपना विज्ञापन बॉक्स दिखता रहता है, बिना किसी तृतीय-पक्ष कुकी के।</li>
             </ul>
             <a class="bouton secondaire" href="/hi/confidentialite.html">नीति पढ़ें</a>
           </div>
         </div>
+      </section>
+
+      <section class="section" id="guides" aria-labelledby="titre-guides">
+        <div class="section-entete">
+          <p class="surtitre">गाइड (फ़्रेंच में)</p>
+          <h2 id="titre-guides">निष्कर्ष से पहले पढ़ें</h2>
+          <p>छह लेख, जो स्वचालित लेखन संकेतक, समानता दर, छिपे अक्षर, उद्धरण या स्पष्ट करने योग्य वाक्य को समझने में मदद करते हैं।</p>
+        </div>
+        <p><a class="bouton secondaire" href="/guides/">सभी गाइड</a></p>
       </section>
 
       <section class="section questions" id="questions" aria-labelledby="titre-questions">
@@ -254,7 +328,7 @@
         </details>
         <details class="question">
           <summary>क्या खाता बनाना ज़रूरी है?</summary>
-          <p>नहीं। टूल के किसी सर्वर पर कुछ दर्ज नहीं होता। थीम, खोज सेवा का पता और, अगर आप चुनें, मॉडल की कुंजी इसी ब्राउज़र में रहते हैं।</p>
+          <p>नहीं। टूल के किसी सर्वर पर कुछ भी दर्ज नहीं होता। थीम और विश्लेषण के बाद वेब खोज चलाने का आपका चुनाव इसी ब्राउज़र में रहते हैं।</p>
         </details>
         <details class="question">
           <summary>पेज का खर्च कैसे चलता है?</summary>
@@ -283,6 +357,7 @@
         </div>
         <nav aria-label="फ़ुटर">
           <a href="/hi/detecteur/">टूल</a>
+          <a href="/guides/">गाइड (फ़्रेंच में)</a>
           <a href="/hi/confidentialite.html">गोपनीयता</a>
           <a href="/hi/mentions-legales.html">कानूनी सूचना</a>
           <a href="/hi/contact.html">संपर्क</a>
@@ -295,8 +370,8 @@
       <p class="pied-fin">© <span class="js-marque">Alinéa</span> · GitHub Pages पर होस्ट · PDF पढ़ना: PDF.js, Mozilla, Apache 2.0</p>
     </div>
   </footer>
-  <script src="/assets/i18n/hi.js?v=20261205r10"></script>
-  <script src="/assets/config.js?v=20261205r10"></script>
-  <script src="/assets/site.js?v=20261205r10"></script>
+  <script src="/assets/i18n/hi.js?v=20261205r11"></script>
+  <script src="/assets/config.js?v=20261205r11"></script>
+  <script src="/assets/site.js?v=20261205r11"></script>
 </body>
 </html>

@@ -220,7 +220,17 @@
   "Ouvrir un message. Une réponse n’est pas instantanée.": "Open a message. Replies are not instant.",
   "Ne joignez pas un document confidentiel si vous n’en avez pas besoin pour expliquer le problème. L’analyse, elle, se fait dans": "Do not attach a confidential document unless you need it to explain the problem. The analysis itself happens in",
   "l’outil": "the tool",
-  ", sans envoi du texte.": ", without sending the text."
+  ", sans envoi du texte.": ", without sending the text.",
+  "Guides": "Guides (in French)",
+  "Les suggestions de clarté s’appliquent une à une, dans la page. Rien n’est envoyé pour réécrire le style.": "Clarity suggestions are applied one by one, in the page. Nothing is sent out to rewrite the style.",
+  "Deux exceptions, toutes volontaires.": "Two exceptions, both optional.",
+  "Si vous la lancez, quelques fragments distinctifs partent vers un service séparé, qui lit des pages. Le document entier n’est pas téléversé.": "If you start it, a few distinctive fragments go to a separate service that reads web pages. The whole document is not uploaded.",
+  "Lire avant de conclure": "Read before you conclude",
+  "Six textes pour situer un indice d’écriture automatique, un taux de similitude, un caractère caché, une citation, ou une phrase à clarifier.": "Six articles to help you interpret an automated-writing indicator, a similarity rate, a hidden character, a quotation or a sentence to clarify.",
+  "Tous les guides": "All guides",
+  "Non. Rien n’est inscrit sur un serveur de l’outil. Le thème et le choix de lancer la recherche web après l’analyse restent dans ce navigateur.": "No. Nothing is stored on a server of the tool. The theme and your choice to run the web search after the analysis stay in this browser.",
+  "Détecteur d’IA et de plagiat gratuit : collez un texte ou déposez un fichier. Indice de texte généré par IA, similitudes, caractères cachés et réécriture pour la clarté, dans le navigateur.": "Free AI and plagiarism detector: paste a text or drop a file. AI-generated text indicator, similarities, hidden characters and clarity rewriting, in your browser.",
+  "Réécrire avec un modèle de langage": "Rewrite with a language model"
  },
  "js": {
   "ia": "AI",

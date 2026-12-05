@@ -2,8 +2,8 @@
  * Similitudes : copie exacte (empreintes de n mots) et reformulation légère
  * (racines des mots porteurs de sens). Port de `scripts/similitudes.py`.
  */
-import { round } from "./util.js?v=20261205r10";
-import { motsContenu, racine } from "./texte.js?v=20261205r10";
+import { round } from "./util.js?v=20261205r11";
+import { motsContenu, racine } from "./texte.js?v=20261205r11";
 
 function nbContenu(doc, t0, t1) {
   return motsContenu(doc, t0, t1).length;

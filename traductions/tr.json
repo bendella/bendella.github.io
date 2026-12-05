@@ -220,7 +220,17 @@
   "Ouvrir un message. Une réponse n’est pas instantanée.": "Bir mesaj açın. Yanıt anında gelmez.",
   "Ne joignez pas un document confidentiel si vous n’en avez pas besoin pour expliquer le problème. L’analyse, elle, se fait dans": "Sorunu açıklamak için gerekmedikçe gizli bir belge eklemeyin. Analiz ise şurada yapılır:",
   "l’outil": "araç",
-  ", sans envoi du texte.": ", metin gönderilmeden."
+  ", sans envoi du texte.": ", metin gönderilmeden.",
+  "Guides": "Rehberler (Fransızca)",
+  "Les suggestions de clarté s’appliquent une à une, dans la page. Rien n’est envoyé pour réécrire le style.": "Açıklık önerileri sayfa içinde tek tek uygulanır. Üslubu yeniden yazmak için hiçbir şey gönderilmez.",
+  "Deux exceptions, toutes volontaires.": "İki istisna, ikisi de isteğe bağlı.",
+  "Si vous la lancez, quelques fragments distinctifs partent vers un service séparé, qui lit des pages. Le document entier n’est pas téléversé.": "Başlatırsanız, birkaç ayırt edici parça web sayfalarını okuyan ayrı bir hizmete gönderilir. Belgenin tamamı yüklenmez.",
+  "Lire avant de conclure": "Karar vermeden önce okuyun",
+  "Six textes pour situer un indice d’écriture automatique, un taux de similitude, un caractère caché, une citation, ou une phrase à clarifier.": "Otomatik yazım göstergesini, benzerlik oranını, gizli bir karakteri, bir alıntıyı ya da açıklanması gereken bir cümleyi yorumlamanıza yardımcı olacak altı yazı.",
+  "Tous les guides": "Tüm rehberler",
+  "Non. Rien n’est inscrit sur un serveur de l’outil. Le thème et le choix de lancer la recherche web après l’analyse restent dans ce navigateur.": "Hayır. Aracın sunucusuna hiçbir şey kaydedilmez. Tema ve analizden sonra web aramasını başlatma tercihiniz bu tarayıcıda kalır.",
+  "Détecteur d’IA et de plagiat gratuit : collez un texte ou déposez un fichier. Indice de texte généré par IA, similitudes, caractères cachés et réécriture pour la clarté, dans le navigateur.": "Ücretsiz yapay zekâ ve intihal dedektörü: bir metin yapıştırın veya bir dosya bırakın. Yapay zekâ üretimi metin göstergesi, benzerlikler, gizli karakterler ve açıklık için yeniden yazım, tarayıcınızda.",
+  "Réécrire avec un modèle de langage": "Bir dil modeliyle yeniden yaz"
  },
  "js": {
   "ia": "yapay zekâ",

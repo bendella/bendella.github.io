@@ -220,7 +220,17 @@
   "Ouvrir un message. Une réponse n’est pas instantanée.": "संदेश खोलें। जवाब तुरंत नहीं आता।",
   "Ne joignez pas un document confidentiel si vous n’en avez pas besoin pour expliquer le problème. L’analyse, elle, se fait dans": "कोई गोपनीय दस्तावेज़ तभी संलग्न करें जब समस्या समझाने के लिए ज़रूरी हो। विश्लेषण तो इसमें होता है:",
   "l’outil": "टूल",
-  ", sans envoi du texte.": ", बिना टेक्स्ट भेजे।"
+  ", sans envoi du texte.": ", बिना टेक्स्ट भेजे।",
+  "Guides": "गाइड (फ़्रेंच में)",
+  "Les suggestions de clarté s’appliquent une à une, dans la page. Rien n’est envoyé pour réécrire le style.": "स्पष्टता के सुझाव पेज में ही एक-एक करके लागू होते हैं। शैली दोबारा लिखने के लिए कुछ भी बाहर नहीं भेजा जाता।",
+  "Deux exceptions, toutes volontaires.": "दो अपवाद, दोनों वैकल्पिक।",
+  "Si vous la lancez, quelques fragments distinctifs partent vers un service séparé, qui lit des pages. Le document entier n’est pas téléversé.": "अगर आप इसे शुरू करते हैं, तो कुछ विशिष्ट अंश एक अलग सेवा को भेजे जाते हैं जो वेब पेज पढ़ती है। पूरा दस्तावेज़ अपलोड नहीं होता।",
+  "Lire avant de conclure": "निष्कर्ष से पहले पढ़ें",
+  "Six textes pour situer un indice d’écriture automatique, un taux de similitude, un caractère caché, une citation, ou une phrase à clarifier.": "छह लेख, जो स्वचालित लेखन संकेतक, समानता दर, छिपे अक्षर, उद्धरण या स्पष्ट करने योग्य वाक्य को समझने में मदद करते हैं।",
+  "Tous les guides": "सभी गाइड",
+  "Non. Rien n’est inscrit sur un serveur de l’outil. Le thème et le choix de lancer la recherche web après l’analyse restent dans ce navigateur.": "नहीं। टूल के किसी सर्वर पर कुछ भी दर्ज नहीं होता। थीम और विश्लेषण के बाद वेब खोज चलाने का आपका चुनाव इसी ब्राउज़र में रहते हैं।",
+  "Détecteur d’IA et de plagiat gratuit : collez un texte ou déposez un fichier. Indice de texte généré par IA, similitudes, caractères cachés et réécriture pour la clarté, dans le navigateur.": "मुफ़्त AI और साहित्यिक चोरी डिटेक्टर: टेक्स्ट पेस्ट करें या फ़ाइल डालें। AI से बने टेक्स्ट का संकेतक, समानताएँ, छिपे अक्षर और स्पष्टता के लिए पुनर्लेखन, ब्राउज़र में ही।",
+  "Réécrire avec un modèle de langage": "भाषा मॉडल से दोबारा लिखें"
  },
  "js": {
   "ia": "AI",

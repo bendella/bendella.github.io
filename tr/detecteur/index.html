@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <script src="/assets/theme-init.js?v=20261205r10"></script>
+  <script src="/assets/theme-init.js?v=20261205r11"></script>
   <title data-suffix=" — Metin analiz et: yapay zekâ ve intihal dedektörü">Alinéa — Metin analiz et: yapay zekâ ve intihal dedektörü</title>
   <meta name="description" content="Ücretsiz yapay zekâ ve intihal dedektörü: bir metin yapıştırın veya bir .docx ya da PDF bırakın. Yapay zekâ metin göstergesi, benzerlikler, gizli karakterler, kayıt gerekmez.">
   <meta name="google-adsense-account" content="ca-pub-7755631380768066">
@@ -28,8 +28,24 @@
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="/assets/apple-touch.png">
-  <link rel="stylesheet" href="/assets/site.css?v=20261205r10">
-  <link rel="stylesheet" href="/detecteur/styles.css?v=20261205r10">
+  <link rel="stylesheet" href="/assets/site.css?v=20261205r11">
+  <link rel="stylesheet" href="/detecteur/styles.css?v=20261205r11">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Alinéa",
+    "url": "https://detecteuriaplagiat.com/tr/detecteur/",
+    "inLanguage": "tr",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Web",
+    "browserRequirements": "Requires JavaScript",
+    "alternateName": "Yapay zekâ ve intihal dedektörü",
+    "description": "Ücretsiz yapay zekâ ve intihal dedektörü: bir metin yapıştırın veya bir dosya bırakın. Yapay zekâ üretimi metin göstergesi, benzerlikler, gizli karakterler ve açıklık için yeniden yazım, tarayıcınızda.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+    "isAccessibleForFree": true
+  }
+  </script>
   <!--langues-tete-->
   <link rel="alternate" hreflang="fr" href="https://detecteuriaplagiat.com/detecteur/">
   <link rel="alternate" hreflang="en" href="https://detecteuriaplagiat.com/en/detecteur/">
@@ -54,6 +70,7 @@
       <nav aria-label="Gezinme">
         <a href="/tr/">Ana sayfa</a>
         <a href="/tr/detecteur/" aria-current="page">Araç</a>
+        <a href="/guides/">Rehberler (Fransızca)</a>
         <a href="/tr/confidentialite.html">Gizlilik</a>
         <a href="/tr/contact.html">İletişim</a>
       </nav>
@@ -103,8 +120,10 @@
             <summary>Otomatik web araması</summary>
             <p>Küçük ve ayrı bir hizmet ayırt edici parçaları arar ve sayfaların metnini okur. Bir sayfa orana yalnızca cümle gerçekten içinde geçiyorsa sayılır. Bu hizmet olmadan veya yanıt vermezse yerel analiz ve Google bağlantıları olduğu gibi kalır.</p>
             <label for="recherche-auto"><input id="recherche-auto" type="checkbox"> Analizden sonra bu aramayı başlat</label>
-            <label for="recherche-url">Hizmet adresi</label>
-            <input id="recherche-url" type="url" inputmode="url" autocomplete="off" spellcheck="false">
+            <div id="recherche-adresse" hidden>
+              <label for="recherche-url">Hizmet adresi</label>
+              <input id="recherche-url" type="url" inputmode="url" autocomplete="off" spellcheck="false">
+            </div>
             <div class="actions">
               <button type="button" id="recherche-lancer">Web’de ara</button>
             </div>
@@ -127,33 +146,35 @@
             <button type="button" class="secondaire" id="actualiser-suggestions">Önerileri yenile</button>
           </div>
           <div id="suggestions"></div>
-          <details>
-            <summary>Bir dil modeliyle yeniden yaz (isteğe bağlı)</summary>
-            <p>Anahtar bu tarayıcıda kalır. Metin yalnızca adresini verdiğiniz hizmete ve yalnızca yeniden yazımı başlattığınızda gönderilir. Birçok sağlayıcı bir sayfadan doğrudan çağrıyı engeller: tarayıcıya izin veren bir hizmet (örneğin OpenRouter) veya size ait bir aktarıcı çalışır. Diğerleri başarısız olur; anahtar girilen adres dışında hiçbir alıcıya gitmez.</p>
-            <label for="llm-fournisseur">Hizmet</label>
-            <select id="llm-fournisseur">
-              <option value="openrouter">OpenRouter (tarayıcıdan çağrıları çoğu zaman kabul eder)</option>
-              <option value="openai">OpenAI</option>
-              <option value="mistral">Mistral</option>
-              <option value="groq">Groq</option>
-              <option value="autre">Uyumlu adres (OpenAI)</option>
-            </select>
-            <label for="llm-base">API adresi</label>
-            <input id="llm-base" type="url" inputmode="url" autocomplete="off" spellcheck="false" value="https://openrouter.ai/api/v1">
-            <label for="llm-modele">Model</label>
-            <input id="llm-modele" type="text" autocomplete="off" value="openai/gpt-4o-mini">
-            <label for="llm-cle">API anahtarı</label>
-            <input id="llm-cle" type="password" autocomplete="off" spellcheck="false">
-            <label for="llm-memo"><input id="llm-memo" type="checkbox"> Anahtarı bu cihazda hatırla (localStorage). Ortak bir bilgisayarda silin.</label>
-            <label for="llm-consigne">Üslup talimatı (isteğe bağlı)</label>
-            <textarea id="llm-consigne" placeholder="Örneğin: daha kısa, daha somut, resmî hitabı koru."></textarea>
-            <div class="actions">
-              <button type="button" id="llm-lancer">Yeniden yazım öner</button>
-              <button type="button" class="secondaire" id="llm-oublier">Anahtarı sil</button>
-            </div>
-            <p id="llm-etat" class="meta" role="status"></p>
-            <div id="llm-apercu"></div>
-          </details>
+          <template id="llm-gabarit">
+            <section id="llm-bloc">
+              <h2>Bir dil modeliyle yeniden yaz</h2>
+              <p>Anahtar bu tarayıcıda kalır. Metin yalnızca adresini verdiğiniz hizmete ve yalnızca yeniden yazımı başlattığınızda gönderilir. Birçok sağlayıcı bir sayfadan doğrudan çağrıyı engeller: tarayıcıya izin veren bir hizmet (örneğin OpenRouter) veya size ait bir aktarıcı çalışır. Diğerleri başarısız olur; anahtar girilen adres dışında hiçbir alıcıya gitmez.</p>
+              <label for="llm-fournisseur">Hizmet</label>
+              <select id="llm-fournisseur">
+                <option value="openrouter">OpenRouter (tarayıcıdan çağrıları çoğu zaman kabul eder)</option>
+                <option value="openai">OpenAI</option>
+                <option value="mistral">Mistral</option>
+                <option value="groq">Groq</option>
+                <option value="autre">Uyumlu adres (OpenAI)</option>
+              </select>
+              <label for="llm-base">API adresi</label>
+              <input id="llm-base" type="url" inputmode="url" autocomplete="off" spellcheck="false" value="https://openrouter.ai/api/v1">
+              <label for="llm-modele">Model</label>
+              <input id="llm-modele" type="text" autocomplete="off" value="openai/gpt-4o-mini">
+              <label for="llm-cle">API anahtarı</label>
+              <input id="llm-cle" type="password" autocomplete="off" spellcheck="false">
+              <label for="llm-memo"><input id="llm-memo" type="checkbox"> Anahtarı bu cihazda hatırla (localStorage). Ortak bir bilgisayarda silin.</label>
+              <label for="llm-consigne">Üslup talimatı (isteğe bağlı)</label>
+              <textarea id="llm-consigne" placeholder="Örneğin: daha kısa, daha somut, resmî hitabı koru."></textarea>
+              <div class="actions">
+                <button type="button" id="llm-lancer">Yeniden yazım öner</button>
+                <button type="button" class="secondaire" id="llm-oublier">Anahtarı sil</button>
+              </div>
+              <p id="llm-etat" class="meta" role="status"></p>
+              <div id="llm-apercu"></div>
+            </section>
+          </template>
         </section>
 
         <section class="panneau" role="tabpanel" id="pan-rapport" aria-labelledby="tab-rapport" hidden>
@@ -187,6 +208,8 @@
           <p class="js-baseline">Bir metni yakından okumak</p>
         </div>
         <nav aria-label="Alt bilgi">
+          <a href="/tr/detecteur/">Araç</a>
+          <a href="/guides/">Rehberler (Fransızca)</a>
           <a href="/tr/confidentialite.html">Gizlilik</a>
           <a href="/tr/mentions-legales.html">Yasal bilgiler</a>
           <a href="/tr/contact.html">İletişim</a>
@@ -201,9 +224,9 @@
   </footer>
   <noscript><p class="cadre">Bu sayfa JavaScript gerektirir. Analiz tarayıcınızda çalışır; betiksiz bir sürümü yoktur.</p></noscript>
   <iframe id="impression" title="Baskı önizlemesi"></iframe>
-  <script src="/assets/i18n/tr.js?v=20261205r10"></script>
-  <script src="/assets/config.js?v=20261205r10"></script>
-  <script src="/assets/site.js?v=20261205r10"></script>
+  <script src="/assets/i18n/tr.js?v=20261205r11"></script>
+  <script src="/assets/config.js?v=20261205r11"></script>
+  <script src="/assets/site.js?v=20261205r11"></script>
   <script>
     (function () {
       var demarre = false;
@@ -235,6 +258,6 @@
       });
     })();
   </script>
-  <script type="module" src="/detecteur/app.js?v=20261205r10"></script>
+  <script type="module" src="/detecteur/app.js?v=20261205r11"></script>
 </body>
 </html>

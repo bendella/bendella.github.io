@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="../assets/theme-init.js?v=20261205r11"></script>
+  <title data-suffix=" — Vérifier si un texte a été écrit par ChatGPT">Alinéa — Vérifier si un texte a été écrit par ChatGPT</title>
+  <meta name="description" content="Ce qu’un indice de style peut montrer, et ce qu’il ne peut pas dire : ni le nom du modèle, ni une preuve, avec les faux positifs et les textes trop courts.">
+  <meta name="google-adsense-account" content="ca-pub-7755631380768066">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://detecteuriaplagiat.com/guides/verifier-texte-chatgpt.html">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="Alinéa">
+  <meta property="og:title" content="Alinéa — Vérifier si un texte a été écrit par ChatGPT" data-suffix=" — Vérifier si un texte a été écrit par ChatGPT">
+  <meta property="og:description" content="Ce qu’un indice de style peut montrer, et ce qu’il ne peut pas dire : ni le nom du modèle, ni une preuve, avec les faux positifs et les textes trop courts.">
+  <meta property="og:url" content="https://detecteuriaplagiat.com/guides/verifier-texte-chatgpt.html">
+  <meta property="og:image" content="https://detecteuriaplagiat.com/assets/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Alinéa — Vérifier si un texte a été écrit par ChatGPT" data-suffix=" — Vérifier si un texte a été écrit par ChatGPT">
+  <meta name="twitter:description" content="Ce qu’un indice de style peut montrer, et ce qu’il ne peut pas dire : ni le nom du modèle, ni une preuve, avec les faux positifs et les textes trop courts.">
+  <meta name="twitter:image" content="https://detecteuriaplagiat.com/assets/og.png">
+  <meta name="theme-color" content="#f3efe6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#141210" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="stylesheet" href="../assets/site.css?v=20261205r11">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Comment vérifier si un texte a été écrit par ChatGPT",
+    "description": "Ce qu’un indice de style peut montrer, et ce qu’il ne peut pas dire : ni le nom du modèle, ni une preuve, avec les faux positifs et les textes trop courts.",
+    "inLanguage": "fr",
+    "datePublished": "2026-12-05",
+    "dateModified": "2026-12-05",
+    "mainEntityOfPage": "https://detecteuriaplagiat.com/guides/verifier-texte-chatgpt.html",
+    "author": {
+      "@type": "Person",
+      "name": "Abdeljalil Bendella"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Alinéa",
+      "url": "https://detecteuriaplagiat.com/"
+    }
+  }
+  </script>
+</head>
+<body class="page-texte">
+  <a class="skip" href="#contenu">Aller au contenu</a>
+  <header class="masthead">
+    <div class="cadre masthead-int">
+      <a class="logo" href="../">
+        <img src="../assets/logo.svg" width="36" height="36" alt="">
+        <span class="logo-nom js-marque">Alinéa</span>
+      </a>
+      <nav aria-label="Navigation">
+        <a href="../">Accueil</a>
+        <a href="../detecteur/">L’outil</a>
+        <a href="./">Guides</a>
+        <a href="../confidentialite.html">Confidentialité</a>
+      </nav>
+      <div class="masthead-actions">
+        <button type="button" class="secondaire" id="theme" aria-pressed="false">Thème sombre</button>
+        <a class="bouton" href="../detecteur/">Analyser un texte</a>
+      </div>
+    </div>
+  </header>
+  <main id="contenu" class="cadre prose" tabindex="-1">
+    <p class="surtitre"><a href="./">Guides</a></p>
+    <h1>Comment vérifier si un texte a été écrit par ChatGPT</h1>
+    <p class="article-meta">Par Abdeljalil Bendella · 5 décembre 2026</p>
+
+    <p>La question revient souvent&nbsp;: ce paragraphe a-t-il été écrit par ChatGPT&nbsp;? On aimerait une réponse oui ou non. Aucune page publique ne peut la donner de façon sûre, et celle-ci non plus. Un indice de style dit quelque chose sur la forme du texte. Il ne dit pas quel produit l’a produit, ni même s’il a été produit par un modèle.</p>
+    <p>ChatGPT, Claude, Gemini, un modèle plus petit, un texte humain repris dans un éditeur, un mélange des deux&nbsp;: le fichier que vous collez ne porte pas cette étiquette. Ce guide explique ce que l’on peut regarder, où les erreurs sont fréquentes, et comment la page Alinéa présente son propre indice pour ne pas transformer un doute en accusation.</p>
+
+    <h2>Ce que le score regarde vraiment</h2>
+    <p>L’indice de cette page est une heuristique, pas un modèle entraîné sur des copies d’élèves. Il s’appuie sur des habitudes que l’on voit souvent dans des textes très lisses&nbsp;: des phrases dont la longueur varie peu, des formules passe-partout, des connecteurs placés en tête de phrase, des énumérations par trois. Ce sont des signes de style. Ils ne sont pas une signature de ChatGPT en particulier.</p>
+    <p>Un passage est classé par un score. À partir d’un seuil interne de 0,55, la page le présente comme plutôt généré, sauf si vous dites le contraire. Entre 0,40 et 0,55, il est en zone grise&nbsp;: il est montré, souligné, et il n’entre pas dans le pourcentage tant que vous ne le confirmez pas. En dessous, il est plutôt traité comme peu signalé. Ces seuils sont ceux de cette page. Ce ne sont pas ceux d’un éditeur de modèle, et ce n’est pas le modèle de Compilatio.</p>
+
+    <h2>Le faux positif&nbsp;: un humain qui écrit trop régulier</h2>
+    <p>Le français administratif, le compte rendu de réunion, la copie très scolaire, le paragraphe de méthode dans un rapport de stage&nbsp;: tout cela vise souvent la neutralité. Les phrases ont la même taille. Les connecteurs reviennent. Le vocabulaire est abstrait. Un indice de style peut s’allumer alors que la personne a écrit chaque mot.</p>
+    <p>C’est le faux positif le plus courant, et le plus injuste si on s’arrête au pourcentage. La page le dit dans son avertissement&nbsp;: un texte humain très normé peut être signalé à tort. Le bon réflexe est d’ouvrir le passage, de lire les indices affichés (formules repérées, variation de longueur, connecteurs), puis de choisir vous-même&nbsp;: plutôt humain, incertain, ou plutôt généré. Ce choix recalcule le taux.</p>
+
+    <h2>Le faux négatif&nbsp;: un texte généré qui ne «&nbsp;sonne&nbsp;» pas</h2>
+    <p>L’erreur inverse est aussi banale. Un texte généré puis coupé, mélangé à des notes personnelles, traduit, ou simplement sobre, peut ne rien déclencher. Les modèles récents varient davantage la longueur des phrases quand on le leur demande. Un auteur qui dicte une consigne précise obtient souvent un texte moins «&nbsp;typique&nbsp;» que les exemples de 2023.</p>
+    <p>Il ne faut donc pas conclure qu’un passage est humain parce que le pourcentage est bas. L’avertissement de la page est symétrique&nbsp;: un texte généré sobrement peut ne rien déclencher. L’indice est une lampe, pas une clôture.</p>
+
+    <h2>Textes courts&nbsp;: pourquoi le pourcentage disparaît</h2>
+    <p>Sur un très court message, un seul paragraphe signalé représenterait toute la copie. Afficher 100&nbsp;% serait absurde. La page évite cela de deux façons. En dessous de 50 mots hors bibliographie, elle ne calcule pas de pourcentage d’écriture automatique. C’est le même ordre de grandeur que le seuil public souvent cité pour Compilatio, sans que cette page soit Compilatio.</p>
+    <p>S’il y a assez de mots mais moins de trois passages, elle n’affiche pas non plus un pourcentage. Elle montre un indice moyen, de 0 à 1, pondéré par la longueur des passages, et cet indice n’entre pas dans le score global. Un texte de quelques lignes ne doit pas être jugé comme un mémoire.</p>
+
+    <h2>Ce qu’il ne faut pas demander à la réécriture</h2>
+    <p>Après un indice élevé, la tentation est de «&nbsp;faire passer&nbsp;» le texte. Ce n’est pas l’usage de la réécriture proposée ici. Elle sert à rendre une phrase plus claire et plus concrète&nbsp;: moins de formules creuses, moins de rythme mécanique. Elle ne sert pas à rendre un texte indétectable, ni à contourner Compilatio, Turnitin ou un autre détecteur.</p>
+    <p>Changer le style ne règle pas non plus une source manquante. Si l’idée ou les mots viennent d’ailleurs, il faut les citer, que la phrase soit lourde ou légère. Le guide <a href="citer-ses-sources.html">bien citer ses sources</a> et celui sur le <a href="ameliorer-le-style.html">style</a> séparent ces deux gestes, que l’on mélange trop souvent.</p>
+
+    <h2>Une façon de vérifier sans accuser trop vite</h2>
+    <p>Lisez d’abord le texte comme un lecteur, avant tout score. Repérez ce qui est personnel, daté, local, ou au contraire entièrement général. Déposez ensuite le passage dans l’outil, avec les sources si vous en avez. Regardez les passages un par un, pas le seul pourcentage. Écartez la zone grise tant que vous n’avez pas de raison de la confirmer. Si le texte est court, traitez l’indice moyen comme un signal faible.</p>
+    <p>Gardez une place pour l’incertitude. Dire «&nbsp;ce passage a le style d’un texte très lisse&nbsp;» est souvent défendable. Dire «&nbsp;ceci a été écrit par ChatGPT&nbsp;» ne l’est presque jamais à partir d’un seul indice. Le <a href="detecteur-ia-gratuit.html">détecteur gratuit</a> de cette page est fait pour la première phrase, pas pour la seconde.</p>
+
+    <aside class="cta-article">
+      <h2>Passer le texte à la page</h2>
+      <p>Collez un passage ou déposez un fichier. Le calcul reste dans le navigateur. Rien n’est une preuve&nbsp;: le rapport sert à lire, pas à trancher.</p>
+      <a class="bouton" href="../detecteur/">Ouvrir l’outil</a>
+    </aside>
+    <nav class="article-liens" aria-label="Autres guides">
+      <h2>À lire aussi</h2>
+      <ul>
+        <li><a href="detecteur-ia-gratuit.html">Détecteur d’IA gratuit, sans inscription</a></li>
+        <li><a href="ameliorer-le-style.html">Améliorer le style d’un texte</a></li>
+        <li><a href="citer-ses-sources.html">Citer ses sources</a></li>
+      </ul>
+    </nav>
+  </main>
+  <footer class="pied">
+    <div class="cadre">
+      <div class="pied-grille">
+        <div>
+          <a class="logo" href="../">
+            <img src="../assets/logo.svg" width="36" height="36" alt="">
+            <span class="js-marque">Alinéa</span>
+          </a>
+          <p class="js-baseline">Lire un texte de près</p>
+        </div>
+        <nav aria-label="Pied de page">
+          <a href="../detecteur/">L’outil</a>
+          <a href="./">Guides</a>
+          <a href="../confidentialite.html">Confidentialité</a>
+          <a href="../contact.html">Contact</a>
+        </nav>
+        <div>
+          <p><a class="js-email" href="mailto:contact@detecteuriaplagiat.com">contact@detecteuriaplagiat.com</a></p>
+          <button type="button" class="lien-bouton" data-cookies-ouvrir>Gérer les cookies</button>
+        </div>
+      </div>
+      <p class="pied-fin">© <span class="js-marque">Alinéa</span> · Hébergé par GitHub Pages</p>
+    </div>
+  </footer>
+  <script src="../assets/config.js?v=20261205r11"></script>
+  <script src="../assets/site.js?v=20261205r11"></script>
+</body>
+</html>

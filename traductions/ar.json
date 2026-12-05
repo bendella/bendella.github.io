@@ -220,7 +220,17 @@
   "Ouvrir un message. Une réponse n’est pas instantanée.": "افتح رسالة. الرد ليس فوريًا.",
   "Ne joignez pas un document confidentiel si vous n’en avez pas besoin pour expliquer le problème. L’analyse, elle, se fait dans": "لا ترفق مستندًا سريًا إلا إذا احتجت إليه لشرح المشكلة. أما التحليل فيجري في",
   "l’outil": "الأداة",
-  ", sans envoi du texte.": "، دون إرسال النص."
+  ", sans envoi du texte.": "، دون إرسال النص.",
+  "Guides": "أدلة (بالفرنسية)",
+  "Les suggestions de clarté s’appliquent une à une, dans la page. Rien n’est envoyé pour réécrire le style.": "تُطبَّق اقتراحات الوضوح واحدًا تلو الآخر داخل الصفحة. لا يُرسَل أي شيء لإعادة صياغة الأسلوب.",
+  "Deux exceptions, toutes volontaires.": "استثناءان، وكلاهما اختياري.",
+  "Si vous la lancez, quelques fragments distinctifs partent vers un service séparé, qui lit des pages. Le document entier n’est pas téléversé.": "إذا شغّلته، تُرسَل بضعة مقاطع مميّزة إلى خدمة منفصلة تقرأ صفحات الويب. لا يُرفَع المستند كاملًا.",
+  "Lire avant de conclure": "اقرأ قبل أن تحكم",
+  "Six textes pour situer un indice d’écriture automatique, un taux de similitude, un caractère caché, une citation, ou une phrase à clarifier.": "ستة نصوص تساعدك على فهم مؤشر الكتابة الآلية، ونسبة التشابه، والحرف المخفي، والاقتباس، والجملة التي تحتاج إلى توضيح.",
+  "Tous les guides": "كل الأدلة",
+  "Non. Rien n’est inscrit sur un serveur de l’outil. Le thème et le choix de lancer la recherche web après l’analyse restent dans ce navigateur.": "لا. لا يُسجَّل أي شيء على خادم الأداة. يبقى المظهر واختيارك تشغيل البحث على الويب بعد التحليل في هذا المتصفح.",
+  "Détecteur d’IA et de plagiat gratuit : collez un texte ou déposez un fichier. Indice de texte généré par IA, similitudes, caractères cachés et réécriture pour la clarté, dans le navigateur.": "كاشف مجاني للذكاء الاصطناعي والسرقة الأدبية: الصق نصًا أو أودِع ملفًا. مؤشر النص المولَّد بالذكاء الاصطناعي، والتشابهات، والأحرف المخفية، وإعادة الصياغة من أجل الوضوح، داخل المتصفح.",
+  "Réécrire avec un modèle de langage": "إعادة الصياغة بنموذج لغوي"
  },
  "js": {
   "ia": "ذكاء اصطناعي",

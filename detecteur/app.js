@@ -1,11 +1,11 @@
-import { analyserDocument, chargerTexte } from "./lib/analyse.js?v=20261205r10";
-import { classerPages, RECHERCHE_URL_DEFAUT } from "./lib/web.js?v=20261205r10";
-import { EXEMPLE_DOCUMENT, EXEMPLE_SOURCE, EXEMPLE_SOURCE_NOM } from "./lib/exemple.js?v=20261205r10";
-import { decoderTexte, ouvrirFichier } from "./lib/extraction.js?v=20261205r10";
-import { genererRapport } from "./lib/rapport.js?v=20261205r10";
-import { appliquerSuggestion, suggerer } from "./lib/reecriture.js?v=20261205r10";
-import { nb, t, tn } from "./lib/i18n.js?v=20261205r10";
-import { indiceFr, listeSuggestions, niveauIndice, panneauAlt, panneauIa, panneauSim, pctFr, libelleCouleur } from "./lib/vue.js?v=20261205r10";
+import { analyserDocument, chargerTexte } from "./lib/analyse.js?v=20261205r11";
+import { classerPages, RECHERCHE_URL_DEFAUT } from "./lib/web.js?v=20261205r11";
+import { EXEMPLE_DOCUMENT, EXEMPLE_SOURCE, EXEMPLE_SOURCE_NOM } from "./lib/exemple.js?v=20261205r11";
+import { decoderTexte, ouvrirFichier } from "./lib/extraction.js?v=20261205r11";
+import { genererRapport } from "./lib/rapport.js?v=20261205r11";
+import { appliquerSuggestion, suggerer } from "./lib/reecriture.js?v=20261205r11";
+import { nb, t, tn } from "./lib/i18n.js?v=20261205r11";
+import { indiceFr, listeSuggestions, niveauIndice, panneauAlt, panneauIa, panneauSim, pctFr, libelleCouleur } from "./lib/vue.js?v=20261205r11";
 
 const $ = (sel) => document.querySelector(sel);
 const ONGLET_IDS = ["texte", "ia", "sim", "alt", "reecriture", "rapport"];
@@ -391,6 +391,21 @@ function basculerTheme() {
   theme(sombre ? "dark" : "light");
 }
 
+function pageAvancee() {
+  return new URLSearchParams(location.search).get("avance") === "1";
+}
+
+function monterLlm() {
+  const adresse = document.getElementById("recherche-adresse");
+  if (adresse) adresse.hidden = !pageAvancee();
+  if (!pageAvancee()) return false;
+  const gabarit = document.getElementById("llm-gabarit");
+  const pan = document.getElementById("pan-reecriture");
+  if (!gabarit || !pan) return false;
+  if (!document.getElementById("llm-fournisseur")) pan.appendChild(gabarit.content.cloneNode(true));
+  return Boolean(document.getElementById("llm-fournisseur"));
+}
+
 function chargerCleLocale() {
   try {
     const garde = JSON.parse(localStorage.getItem(CLE_LLM) || "null");
@@ -561,20 +576,24 @@ $("#imprimer").addEventListener("click", () => {
   frame.srcdoc = rapportHtml();
   frame.onload = () => frame.contentWindow?.print();
 });
-$("#llm-fournisseur").addEventListener("change", () => {
-  const f = FOURNISSEURS[$("#llm-fournisseur").value];
-  if (!f || $("#llm-fournisseur").value === "autre") return;
-  $("#llm-base").value = f.base;
-  $("#llm-modele").value = f.modele;
-});
-$("#llm-lancer").addEventListener("click", lancerLlm);
-$("#llm-oublier").addEventListener("click", () => {
-  $("#llm-cle").value = "";
-  $("#llm-memo").checked = false;
-  localStorage.removeItem(CLE_LLM);
-  $("#llm-etat").textContent = t("Clé effacée de cet appareil.");
-});
-$("#llm-memo").addEventListener("change", memoriserCle);
+const llmActif = monterLlm();
+if (llmActif) {
+  $("#llm-fournisseur").addEventListener("change", () => {
+    const f = FOURNISSEURS[$("#llm-fournisseur").value];
+    if (!f || $("#llm-fournisseur").value === "autre") return;
+    $("#llm-base").value = f.base;
+    $("#llm-modele").value = f.modele;
+  });
+  $("#llm-lancer").addEventListener("click", lancerLlm);
+  $("#llm-oublier").addEventListener("click", () => {
+    $("#llm-cle").value = "";
+    $("#llm-memo").checked = false;
+    localStorage.removeItem(CLE_LLM);
+    $("#llm-etat").textContent = t("Clé effacée de cet appareil.");
+  });
+  $("#llm-memo").addEventListener("change", memoriserCle);
+  chargerCleLocale();
+}
 
 const onglets = $(".onglets");
 onglets.addEventListener("click", (ev) => {
@@ -700,19 +719,28 @@ depot.addEventListener("drop", (ev) => {
 });
 
 function chargerRechercheLocale() {
-  $("#recherche-url").value = RECHERCHE_URL_DEFAUT;
+  const zone = $("#recherche-url");
+  zone.value = RECHERCHE_URL_DEFAUT;
   try {
     const garde = JSON.parse(localStorage.getItem("detecteur.recherche") || "null");
     if (!garde) return;
-    if (garde.url) $("#recherche-url").value = garde.url;
+    if (pageAvancee() && garde.url) zone.value = garde.url;
     $("#recherche-auto").checked = Boolean(garde.auto);
   } catch {
     localStorage.removeItem("detecteur.recherche");
   }
 }
 function memoriserRecherche() {
+  let url = RECHERCHE_URL_DEFAUT;
+  try {
+    const garde = JSON.parse(localStorage.getItem("detecteur.recherche") || "null");
+    if (garde?.url) url = garde.url;
+  } catch {
+    /* garde illisible : on repart de l’adresse par défaut */
+  }
+  if (pageAvancee()) url = $("#recherche-url").value.trim() || RECHERCHE_URL_DEFAUT;
   localStorage.setItem("detecteur.recherche", JSON.stringify({
-    url: $("#recherche-url").value.trim(),
+    url,
     auto: $("#recherche-auto").checked,
   }));
 }
@@ -720,7 +748,6 @@ $("#recherche-url").addEventListener("change", memoriserRecherche);
 $("#recherche-auto").addEventListener("change", memoriserRecherche);
 
 poserThemeInitial();
-chargerCleLocale();
 chargerRechercheLocale();
 dessinerSources();
 dessinerResultats();

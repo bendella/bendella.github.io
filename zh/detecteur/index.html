@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <script src="/assets/theme-init.js?v=20261205r10"></script>
+  <script src="/assets/theme-init.js?v=20261205r11"></script>
   <title data-suffix=" — 分析文本：AI 与抄袭检测工具">Alinéa — 分析文本：AI 与抄袭检测工具</title>
   <meta name="description" content="免费 AI 与抄袭检测工具：粘贴文本或放入 .docx 或 PDF。AI 生成文本指数、相似度、隐藏字符，无需注册。">
   <meta name="google-adsense-account" content="ca-pub-7755631380768066">
@@ -28,8 +28,24 @@
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="/assets/apple-touch.png">
-  <link rel="stylesheet" href="/assets/site.css?v=20261205r10">
-  <link rel="stylesheet" href="/detecteur/styles.css?v=20261205r10">
+  <link rel="stylesheet" href="/assets/site.css?v=20261205r11">
+  <link rel="stylesheet" href="/detecteur/styles.css?v=20261205r11">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Alinéa",
+    "url": "https://detecteuriaplagiat.com/zh/detecteur/",
+    "inLanguage": "zh-Hans",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Web",
+    "browserRequirements": "Requires JavaScript",
+    "alternateName": "AI 与抄袭检测工具",
+    "description": "免费 AI 与抄袭检测器：粘贴文本或拖入文件。AI 生成文本指标、相似内容、隐藏字符以及提升清晰度的改写，全部在浏览器中完成。",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+    "isAccessibleForFree": true
+  }
+  </script>
   <!--langues-tete-->
   <link rel="alternate" hreflang="fr" href="https://detecteuriaplagiat.com/detecteur/">
   <link rel="alternate" hreflang="en" href="https://detecteuriaplagiat.com/en/detecteur/">
@@ -54,6 +70,7 @@
       <nav aria-label="导航">
         <a href="/zh/">首页</a>
         <a href="/zh/detecteur/" aria-current="page">工具</a>
+        <a href="/guides/">指南（法语）</a>
         <a href="/zh/confidentialite.html">隐私</a>
         <a href="/zh/contact.html">联系</a>
       </nav>
@@ -103,8 +120,10 @@
             <summary>自动网络搜索</summary>
             <p>一个小型的独立服务会搜索有辨识度的片段并读取页面文字。只有当句子确实出现在页面中时，该页面才计入比例。没有该服务或服务无响应时，本地分析和 Google 链接不受影响。</p>
             <label for="recherche-auto"><input id="recherche-auto" type="checkbox"> 分析后执行此搜索</label>
-            <label for="recherche-url">服务地址</label>
-            <input id="recherche-url" type="url" inputmode="url" autocomplete="off" spellcheck="false">
+            <div id="recherche-adresse" hidden>
+              <label for="recherche-url">服务地址</label>
+              <input id="recherche-url" type="url" inputmode="url" autocomplete="off" spellcheck="false">
+            </div>
             <div class="actions">
               <button type="button" id="recherche-lancer">在网上搜索</button>
             </div>
@@ -127,33 +146,35 @@
             <button type="button" class="secondaire" id="actualiser-suggestions">刷新建议</button>
           </div>
           <div id="suggestions"></div>
-          <details>
-            <summary>用语言模型改写（可选）</summary>
-            <p>密钥保存在本浏览器中。文本只会发送到您提供地址的服务，并且只在您开始改写时发送。许多服务商会阻止网页直接调用：允许浏览器调用的服务（例如 OpenRouter）或您自己的中转可以使用。其他服务会调用失败，但密钥不会被发送到您填写的地址以外的任何地方。</p>
-            <label for="llm-fournisseur">服务</label>
-            <select id="llm-fournisseur">
-              <option value="openrouter">OpenRouter（通常接受浏览器调用）</option>
-              <option value="openai">OpenAI</option>
-              <option value="mistral">Mistral</option>
-              <option value="groq">Groq</option>
-              <option value="autre">兼容地址（OpenAI）</option>
-            </select>
-            <label for="llm-base">API 地址</label>
-            <input id="llm-base" type="url" inputmode="url" autocomplete="off" spellcheck="false" value="https://openrouter.ai/api/v1">
-            <label for="llm-modele">模型</label>
-            <input id="llm-modele" type="text" autocomplete="off" value="openai/gpt-4o-mini">
-            <label for="llm-cle">API 密钥</label>
-            <input id="llm-cle" type="password" autocomplete="off" spellcheck="false">
-            <label for="llm-memo"><input id="llm-memo" type="checkbox"> 在本设备上记住密钥（localStorage）。在共用电脑上请清除。</label>
-            <label for="llm-consigne">文风要求（可选）</label>
-            <textarea id="llm-consigne" placeholder="例如：更简短、更具体、保持正式语气。"></textarea>
-            <div class="actions">
-              <button type="button" id="llm-lancer">生成改写建议</button>
-              <button type="button" class="secondaire" id="llm-oublier">清除密钥</button>
-            </div>
-            <p id="llm-etat" class="meta" role="status"></p>
-            <div id="llm-apercu"></div>
-          </details>
+          <template id="llm-gabarit">
+            <section id="llm-bloc">
+              <h2>用语言模型改写</h2>
+              <p>密钥保存在本浏览器中。文本只会发送到您提供地址的服务，并且只在您开始改写时发送。许多服务商会阻止网页直接调用：允许浏览器调用的服务（例如 OpenRouter）或您自己的中转可以使用。其他服务会调用失败，但密钥不会被发送到您填写的地址以外的任何地方。</p>
+              <label for="llm-fournisseur">服务</label>
+              <select id="llm-fournisseur">
+                <option value="openrouter">OpenRouter（通常接受浏览器调用）</option>
+                <option value="openai">OpenAI</option>
+                <option value="mistral">Mistral</option>
+                <option value="groq">Groq</option>
+                <option value="autre">兼容地址（OpenAI）</option>
+              </select>
+              <label for="llm-base">API 地址</label>
+              <input id="llm-base" type="url" inputmode="url" autocomplete="off" spellcheck="false" value="https://openrouter.ai/api/v1">
+              <label for="llm-modele">模型</label>
+              <input id="llm-modele" type="text" autocomplete="off" value="openai/gpt-4o-mini">
+              <label for="llm-cle">API 密钥</label>
+              <input id="llm-cle" type="password" autocomplete="off" spellcheck="false">
+              <label for="llm-memo"><input id="llm-memo" type="checkbox"> 在本设备上记住密钥（localStorage）。在共用电脑上请清除。</label>
+              <label for="llm-consigne">文风要求（可选）</label>
+              <textarea id="llm-consigne" placeholder="例如：更简短、更具体、保持正式语气。"></textarea>
+              <div class="actions">
+                <button type="button" id="llm-lancer">生成改写建议</button>
+                <button type="button" class="secondaire" id="llm-oublier">清除密钥</button>
+              </div>
+              <p id="llm-etat" class="meta" role="status"></p>
+              <div id="llm-apercu"></div>
+            </section>
+          </template>
         </section>
 
         <section class="panneau" role="tabpanel" id="pan-rapport" aria-labelledby="tab-rapport" hidden>
@@ -187,6 +208,8 @@
           <p class="js-baseline">细读文本</p>
         </div>
         <nav aria-label="页脚">
+          <a href="/zh/detecteur/">工具</a>
+          <a href="/guides/">指南（法语）</a>
           <a href="/zh/confidentialite.html">隐私</a>
           <a href="/zh/mentions-legales.html">法律声明</a>
           <a href="/zh/contact.html">联系</a>
@@ -201,9 +224,9 @@
   </footer>
   <noscript><p class="cadre">本页需要 JavaScript。分析在您的浏览器中运行；没有无脚本版本。</p></noscript>
   <iframe id="impression" title="打印预览"></iframe>
-  <script src="/assets/i18n/zh.js?v=20261205r10"></script>
-  <script src="/assets/config.js?v=20261205r10"></script>
-  <script src="/assets/site.js?v=20261205r10"></script>
+  <script src="/assets/i18n/zh.js?v=20261205r11"></script>
+  <script src="/assets/config.js?v=20261205r11"></script>
+  <script src="/assets/site.js?v=20261205r11"></script>
   <script>
     (function () {
       var demarre = false;
@@ -235,6 +258,6 @@
       });
     })();
   </script>
-  <script type="module" src="/detecteur/app.js?v=20261205r10"></script>
+  <script type="module" src="/detecteur/app.js?v=20261205r11"></script>
 </body>
 </html>

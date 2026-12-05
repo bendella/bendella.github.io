@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <script src="/assets/theme-init.js?v=20261205r10"></script>
+  <script src="/assets/theme-init.js?v=20261205r11"></script>
   <title data-suffix=" — टेक्स्ट का विश्लेषण: AI और साहित्यिक चोरी डिटेक्टर">Alinéa — टेक्स्ट का विश्लेषण: AI और साहित्यिक चोरी डिटेक्टर</title>
   <meta name="description" content="मुफ़्त AI और साहित्यिक चोरी डिटेक्टर: टेक्स्ट चिपकाएँ या .docx या PDF डालें। AI से बने टेक्स्ट का संकेतक, समानताएँ, छिपे अक्षर, बिना साइन-अप।">
   <meta name="google-adsense-account" content="ca-pub-7755631380768066">
@@ -28,8 +28,24 @@
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="/assets/apple-touch.png">
-  <link rel="stylesheet" href="/assets/site.css?v=20261205r10">
-  <link rel="stylesheet" href="/detecteur/styles.css?v=20261205r10">
+  <link rel="stylesheet" href="/assets/site.css?v=20261205r11">
+  <link rel="stylesheet" href="/detecteur/styles.css?v=20261205r11">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Alinéa",
+    "url": "https://detecteuriaplagiat.com/hi/detecteur/",
+    "inLanguage": "hi",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Web",
+    "browserRequirements": "Requires JavaScript",
+    "alternateName": "AI और साहित्यिक चोरी डिटेक्टर",
+    "description": "मुफ़्त AI और साहित्यिक चोरी डिटेक्टर: टेक्स्ट पेस्ट करें या फ़ाइल डालें। AI से बने टेक्स्ट का संकेतक, समानताएँ, छिपे अक्षर और स्पष्टता के लिए पुनर्लेखन, ब्राउज़र में ही।",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+    "isAccessibleForFree": true
+  }
+  </script>
   <!--langues-tete-->
   <link rel="alternate" hreflang="fr" href="https://detecteuriaplagiat.com/detecteur/">
   <link rel="alternate" hreflang="en" href="https://detecteuriaplagiat.com/en/detecteur/">
@@ -54,6 +70,7 @@
       <nav aria-label="नेविगेशन">
         <a href="/hi/">होम</a>
         <a href="/hi/detecteur/" aria-current="page">टूल</a>
+        <a href="/guides/">गाइड (फ़्रेंच में)</a>
         <a href="/hi/confidentialite.html">गोपनीयता</a>
         <a href="/hi/contact.html">संपर्क</a>
       </nav>
@@ -103,8 +120,10 @@
             <summary>स्वचालित वेब खोज</summary>
             <p>एक छोटी, अलग सेवा विशिष्ट अंश खोजती है और पेजों का टेक्स्ट पढ़ती है। कोई पेज दर में तभी गिना जाता है जब वाक्य सचमुच उसमें हो। इस सेवा के बिना, या अगर यह जवाब न दे, तो स्थानीय विश्लेषण और Google लिंक पूरे बने रहते हैं।</p>
             <label for="recherche-auto"><input id="recherche-auto" type="checkbox"> विश्लेषण के बाद यह खोज चलाएँ</label>
-            <label for="recherche-url">सेवा का पता</label>
-            <input id="recherche-url" type="url" inputmode="url" autocomplete="off" spellcheck="false">
+            <div id="recherche-adresse" hidden>
+              <label for="recherche-url">सेवा का पता</label>
+              <input id="recherche-url" type="url" inputmode="url" autocomplete="off" spellcheck="false">
+            </div>
             <div class="actions">
               <button type="button" id="recherche-lancer">वेब पर खोजें</button>
             </div>
@@ -127,33 +146,35 @@
             <button type="button" class="secondaire" id="actualiser-suggestions">सुझाव ताज़ा करें</button>
           </div>
           <div id="suggestions"></div>
-          <details>
-            <summary>भाषा मॉडल से पुनर्लेखन (वैकल्पिक)</summary>
-            <p>कुंजी इसी ब्राउज़र में रहती है। टेक्स्ट केवल उस सेवा को भेजा जाता है जिसका पता आप देते हैं, और केवल तब जब आप पुनर्लेखन शुरू करते हैं। कई प्रदाता वेब पेज से सीधा अनुरोध रोकते हैं: ब्राउज़र की अनुमति देने वाली सेवा (जैसे OpenRouter) या आपका अपना रिले काम करता है। बाकी विफल हो जाते हैं, और कुंजी डाले गए पते के अलावा किसी और के पास नहीं जाती।</p>
-            <label for="llm-fournisseur">सेवा</label>
-            <select id="llm-fournisseur">
-              <option value="openrouter">OpenRouter (ब्राउज़र से अनुरोध अक्सर स्वीकार)</option>
-              <option value="openai">OpenAI</option>
-              <option value="mistral">Mistral</option>
-              <option value="groq">Groq</option>
-              <option value="autre">संगत पता (OpenAI)</option>
-            </select>
-            <label for="llm-base">API पता</label>
-            <input id="llm-base" type="url" inputmode="url" autocomplete="off" spellcheck="false" value="https://openrouter.ai/api/v1">
-            <label for="llm-modele">मॉडल</label>
-            <input id="llm-modele" type="text" autocomplete="off" value="openai/gpt-4o-mini">
-            <label for="llm-cle">API कुंजी</label>
-            <input id="llm-cle" type="password" autocomplete="off" spellcheck="false">
-            <label for="llm-memo"><input id="llm-memo" type="checkbox"> इस डिवाइस पर कुंजी याद रखें (localStorage)। साझा कंप्यूटर पर इसे मिटा दें।</label>
-            <label for="llm-consigne">शैली निर्देश (वैकल्पिक)</label>
-            <textarea id="llm-consigne" placeholder="जैसे: छोटा, अधिक ठोस, औपचारिक लहजा रखें।"></textarea>
-            <div class="actions">
-              <button type="button" id="llm-lancer">पुनर्लेखन सुझाएँ</button>
-              <button type="button" class="secondaire" id="llm-oublier">कुंजी मिटाएँ</button>
-            </div>
-            <p id="llm-etat" class="meta" role="status"></p>
-            <div id="llm-apercu"></div>
-          </details>
+          <template id="llm-gabarit">
+            <section id="llm-bloc">
+              <h2>भाषा मॉडल से दोबारा लिखें</h2>
+              <p>कुंजी इसी ब्राउज़र में रहती है। टेक्स्ट केवल उस सेवा को भेजा जाता है जिसका पता आप देते हैं, और केवल तब जब आप पुनर्लेखन शुरू करते हैं। कई प्रदाता वेब पेज से सीधा अनुरोध रोकते हैं: ब्राउज़र की अनुमति देने वाली सेवा (जैसे OpenRouter) या आपका अपना रिले काम करता है। बाकी विफल हो जाते हैं, और कुंजी डाले गए पते के अलावा किसी और के पास नहीं जाती।</p>
+              <label for="llm-fournisseur">सेवा</label>
+              <select id="llm-fournisseur">
+                <option value="openrouter">OpenRouter (ब्राउज़र से अनुरोध अक्सर स्वीकार)</option>
+                <option value="openai">OpenAI</option>
+                <option value="mistral">Mistral</option>
+                <option value="groq">Groq</option>
+                <option value="autre">संगत पता (OpenAI)</option>
+              </select>
+              <label for="llm-base">API पता</label>
+              <input id="llm-base" type="url" inputmode="url" autocomplete="off" spellcheck="false" value="https://openrouter.ai/api/v1">
+              <label for="llm-modele">मॉडल</label>
+              <input id="llm-modele" type="text" autocomplete="off" value="openai/gpt-4o-mini">
+              <label for="llm-cle">API कुंजी</label>
+              <input id="llm-cle" type="password" autocomplete="off" spellcheck="false">
+              <label for="llm-memo"><input id="llm-memo" type="checkbox"> इस डिवाइस पर कुंजी याद रखें (localStorage)। साझा कंप्यूटर पर इसे मिटा दें।</label>
+              <label for="llm-consigne">शैली निर्देश (वैकल्पिक)</label>
+              <textarea id="llm-consigne" placeholder="जैसे: छोटा, अधिक ठोस, औपचारिक लहजा रखें।"></textarea>
+              <div class="actions">
+                <button type="button" id="llm-lancer">पुनर्लेखन सुझाएँ</button>
+                <button type="button" class="secondaire" id="llm-oublier">कुंजी मिटाएँ</button>
+              </div>
+              <p id="llm-etat" class="meta" role="status"></p>
+              <div id="llm-apercu"></div>
+            </section>
+          </template>
         </section>
 
         <section class="panneau" role="tabpanel" id="pan-rapport" aria-labelledby="tab-rapport" hidden>
@@ -187,6 +208,8 @@
           <p class="js-baseline">टेक्स्ट को बारीकी से पढ़ना</p>
         </div>
         <nav aria-label="फ़ुटर">
+          <a href="/hi/detecteur/">टूल</a>
+          <a href="/guides/">गाइड (फ़्रेंच में)</a>
           <a href="/hi/confidentialite.html">गोपनीयता</a>
           <a href="/hi/mentions-legales.html">कानूनी सूचना</a>
           <a href="/hi/contact.html">संपर्क</a>
@@ -201,9 +224,9 @@
   </footer>
   <noscript><p class="cadre">इस पेज को JavaScript चाहिए। विश्लेषण आपके ब्राउज़र में चलता है; बिना स्क्रिप्ट का कोई संस्करण नहीं है।</p></noscript>
   <iframe id="impression" title="प्रिंट पूर्वावलोकन"></iframe>
-  <script src="/assets/i18n/hi.js?v=20261205r10"></script>
-  <script src="/assets/config.js?v=20261205r10"></script>
-  <script src="/assets/site.js?v=20261205r10"></script>
+  <script src="/assets/i18n/hi.js?v=20261205r11"></script>
+  <script src="/assets/config.js?v=20261205r11"></script>
+  <script src="/assets/site.js?v=20261205r11"></script>
   <script>
     (function () {
       var demarre = false;
@@ -235,6 +258,6 @@
       });
     })();
   </script>
-  <script type="module" src="/detecteur/app.js?v=20261205r10"></script>
+  <script type="module" src="/detecteur/app.js?v=20261205r11"></script>
 </body>
 </html>
