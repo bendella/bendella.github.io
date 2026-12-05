@@ -38,7 +38,7 @@ function ecrire(chemin, contenu) {
 /** Textes laissés tels quels : noms propres, adresses, extensions de fichier. */
 function aGarder(cle) {
   return /^(<!doctype|https?:\/\/|www\.|[\w.-]+@[\w.-]+$|ca-pub-|assets\/|\.[a-z]+$|ads\.txt$|\(\.txt, \.docx, \.pdf\)$)/i.test(cle)
-    || ["Alinéa", "OpenAI", "Mistral", "Groq", "CNIL", "CNDP", "Langue"].includes(cle)
+    || ["Alinéa", "Abdeljalil Bendella", "OpenAI", "Mistral", "Groq", "CNIL", "CNDP", "Langue"].includes(cle)
     || LANGUES.some((l) => l.nom === cle);
 }
 
@@ -98,7 +98,10 @@ function adresse(valeur, page, code) {
   return chemin + u.search + u.hash;
 }
 
+const sansEntites = (s) => normaliser(s.replace(/&nbsp;|\u00a0/g, " "));
+
 function traduirePage(page, langue, dico, dicoJs) {
+  const dicoSimple = Object.fromEntries(Object.entries(dico).map(([k, v]) => [sansEntites(k), v]));
   let html = lire(page);
   const manque = (cle) => {
     if (!manquants.has(langue.code)) manquants.set(langue.code, new Set());
@@ -107,6 +110,9 @@ function traduirePage(page, langue, dico, dicoJs) {
   };
   html = parcourir(html, (cle) => {
     if (Object.hasOwn(dico, cle)) return dico[cle];
+    // Données pour Google : mêmes phrases que la page, sans espace insécable.
+    const simple = sansEntites(cle);
+    if (Object.hasOwn(dicoSimple, simple)) return dicoSimple[simple].replace(/&nbsp;/g, " ");
     if (aGarder(cle)) return cle;
     return manque(cle);
   });
@@ -121,7 +127,7 @@ function traduirePage(page, langue, dico, dicoJs) {
   const ici = SITE_URL + urlLangue(langue.code, page);
   html = html.replace(/(<link rel="canonical" href=")[^"]*(")/, `$1${ici}$2`);
   html = html.replace(/(<meta property="og:url" content=")[^"]*(")/, `$1${ici}$2`);
-  html = html.replace(/("url": ")https:\/\/detecteuriaplagiat\.com(\/[^"]*")/, `$1${SITE_URL}/${langue.code}$2`);
+  html = html.replace(/("(?:url|item|mainEntityOfPage|@id)": ")https:\/\/detecteuriaplagiat\.com(\/[^"]*)(")/g, (_, a, chemin, b) => a + SITE_URL + adresse(chemin, page, langue.code) + b);
   html = html.replace(/\s(href|src)="([^"]*)"/g, (tout, attr, v) => ` ${attr}="${adresse(v, page, langue.code)}"`);
   // Les textes des scripts arrivent avant site.js et l'outil.
   const version = (/site\.js\?v=([\w.-]+)/.exec(html) || [])[1];

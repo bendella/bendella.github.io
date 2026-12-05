@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="/assets/theme-init.js?v=20261205r11"></script>
+  <title data-suffix=" — 核实一段文字是否由 ChatGPT 写成">Alinéa — 核实一段文字是否由 ChatGPT 写成</title>
+  <meta name="description" content="风格指标能显示什么、不能说明什么：既不能说出模型名称，也不是证据；另附误报和过短文本的说明。">
+  <meta name="google-adsense-account" content="ca-pub-7755631380768066">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://detecteuriaplagiat.com/zh/guides/verifier-texte-chatgpt.html">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="Alinéa">
+  <meta property="og:title" content="Alinéa — 核实一段文字是否由 ChatGPT 写成" data-suffix=" — 核实一段文字是否由 ChatGPT 写成">
+  <meta property="og:description" content="风格指标能显示什么、不能说明什么：既不能说出模型名称，也不是证据；另附误报和过短文本的说明。">
+  <meta property="og:url" content="https://detecteuriaplagiat.com/zh/guides/verifier-texte-chatgpt.html">
+  <meta property="og:image" content="https://detecteuriaplagiat.com/assets/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Alinéa — 核实一段文字是否由 ChatGPT 写成" data-suffix=" — 核实一段文字是否由 ChatGPT 写成">
+  <meta name="twitter:description" content="风格指标能显示什么、不能说明什么：既不能说出模型名称，也不是证据；另附误报和过短文本的说明。">
+  <meta name="twitter:image" content="https://detecteuriaplagiat.com/assets/og.png">
+  <meta name="theme-color" content="#f3efe6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#141210" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="stylesheet" href="/assets/site.css?v=20261205r11">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "如何核实一段文字是否由 ChatGPT 写成",
+    "description": "风格指标能显示什么、不能说明什么：既不能说出模型名称，也不是证据；另附误报和过短文本的说明。",
+    "inLanguage": "zh-Hans",
+    "datePublished": "2026-12-05",
+    "dateModified": "2026-12-05",
+    "mainEntityOfPage": "https://detecteuriaplagiat.com/zh/guides/verifier-texte-chatgpt.html",
+    "author": {
+      "@type": "Person",
+      "name": "Abdeljalil Bendella"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Alinéa",
+      "url": "https://detecteuriaplagiat.com/zh/"
+    }
+  }
+  </script>
+  <!--langues-tete-->
+  <link rel="alternate" hreflang="fr" href="https://detecteuriaplagiat.com/guides/verifier-texte-chatgpt.html">
+  <link rel="alternate" hreflang="en" href="https://detecteuriaplagiat.com/en/guides/verifier-texte-chatgpt.html">
+  <link rel="alternate" hreflang="ar" href="https://detecteuriaplagiat.com/ar/guides/verifier-texte-chatgpt.html">
+  <link rel="alternate" hreflang="hi" href="https://detecteuriaplagiat.com/hi/guides/verifier-texte-chatgpt.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://detecteuriaplagiat.com/zh/guides/verifier-texte-chatgpt.html">
+  <link rel="alternate" hreflang="tr" href="https://detecteuriaplagiat.com/tr/guides/verifier-texte-chatgpt.html">
+  <link rel="alternate" hreflang="x-default" href="https://detecteuriaplagiat.com/guides/verifier-texte-chatgpt.html">
+  <!--/langues-tete-->
+</head>
+<body class="page-texte">
+  <a class="skip" href="#contenu">跳到正文</a>
+  <!--langues-barre-->
+  <div class="barre-langues"><nav class="cadre" aria-label="语言"><a href="/guides/verifier-texte-chatgpt.html" hreflang="fr" lang="fr">Français</a><a href="/en/guides/verifier-texte-chatgpt.html" hreflang="en" lang="en">English</a><a href="/ar/guides/verifier-texte-chatgpt.html" hreflang="ar" lang="ar">العربية</a><a href="/hi/guides/verifier-texte-chatgpt.html" hreflang="hi" lang="hi">हिन्दी</a><a href="/zh/guides/verifier-texte-chatgpt.html" hreflang="zh-Hans" lang="zh-Hans" aria-current="true">中文</a><a href="/tr/guides/verifier-texte-chatgpt.html" hreflang="tr" lang="tr">Türkçe</a></nav></div>
+  <!--/langues-barre-->
+  <header class="masthead">
+    <div class="cadre masthead-int">
+      <a class="logo" href="/zh/">
+        <img src="/assets/logo.svg" width="36" height="36" alt="">
+        <span class="logo-nom js-marque">Alinéa</span>
+      </a>
+      <nav aria-label="导航">
+        <a href="/zh/">首页</a>
+        <a href="/zh/detecteur/">工具</a>
+        <a href="/zh/guides/">指南</a>
+        <a href="/zh/confidentialite.html">隐私</a>
+      </nav>
+      <div class="masthead-actions">
+        <button type="button" class="secondaire" id="theme" aria-pressed="false">深色主题</button>
+        <a class="bouton" href="/zh/detecteur/">分析文本</a>
+      </div>
+    </div>
+  </header>
+  <main id="contenu" class="cadre prose" tabindex="-1">
+    <p class="surtitre"><a href="/zh/guides/">指南</a></p>
+    <h1>如何核实一段文字是否由 ChatGPT 写成</h1>
+    <p class="article-meta">作者：Abdeljalil Bendella · 2026 年 12 月 5 日</p>
+
+    <p>这个问题经常出现：这段话是 ChatGPT 写的吗？我们希望得到“是”或“否”的答案。没有任何公开页面能可靠地给出答案，本页面也不能。风格指标只说明文本形式方面的情况。它不能说明是哪款产品生成的，甚至不能说明是否由模型生成。</p>
+    <p>ChatGPT、Claude、Gemini、更小的模型、在编辑器里修改过的人工文本，或两者的混合：您粘贴的文件上并没有这种标签。本指南说明可以观察什么、哪里容易出错，以及 Alinéa 页面如何呈现自己的指标，以免把怀疑变成指控。</p>
+
+    <h2>分数真正看什么</h2>
+    <p>本页面的指标是一种启发式方法，而不是在学生作业上训练的模型。它依据的是在非常圆滑的文本中常见的习惯：长度变化很小的句子、万能套话、放在句首的连接词、三项并列的列举。这些是风格信号，并不是 ChatGPT 特有的签名。</p>
+    <p>每个段落按分数归类。达到 0.55 的内部阈值时，页面会把它显示为偏生成，除非您另有判断。在 0.40 到 0.55 之间，它处于灰色区域：会被显示并加下划线，但在您确认之前不计入百分比。低于此值则视为几乎未被标记。这些阈值是本页面自己的，不是任何模型厂商的阈值，也不是 Compilatio 的模型。</p>
+
+    <h2>误报：写得过于规整的人</h2>
+    <p>公文法语、会议纪要、非常学生腔的作业、实习报告中的方法段落：这些往往追求中立。句子长度相同，连接词反复出现，词汇抽象。即使每个字都是本人写的，风格指标也可能亮起。</p>
+    <p>这是最常见的误报，如果只看百分比，也是最不公平的。页面在警告中说明了这一点：非常程式化的人工文本可能被误判。正确的做法是打开该段落，阅读显示的线索（发现的套话、长度变化、连接词），然后自己选择：偏人工、不确定或偏生成。这个选择会重新计算比率。</p>
+
+    <h2>漏报：“听起来”不像生成的生成文本</h2>
+    <p>相反的错误同样常见。一篇生成后被删减、与个人笔记混合、经过翻译，或者本身就很朴素的文本，可能什么也不触发。被要求时，新近的模型会更多地变换句子长度。给出精确指令的作者，得到的文本往往没有 2023 年的例子那么“典型”。</p>
+    <p>因此，不能因为百分比低就断定某段文字是人写的。页面的警告是双向的：朴素的生成文本可能什么也不触发。指标是一盏灯，而不是一道围栏。</p>
+
+    <h2>短文本：为什么百分比会消失</h2>
+    <p>在很短的消息里，一个被标记的段落就相当于整篇文本。显示 100% 是荒谬的。页面用两种方式避免这种情况。不计参考文献少于 50 个词时，它不计算自动写作百分比。这与常被引用的 Compilatio 公开阈值属于同一数量级，但本页面并不是 Compilatio。</p>
+    <p>如果词数足够但段落少于三个，它同样不显示百分比，而是显示一个 0 到 1 之间、按段落长度加权的平均指数，且该指数不计入总分。几行字的文本不应像论文那样被评判。</p>
+
+    <h2>不该向改写功能提出的要求</h2>
+    <p>指标偏高之后，人们往往想让文本“蒙混过关”。这里提供的改写不是为此而设。它的用途是让句子更清楚、更具体：更少的空话，更少的机械节奏。它不是为了让文本无法被检测，也不是为了绕过 Compilatio、Turnitin 或其他检测器。</p>
+    <p>改变风格也解决不了缺失来源的问题。如果观点或文字来自别处，就必须注明出处，无论句子是笨重还是轻巧。指南 <a href="/zh/guides/citer-ses-sources.html">正确引用来源</a> 和关于 <a href="/zh/guides/ameliorer-le-style.html">风格</a> 的指南，把这两件常被混淆的事分开来讲。</p>
+
+    <h2>一种不急于指控的核实方法</h2>
+    <p>先像读者一样阅读文本，再看任何分数。留意哪些内容是个人的、有日期的、本地的，或者相反，完全泛泛而谈。然后把段落放入工具，如果有来源也一并提供。逐段查看，而不只看百分比。在没有理由确认之前，把灰色区域放在一边。如果文本很短，把平均指数当作弱信号。</p>
+    <p>为不确定性留出空间。说“这段文字有非常圆滑的文本风格”通常站得住脚。仅凭一个指标就说“这是 ChatGPT 写的”几乎永远站不住脚。本页的 <a href="/zh/guides/detecteur-ia-gratuit.html">免费检测器</a> 是为第一句话设计的，而不是第二句。</p>
+
+    <aside class="cta-article">
+      <h2>把文本交给页面</h2>
+      <p>粘贴一段文字或拖入文件。计算留在浏览器中。没有什么是证据：报告用来帮助阅读，而不是下结论。</p>
+      <a class="bouton" href="/zh/detecteur/">打开工具</a>
+    </aside>
+    <nav class="article-liens" aria-label="其他指南">
+      <h2>延伸阅读</h2>
+      <ul>
+        <li><a href="/zh/guides/detecteur-ia-gratuit.html">免费 AI 检测器，无需注册</a></li>
+        <li><a href="/zh/guides/ameliorer-le-style.html">改进文字风格</a></li>
+        <li><a href="/zh/guides/citer-ses-sources.html">引用来源</a></li>
+      </ul>
+    </nav>
+  </main>
+  <footer class="pied">
+    <div class="cadre">
+      <div class="pied-grille">
+        <div>
+          <a class="logo" href="/zh/">
+            <img src="/assets/logo.svg" width="36" height="36" alt="">
+            <span class="js-marque">Alinéa</span>
+          </a>
+          <p class="js-baseline">细读文本</p>
+        </div>
+        <nav aria-label="页脚">
+          <a href="/zh/detecteur/">工具</a>
+          <a href="/zh/guides/">指南</a>
+          <a href="/zh/confidentialite.html">隐私</a>
+          <a href="/zh/contact.html">联系</a>
+        </nav>
+        <div>
+          <p><a class="js-email" href="mailto:contact@detecteuriaplagiat.com">contact@detecteuriaplagiat.com</a></p>
+          <button type="button" class="lien-bouton" data-cookies-ouvrir>管理 Cookie</button>
+        </div>
+      </div>
+      <p class="pied-fin">© <span class="js-marque">Alinéa</span> · 托管于 GitHub Pages</p>
+    </div>
+  </footer>
+  <script src="/assets/i18n/zh.js?v=20261205r11"></script>
+  <script src="/assets/config.js?v=20261205r11"></script>
+  <script src="/assets/site.js?v=20261205r11"></script>
+</body>
+</html>

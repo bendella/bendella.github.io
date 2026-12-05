@@ -1,5 +1,7 @@
 /** Pages traduites et langues du site. Le français est la langue de référence. */
-export const PAGES = ["index.html", "detecteur/index.html", "confidentialite.html", "mentions-legales.html", "contact.html"];
+export const PAGES = ["index.html", "detecteur/index.html", "confidentialite.html", "mentions-legales.html", "contact.html",
+  "guides/index.html", "guides/detecteur-ia-gratuit.html", "guides/verifier-texte-chatgpt.html", "guides/rapport-de-similitude.html",
+  "guides/caracteres-caches.html", "guides/citer-ses-sources.html", "guides/ameliorer-le-style.html"];
 
 export const SITE_URL = "https://detecteuriaplagiat.com";
 

@@ -59,7 +59,7 @@ function traiterTexte(texte, remplacer) {
 
 function traiterScript(texte, type, remplacer) {
   if (type !== "json") return texte;
-  return texte.replace(/("(?:description|alternateName)"\s*:\s*")([^"]+)(")/g, (_, a, v, b) => a + remplacer(v) + b);
+  return texte.replace(/("(?:description|alternateName|name|text|headline)"\s*:\s*")([^"]+)(")/g, (_, a, v, b) => a + remplacer(v) + b);
 }
 
 function traiterBalise(balise, nom, remplacer) {
