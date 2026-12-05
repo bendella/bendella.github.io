@@ -1,5 +1,5 @@
 /** Lecteur ZIP minimal (stockage et deflate) pour les .docx, sans dépendance. */
-import { inflateRawJs } from "./inflate.js?v=20261205r7";
+import { inflateRawJs } from "./inflate.js?v=20261205r8";
 
 async function inflateRaw(bytes) {
   // Le décompresseur du navigateur est plus rapide ; s'il manque (anciens
