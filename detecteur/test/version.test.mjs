@@ -58,7 +58,21 @@ test("scripts et modules du site partagent une seule version de cache", () => {
   for (const fichier of fichiersJs(new URL(".", RACINE).pathname)) {
     for (const spec of specificateurs(lire(fichier))) refs.push(spec);
   }
-  for (const page of ["index.html", "confidentialite.html", "contact.html", "mentions-legales.html", "detecteur/index.html"]) {
+  for (const page of [
+    "index.html",
+    "404.html",
+    "confidentialite.html",
+    "contact.html",
+    "mentions-legales.html",
+    "detecteur/index.html",
+    "guides/index.html",
+    "guides/detecteur-ia-gratuit.html",
+    "guides/verifier-texte-chatgpt.html",
+    "guides/rapport-de-similitude.html",
+    "guides/caracteres-caches.html",
+    "guides/citer-ses-sources.html",
+    "guides/ameliorer-le-style.html",
+  ]) {
     for (const url of urlsHtml(lire(new URL(page, SITE)))) refs.push(url);
   }
   assert.ok(refs.length > 20);
@@ -69,5 +83,5 @@ test("scripts et modules du site partagent une seule version de cache", () => {
     versions.add(m[1]);
   }
   assert.equal(versions.size, 1);
-  assert.equal([...versions][0], "20261205r8");
+  assert.equal([...versions][0], "20261205r9");
 });
