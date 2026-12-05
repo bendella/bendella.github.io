@@ -77,7 +77,6 @@
   "Est-ce Compilatio ou Turnitin&nbsp;?": "这是 Compilatio 或 Turnitin 吗？",
   "Non. La démarche s’inspire de ce que ces outils publient&nbsp;: passages localisés, citations retirées du taux, textes altérés. Il n’y a ici ni base documentaire institutionnelle, ni modèle d’IA entraîné sur des milliers de copies. Un score est un indice à interpréter.": "不是。方法参考了这些工具公开的做法：定位段落、引文不计入比例、被篡改的文本。这里没有机构文献库，也没有在数千篇论文上训练的 AI 模型。分数只是需要解读的线索。",
   "Mon texte est-il envoyé quelque part&nbsp;?": "我的文本会被发送到别处吗？",
-  "L’analyse elle-même non. Deux actions, que vous déclenchez, sortent de la page&nbsp;: la recherche web (des fragments) et la réécriture par un modèle (le brouillon, vers le service dont vous donnez l’adresse). Le détail est dans la politique de confidentialité.": "分析本身不会。只有两个由您触发的操作会离开本页：网络搜索（片段）和模型改写（草稿，发送到您提供地址的服务）。详情见隐私政策。",
   "La réécriture sert-elle à passer un détecteur&nbsp;?": "改写是为了骗过检测工具吗？",
   "Non. Elle rend le style plus clair et plus concret. Une consigne qui demande de rendre un texte indétectable ou de contourner un logiciel de vérification est refusée. Citer une source reste nécessaire quand l’idée ou les mots viennent de quelqu’un d’autre.": "不是。它让文风更清晰、更具体。要求让文本无法被检测或规避查重软件的指令会被拒绝。当观点或文字来自他人时，仍需注明来源。",
   "Pourquoi le score d’IA peut-il se tromper&nbsp;?": "为什么 AI 分数可能出错？",
@@ -431,7 +430,8 @@
   "Lisez le texte à voix haute. Là où vous butez, la phrase est souvent trop longue ou trop abstraite. Cherchez le verbe&nbsp;: s’il est «&nbsp;être&nbsp;», «&nbsp;permettre&nbsp;» ou «&nbsp;constituer&nbsp;», demandez-vous quelle action a vraiment eu lieu. Cherchez qui agit. Coupez une phrase sur deux si elles ont toutes la même musique. Gardez un exemple concret plutôt qu’une formule qui irait dans n’importe quel devoir.": "把文本大声读出来。在您读得磕磕绊绊的地方，句子往往太长或太抽象。找出动词：如果是“是”、“使得”或“构成”，问问自己真正发生了什么动作。找出谁在行动。如果所有句子都是同一个调子，就每隔一句断开一句。保留一个具体的例子，而不是一句放进任何作业都合适的套话。",
   "Déposez ensuite le brouillon dans l’outil et regardez les suggestions sans tout accepter. Gardez celles qui disent la même chose en plus net. Écartez celles qui changent le sens ou qui effacent une source. Vous devez pouvoir défendre chaque phrase comme la vôtre, ou comme une citation assumée.": "然后把草稿放入工具，查看建议，但不要全部接受。保留那些把同样的意思说得更清楚的建议。舍弃那些改变意思或抹去来源的建议。您应当能够为每一句话辩护：它要么是您自己的，要么是明确标注的引文。",
   "Ce qu’un indice de style ne prouve pas": "风格指标不能证明什么",
-  "Détecteur gratuit, sans inscription": "免费检测器，无需注册"
+  "Détecteur gratuit, sans inscription": "免费检测器，无需注册",
+  "L’analyse elle-même non. Une seule action, que vous déclenchez, sort de la page&nbsp;: la recherche web, qui envoie quelques fragments distinctifs, jamais le document entier. Les suggestions de réécriture sont calculées dans le navigateur. Le détail est dans la politique de confidentialité.": "分析本身不会。只有一个由您主动触发的操作会离开页面：网络搜索，它只发送少量有代表性的片段，绝不会发送整篇文档。改写建议在浏览器中计算。详情见隐私政策。"
  },
  "js": {
   "ia": "AI",
