@@ -92,7 +92,26 @@
   margin-top: 12px;
 }
 .depot .lien { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+.depot:has(+ #fichier:focus-visible) { outline: 3px solid var(--accent); outline-offset: 2px; }
 .depot.survol { border-color: var(--accent); background: var(--accent-doux); }
+#fichier-info[data-etat="erreur"] { color: var(--rouge); font-weight: 600; }
+#fichier-info[data-etat="ok"] { color: var(--accent); }
+#fichier-info[data-etat="chargement"]::before {
+  content: "";
+  display: inline-block;
+  width: 0.9em;
+  height: 0.9em;
+  margin-right: 8px;
+  vertical-align: -0.1em;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: tourne 0.8s linear infinite;
+}
+@keyframes tourne { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  #fichier-info[data-etat="chargement"]::before { animation-duration: 2.4s; }
+}
 .rangee { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
 .avert {
   border-left: 4px solid var(--orange);
@@ -177,7 +196,10 @@ th, td { text-align: left; padding: 8px; border-bottom: 1px solid var(--filet); 
 .statut[data-etat="erreur"] { color: var(--rouge); }
 details { margin-top: 16px; }
 details summary { cursor: pointer; font-weight: 600; }
-#fichier, .source-fichier { margin-top: 8px; max-width: 100%; }
+.source-fichier { margin-top: 8px; max-width: 100%; }
+/* Le champ natif (« Choose File », en anglais) fait doublon avec la zone de dépôt,
+   qui l'ouvre déjà : il reste dans la page pour le clavier et les lecteurs d'écran. */
+#fichier { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; }
 .source-texte { min-height: 120px; }
 #llm-consigne { min-height: 80px; }
 #impression { position: absolute; width: 0; height: 0; border: 0; }

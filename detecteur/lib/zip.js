@@ -1,5 +1,5 @@
 /** Lecteur ZIP minimal (stockage et deflate) pour les .docx, sans dépendance. */
-import { inflateRawJs } from "./inflate.js?v=20261205r5";
+import { inflateRawJs } from "./inflate.js?v=20261205r6";
 
 async function inflateRaw(bytes) {
   // Le décompresseur du navigateur est plus rapide ; s'il manque (anciens
@@ -85,7 +85,7 @@ export function creerZip(fichiers) {
   return out;
 }
 
-export async function lireZip(buffer) {
+export async function lireZip(buffer, garder = null) {
   const buf = buffer instanceof Uint8Array ? buffer : new Uint8Array(buffer);
   const view = new DataView(buf.buffer, buf.byteOffset, buf.byteLength);
   let eocd = -1;
@@ -114,6 +114,10 @@ export async function lireZip(buffer) {
     const lhName = view.getUint16(localOff + 26, true);
     const lhExtra = view.getUint16(localOff + 28, true);
     const dataStart = localOff + 30 + lhName + lhExtra;
+    if (garder && !garder(name)) {
+      p += 46 + nameLen + extraLen + commentLen;
+      continue;
+    }
     const comp = buf.subarray(dataStart, dataStart + compSize);
     let data;
     if (method === 0) data = comp;
