@@ -3,9 +3,9 @@
  * Le .docx conserve le texte blanc, masqué ou minuscule (comme le script Python).
  * Le PDF passe par PDF.js (Mozilla), embarqué avec la page.
  */
-import { chargerTexte } from "./analyse.js?v=20261205r9";
-import { construire, lireEntete } from "./texte.js?v=20261205r9";
-import { lireZip } from "./zip.js?v=20261205r9";
+import { chargerTexte } from "./analyse.js?v=20261205r10";
+import { construire, lireEntete } from "./texte.js?v=20261205r10";
+import { lireZip } from "./zip.js?v=20261205r10";
 
 function decodeXml(s) {
   return String(s ?? "")
@@ -191,10 +191,10 @@ let pdfjsPromise = null;
 
 async function pdfjs() {
   if (!pdfjsPromise) {
-    pdfjsPromise = import("../vendor/pdfjs/pdf.min.js?v=20261205r9").then(() => {
+    pdfjsPromise = import("../vendor/pdfjs/pdf.min.js?v=20261205r10").then(() => {
       const lib = globalThis.pdfjsLib;
       if (!lib) throw new Error("Lecteur PDF indisponible.");
-      lib.GlobalWorkerOptions.workerSrc = new URL("../vendor/pdfjs/pdf.worker.min.js?v=20261205r9", import.meta.url).href;
+      lib.GlobalWorkerOptions.workerSrc = new URL("../vendor/pdfjs/pdf.worker.min.js?v=20261205r10", import.meta.url).href;
       return lib;
     });
   }
