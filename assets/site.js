@@ -31,9 +31,31 @@
     if (!s || /x/i.test(s) || /^0+$/.test(s)) return "";
     return /^\d{6,}$/.test(s) ? s : "";
   }
+  function echeanceConsentement() {
+    const fin = new Date();
+    fin.setMonth(fin.getMonth() + 6);
+    return fin.getTime();
+  }
+  function oublierConsentement() {
+    try { localStorage.removeItem(CLE_COOKIES); } catch (e) { /* navigation privée */ }
+  }
   function consentement() {
-    const v = lire(CLE_COOKIES);
-    return v === "accepte" || v === "refuse" ? v : "";
+    const brut = lire(CLE_COOKIES);
+    if (!brut) return "";
+    let obj;
+    try { obj = JSON.parse(brut); } catch (e) { obj = null; }
+    if (!obj || (obj.choix !== "accepte" && obj.choix !== "refuse") || typeof obj.exp !== "number" || obj.exp <= Date.now()) {
+      oublierConsentement();
+      return "";
+    }
+    return obj.choix;
+  }
+  function ecrireConsentement(choix) {
+    ecrire(CLE_COOKIES, JSON.stringify({ choix, exp: echeanceConsentement() }));
+  }
+  function annoncesNonPersonnalisees() {
+    const file = (window.adsbygoogle = window.adsbygoogle || []);
+    file.requestNonPersonalizedAds = 1;
   }
   function urlSure(valeur) {
     const s = String(valeur || "").trim();
@@ -64,6 +86,10 @@
       });
       document.querySelectorAll(".js-email-lien").forEach((el) => { el.href = "mailto:" + email; });
     }
+    const cndp = site().cndp || "en cours";
+    document.querySelectorAll(".js-cndp").forEach((el) => {
+      el.textContent = "Déclaration CNDP n° : " + cndp;
+    });
     document.querySelectorAll("title[data-suffix]").forEach((el) => {
       document.title = nom + (el.getAttribute("data-suffix") || "");
     });
@@ -142,6 +168,7 @@
 
   function chargerScript() {
     if (!doitChargerScript()) return Promise.resolve(false);
+    annoncesNonPersonnalisees();
     const deja = document.querySelector("script[data-adsense-auto]");
     if (deja) {
       return new Promise((resolve) => {
@@ -166,6 +193,7 @@
     const slot = slotPret(pub().adsense?.emplacements?.[nom]);
     if (!slot || consentement() !== "accepte" || !clientPret()) return;
     if (el.dataset.essai === "1") return;
+    annoncesNonPersonnalisees();
     el.dataset.essai = "1";
     const cible = el.querySelector(".pub-cible");
     const statique = el.querySelector(".pub-statique");
@@ -223,7 +251,7 @@
     barre.className = "cookies";
     barre.setAttribute("role", "region");
     barre.setAttribute("aria-label", "Choix des cookies");
-    barre.innerHTML = `<p><strong>${nom}</strong> n’envoie pas votre texte. Les annonces Google, qui utilisent des cookies, ne se chargent que si vous acceptez. <a href="${ech(lienPage("confidentialite.html"))}">Politique de confidentialité</a>.</p><div class="cookies-actions"><button type="button" class="secondaire" data-cookies="refuse">Refuser</button><button type="button" data-cookies="accepte">Accepter</button></div>`;
+    barre.innerHTML = `<p><strong>${nom}</strong> peut afficher des annonces Google non personnalisées, seulement si vous acceptez. Le choix est gardé six mois au plus. Refuser laisse l’encart maison, sans script publicitaire. <a href="${ech(lienPage("confidentialite.html"))}">Politique de confidentialité</a>.</p><div class="cookies-actions"><button type="button" data-cookies="refuse">Refuser</button><button type="button" data-cookies="accepte">Accepter</button></div>`;
     const entete = document.querySelector(".masthead");
     if (entete) entete.after(barre);
     else document.body.prepend(barre);
@@ -237,7 +265,7 @@
   function choisir(valeur) {
     if (valeur !== "accepte" && valeur !== "refuse") return;
     const avant = consentement();
-    ecrire(CLE_COOKIES, valeur);
+    ecrireConsentement(valeur);
     if (avant && avant !== valeur) {
       location.reload();
       return;
