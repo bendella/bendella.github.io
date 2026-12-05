@@ -1,9 +1,19 @@
 /** Lecteur ZIP minimal (stockage et deflate) pour les .docx, sans dépendance. */
+import { inflateRawJs } from "./inflate.js?v=20261205r5";
 
 async function inflateRaw(bytes) {
-  const ds = new DecompressionStream("deflate-raw");
-  const stream = new Blob([bytes]).stream().pipeThrough(ds);
-  return new Uint8Array(await new Response(stream).arrayBuffer());
+  // Le décompresseur du navigateur est plus rapide ; s'il manque (anciens
+  // iPhone, anciens Android) ou refuse « deflate-raw », le secours JS prend le relais.
+  if (typeof DecompressionStream === "function") {
+    try {
+      const ds = new DecompressionStream("deflate-raw");
+      const stream = new Blob([bytes]).stream().pipeThrough(ds);
+      return new Uint8Array(await new Response(stream).arrayBuffer());
+    } catch {
+      // on passe au secours
+    }
+  }
+  return inflateRawJs(bytes);
 }
 
 export async function deflateRaw(bytes) {

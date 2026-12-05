@@ -55,11 +55,15 @@
     document.querySelectorAll(".js-baseline").forEach((el) => {
       if (site().baseline) el.textContent = site().baseline;
     });
-    document.querySelectorAll(".js-email").forEach((el) => {
-      const email = site().email || el.textContent;
-      el.textContent = email;
-      if (el.tagName === "A") el.href = "mailto:" + email;
-    });
+    const brut = site().email;
+    const email = brut && typeof brut === "object" ? `${brut.nom}@${brut.domaine}` : brut;
+    if (email) {
+      document.querySelectorAll(".js-email").forEach((el) => {
+        el.textContent = email;
+        if (el.tagName === "A") el.href = "mailto:" + email;
+      });
+      document.querySelectorAll(".js-email-lien").forEach((el) => { el.href = "mailto:" + email; });
+    }
     document.querySelectorAll("title[data-suffix]").forEach((el) => {
       document.title = nom + (el.getAttribute("data-suffix") || "");
     });

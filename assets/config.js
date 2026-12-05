@@ -23,7 +23,9 @@
 window.SITE = {
   marque: "Alinéa",
   baseline: "Lire un texte de près",
-  email: "bendella2004@gmail.com",
+  // Adresse en deux morceaux : elle n’apparaît pas en clair dans le code,
+  // ce qui gêne les robots qui ramassent les adresses pour le spam.
+  email: { nom: "bendella2004", domaine: "gmail.com" },
   url: "https://detecteuriaplagiat.com",
   publicite: {
     adsense: {

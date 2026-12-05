@@ -4,9 +4,9 @@
  * ceux publiés par Compilatio. Ceux de l'IA (20 % / 40 %) viennent de sources
  * tierces et ne sont pas confirmés par Compilatio.
  */
-import { analyserAlterations, phrasesAlterees } from "./alteration.js?v=20261205r3";
-import { analyserIa, SEUIL_GRIS } from "./ia.js?v=20261205r3";
-import { analyserSimilitudes, trouverPhrase } from "./similitudes.js?v=20261205r3";
+import { analyserAlterations, phrasesAlterees } from "./alteration.js?v=20261205r5";
+import { analyserIa, SEUIL_GRIS } from "./ia.js?v=20261205r5";
+import { analyserSimilitudes, trouverPhrase } from "./similitudes.js?v=20261205r5";
 import {
   construire,
   detecterLangue,
@@ -19,8 +19,8 @@ import {
   normaliserMot,
   zoneBibliographie,
   zonesCitations,
-} from "./texte.js?v=20261205r3";
-import { dateFr, round } from "./util.js?v=20261205r3";
+} from "./texte.js?v=20261205r5";
+import { dateFr, round } from "./util.js?v=20261205r5";
 
 /** En dessous, le pourcentage d'IA n'est pas affiché : trop peu de passages. */
 export const MIN_PASSAGES_TAUX = 3;

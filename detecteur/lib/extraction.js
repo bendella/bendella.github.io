@@ -3,9 +3,9 @@
  * Le .docx conserve le texte blanc, masqué ou minuscule (comme le script Python).
  * Le PDF passe par PDF.js (Mozilla), embarqué avec la page.
  */
-import { chargerTexte } from "./analyse.js?v=20261205r3";
-import { construire, lireEntete } from "./texte.js?v=20261205r3";
-import { lireZip } from "./zip.js?v=20261205r3";
+import { chargerTexte } from "./analyse.js?v=20261205r5";
+import { construire, lireEntete } from "./texte.js?v=20261205r5";
+import { lireZip } from "./zip.js?v=20261205r5";
 
 function decodeXml(s) {
   return s
@@ -64,12 +64,34 @@ export function extraireXmlDocx(xml) {
   return { texte, masques };
 }
 
+/**
+ * Le document principal n'est pas toujours word/document.xml : Word en ligne
+ * et certains convertisseurs écrivent word/document2.xml. Le vrai nom est
+ * donné par _rels/.rels.
+ */
+function documentPrincipal(files) {
+  const rels = files["_rels/.rels"];
+  if (rels) {
+    const xml = new TextDecoder("utf-8").decode(rels);
+    for (const m of xml.matchAll(/<Relationship\b[^>]*>/g)) {
+      if (!/Type="[^"]*\/officeDocument"/.test(m[0])) continue;
+      const cible = /Target="([^"]+)"/.exec(m[0]);
+      if (!cible) continue;
+      const nom = cible[1].replace(/^\.?\//, "");
+      if (files[nom]) return nom;
+    }
+  }
+  if (files["word/document.xml"]) return "word/document.xml";
+  return Object.keys(files).find((n) => /^word\/document\d*\.xml$/.test(n)) || null;
+}
+
 export async function extraireDocx(buffer) {
   const files = await lireZip(buffer);
-  if (!files["word/document.xml"]) throw new Error("Ce fichier .docx ne contient pas de document lisible.");
+  const principal = documentPrincipal(files);
+  if (!principal) throw new Error("Ce fichier .docx ne contient pas de document lisible.");
   let texte = "";
   const masques = [];
-  for (const nom of ["word/document.xml", "word/footnotes.xml", "word/endnotes.xml"]) {
+  for (const nom of [principal, "word/footnotes.xml", "word/endnotes.xml"]) {
     if (!files[nom]) continue;
     const xml = new TextDecoder("utf-8").decode(files[nom]);
     const part = extraireXmlDocx(xml);
@@ -166,10 +188,10 @@ let pdfjsPromise = null;
 
 async function pdfjs() {
   if (!pdfjsPromise) {
-    pdfjsPromise = import("../vendor/pdfjs/pdf.min.js?v=20261205r3").then(() => {
+    pdfjsPromise = import("../vendor/pdfjs/pdf.min.js?v=20261205r5").then(() => {
       const lib = globalThis.pdfjsLib;
       if (!lib) throw new Error("Lecteur PDF indisponible.");
-      lib.GlobalWorkerOptions.workerSrc = new URL("../vendor/pdfjs/pdf.worker.min.js?v=20261205r3", import.meta.url).href;
+      lib.GlobalWorkerOptions.workerSrc = new URL("../vendor/pdfjs/pdf.worker.min.js?v=20261205r5", import.meta.url).href;
       return lib;
     });
   }
@@ -224,6 +246,9 @@ export async function ouvrirFichier(nom, buffer) {
     const texte = await extrairePdf(buffer);
     const doc = construire(nom, texte, [], {});
     return { nom, type: "local", doc, url: "", titre: "" };
+  }
+  if (ext === ".doc" || ext === ".odt" || ext === ".rtf") {
+    throw new Error(`Les fichiers ${ext} ne sont pas lus. Dans Word ou LibreOffice : Fichier › Enregistrer sous › Document Word (.docx). Vous pouvez aussi copier-coller le texte.`);
   }
   if (![".txt", ".md", ".html", ".htm", ""].includes(ext)) {
     throw new Error("Format non lu. Utilisez un .txt, un .docx ou un .pdf.");
