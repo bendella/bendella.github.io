@@ -1,10 +1,10 @@
-import { analyserDocument, chargerTexte } from "./lib/analyse.js?v=20261205r4";
-import { classerPages, RECHERCHE_URL_DEFAUT } from "./lib/web.js?v=20261205r4";
-import { EXEMPLE_DOCUMENT, EXEMPLE_SOURCE, EXEMPLE_SOURCE_NOM } from "./lib/exemple.js?v=20261205r4";
-import { decoderTexte, ouvrirFichier } from "./lib/extraction.js?v=20261205r4";
-import { genererRapport } from "./lib/rapport.js?v=20261205r4";
-import { appliquerSuggestion, suggerer } from "./lib/reecriture.js?v=20261205r4";
-import { indiceFr, listeSuggestions, niveauIndice, panneauAlt, panneauIa, panneauSim, pctFr, libelleCouleur } from "./lib/vue.js?v=20261205r4";
+import { analyserDocument, chargerTexte } from "./lib/analyse.js?v=20261205r5";
+import { classerPages, RECHERCHE_URL_DEFAUT } from "./lib/web.js?v=20261205r5";
+import { EXEMPLE_DOCUMENT, EXEMPLE_SOURCE, EXEMPLE_SOURCE_NOM } from "./lib/exemple.js?v=20261205r5";
+import { decoderTexte, ouvrirFichier } from "./lib/extraction.js?v=20261205r5";
+import { genererRapport } from "./lib/rapport.js?v=20261205r5";
+import { appliquerSuggestion, suggerer } from "./lib/reecriture.js?v=20261205r5";
+import { indiceFr, listeSuggestions, niveauIndice, panneauAlt, panneauIa, panneauSim, pctFr, libelleCouleur } from "./lib/vue.js?v=20261205r5";
 
 const $ = (sel) => document.querySelector(sel);
 const ONGLET_IDS = ["texte", "ia", "sim", "alt", "reecriture", "rapport"];
@@ -87,7 +87,7 @@ function dessinerSources() {
     <div class="rangee"><h3>Source</h3><button type="button" class="secondaire" data-action="retirer-source" data-id="${s.id}">Retirer</button></div>
     <label>Nom <input class="source-nom" type="text" value=""></label>
     <label>Texte <textarea class="source-texte"></textarea></label>
-    <label class="depot">Remplacer par un fichier <input class="source-fichier" type="file" accept=".txt,.md,.html,.htm,.docx,.pdf,text/plain,application/pdf"></label>
+    <label class="depot">Remplacer par un fichier <input class="source-fichier" type="file" accept=".txt,.md,.html,.htm,.docx,.pdf,text/plain,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document"></label>
   </article>`).join("");
   for (const s of etat.sources) {
     const art = root.querySelector(`[data-source="${s.id}"]`);

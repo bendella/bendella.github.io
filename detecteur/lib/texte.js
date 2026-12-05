@@ -3,7 +3,7 @@
  * Port de `.claude/skills/detection-plagiat-ia/scripts/texte.py`.
  * Les positions sont des index de mots, pour superposer similitudes, IA et altérations.
  */
-import { bisectLeft } from "./util.js?v=20261205r4";
+import { bisectLeft } from "./util.js?v=20261205r5";
 
 const INVIS_CPS = [
   0x00ad, 0x034f, 0x061c, 0x115f, 0x1160, 0x17b4, 0x17b5, 0x180e,

@@ -187,3 +187,32 @@ test("texte long : le pourcentage d'IA reste calculé", () => {
   assert.equal(res.scores.iaCourt, false);
   assert.equal(typeof res.scores.ia, "number");
 });
+
+function docxMinimal(nomPrincipal, texte) {
+  const rels = `<?xml version="1.0"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="${nomPrincipal}"/></Relationships>`;
+  const doc = `<?xml version="1.0"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body><w:p><w:r><w:t>${texte}</w:t></w:r></w:p></w:body></w:document>`;
+  return creerZip([{ nom: "_rels/.rels", data: rels }, { nom: nomPrincipal, data: doc }]);
+}
+
+test("docx dont le document principal s'appelle document2.xml (Word en ligne)", async () => {
+  const src = await ouvrirFichier("en-ligne.docx", docxMinimal("word/document2.xml", "Texte du document principal renommé."));
+  assert.ok(src.doc.texte.includes("Texte du document principal renommé."));
+});
+
+test("ancien format .doc : message clair au lieu d'un échec muet", async () => {
+  await assert.rejects(ouvrirFichier("vieux.doc", new Uint8Array(16)), /Enregistrer sous/);
+});
+
+test("docx compressé lu sans DecompressionStream (anciens navigateurs)", async () => {
+  const xml = `<?xml version="1.0"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${"<w:p><w:r><w:t>Phrase compressée lue par le secours.</w:t></w:r></w:p>".repeat(40)}</w:body></w:document>`;
+  const brut = new TextEncoder().encode(xml);
+  const zip = creerZip([{ nom: "word/document.xml", data: await deflateRaw(brut), method: 8, tailleOriginale: brut.length }]);
+  const avant = globalThis.DecompressionStream;
+  delete globalThis.DecompressionStream;
+  try {
+    const src = await ouvrirFichier("ancien-navigateur.docx", zip);
+    assert.ok(src.doc.texte.includes("Phrase compressée lue par le secours."));
+  } finally {
+    globalThis.DecompressionStream = avant;
+  }
+});

@@ -3,9 +3,9 @@
  * Similitudes en surlignage, IA en soulignement, texte altéré en vague,
  * citations en brun — comme la lecture du rapport Compilatio, sans en être un.
  */
-import { lienGoogle } from "./analyse.js?v=20261205r4";
-import { CATEGORIES } from "./reecriture.js?v=20261205r4";
-import { escapeHtml, urlHttp } from "./util.js?v=20261205r4";
+import { lienGoogle } from "./analyse.js?v=20261205r5";
+import { CATEGORIES } from "./reecriture.js?v=20261205r5";
+import { escapeHtml, urlHttp } from "./util.js?v=20261205r5";
 
 export const AVERTISSEMENT_IA =
   "Indicateur non calibré, pas une preuve. Ce pourcentage repose sur des indices de style (longueur des phrases, formules passe-partout, connecteurs en tête de phrase). Ce n’est pas le modèle entraîné de Compilatio : un texte généré sobrement peut ne rien déclencher, et un texte humain très normé peut être signalé à tort.";
