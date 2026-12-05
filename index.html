@@ -3,20 +3,287 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>bendella.github.io</title>
-  <meta name="description" content="Page personnelle. Outil de lecture : similitudes, indices d’écriture automatique, réécriture naturelle.">
-  <link rel="stylesheet" href="detecteur/styles.css">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect fill='%230c5c56' width='32' height='32' rx='6'/%3E%3Cpath fill='%23f4efe6' d='M8 9h16v2H8zm0 6h12v2H8zm0 6h16v2H8z'/%3E%3C/svg%3E">
+  <script src="assets/theme-init.js"></script>
+  <title data-suffix=" — Lire un texte de près">Alinéa — Lire un texte de près</title>
+  <meta name="description" content="Indices d’écriture automatique, similitudes, textes altérés et réécriture pour la clarté. L’analyse reste dans votre navigateur.">
+  <meta name="google-adsense-account" content="ca-pub-7755631380768066">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://detecteuriaplagiat.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="Alinéa">
+  <meta property="og:title" content="Alinéa — Lire un texte de près" data-suffix=" — Lire un texte de près">
+  <meta property="og:description" content="Indices d’écriture automatique, similitudes, textes altérés et réécriture pour la clarté. L’analyse reste dans votre navigateur.">
+  <meta property="og:url" content="https://detecteuriaplagiat.com/">
+  <meta property="og:image" content="https://detecteuriaplagiat.com/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Alinéa — quatre lectures sur le même texte.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Alinéa — Lire un texte de près" data-suffix=" — Lire un texte de près">
+  <meta name="twitter:description" content="Indices d’écriture automatique, similitudes, textes altérés et réécriture pour la clarté. L’analyse reste dans votre navigateur.">
+  <meta name="twitter:image" content="https://detecteuriaplagiat.com/assets/og.png">
+  <meta name="theme-color" content="#f3efe6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#141210" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch.png">
+  <link rel="preload" href="assets/fonts/fraunces-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/figtree-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="prefetch" href="detecteur/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Alinéa",
+    "url": "https://detecteuriaplagiat.com/detecteur/",
+    "inLanguage": "fr",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Web",
+    "browserRequirements": "Requires JavaScript",
+    "description": "Lecture d’un texte dans le navigateur : indices d’écriture automatique, similitudes, textes altérés et réécriture pour la clarté.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+    "isAccessibleForFree": true
+  }
+  </script>
 </head>
-<body class="accueil">
-  <main>
-    <p class="meta">bendella.github.io</p>
-    <h1>Outils dans le navigateur</h1>
-    <p>Les pages de ce site gardent les textes sur votre machine. Rien n’est envoyé à un serveur de l’outil, sauf si une page vous le dit explicitement.</p>
-    <a class="carte-lien" href="detecteur/">
-      <strong>Détecteur</strong>
-      Similitudes avec vos sources, indices d’écriture automatique, textes altérés, et réécriture plus naturelle. Français, calcul local, rapport imprimable.
-    </a>
+<body class="page-accueil">
+  <a class="skip" href="#contenu">Aller au contenu</a>
+  <header class="masthead">
+    <div class="cadre masthead-int">
+      <a class="logo" href="./" aria-current="page">
+        <img src="assets/logo.svg" width="36" height="36" alt="">
+        <span class="logo-nom js-marque">Alinéa</span>
+      </a>
+      <nav aria-label="Navigation">
+        <a href="detecteur/">L’outil</a>
+        <a href="#demarche">Démarche</a>
+        <a href="#questions">Questions</a>
+        <a href="confidentialite.html">Confidentialité</a>
+      </nav>
+      <div class="masthead-actions">
+        <button type="button" class="secondaire" id="theme" aria-pressed="false">Thème sombre</button>
+        <a class="bouton" href="detecteur/">Analyser un texte</a>
+      </div>
+    </div>
+  </header>
+  <main id="contenu" tabindex="-1">
+    <div class="cadre">
+      <section class="hero">
+        <div class="hero-texte">
+          <p class="surtitre js-baseline">Lire un texte de près</p>
+          <h1>Quatre lectures sur le <em>même</em> texte.</h1>
+          <p class="lede">Indices d’écriture automatique, similitudes avec vos sources, caractères déguisés, et une réécriture pour la clarté. Le calcul reste sur votre machine.</p>
+          <div class="hero-actions">
+            <a class="bouton" href="detecteur/">Ouvrir l’outil</a>
+            <a class="bouton secondaire" href="#demarche">Comment la page travaille</a>
+          </div>
+          <ul class="faits">
+            <li>En français</li>
+            <li>Sans compte</li>
+            <li>Rapport imprimable</li>
+          </ul>
+        </div>
+        <div>
+          <div class="hero-visuel">
+            <div class="feuille" aria-hidden="true">
+              <div class="feuille-barre"><span>Copie</span><span>exemple</span></div>
+              <div class="ligne"></div>
+              <div class="ligne courte"></div>
+              <div class="ligne marque"></div>
+              <div class="ligne moy"></div>
+              <div class="ligne violet"></div>
+              <div class="ligne"></div>
+              <div class="ligne vague"></div>
+              <div class="ligne courte"></div>
+              <p class="feuille-legende">Surlignage, soulignement, vague&nbsp;: trois familles de signes, à lire ensemble.</p>
+            </div>
+            <div class="pastilles-demo" aria-hidden="true">
+              <div><strong>12&nbsp;%</strong><span>Similitudes</span></div>
+              <div><strong>18&nbsp;%</strong><span>Indice d’IA</span></div>
+              <div><strong>0&nbsp;%</strong><span>Texte altéré</span></div>
+            </div>
+          </div>
+          <p class="visuel-note">Illustration, pas un résultat</p>
+        </div>
+      </section>
+
+      <section class="section" id="lectures" aria-labelledby="titre-lectures">
+        <div class="section-entete">
+          <p class="surtitre">Les quatre lectures</p>
+          <h2 id="titre-lectures">Ce que la page regarde</h2>
+          <p>Un mémoire, un devoir, un article, un passage collé. Chaque lecture éclaire un aspect différent. Aucune ne tient lieu de jugement.</p>
+        </div>
+        <ol class="lectures">
+          <li>
+            <span class="num">01</span>
+            <h3>Écriture automatique</h3>
+            <p>Des indices de style&nbsp;: phrases d’une longueur trop régulière, formules passe-partout, connecteurs en tête de phrase. Le pourcentage ne retient que les passages au-dessus d’un seuil, et vous pouvez corriger le classement à la main. Ce n’est pas un modèle entraîné, et ce n’est pas une preuve.</p>
+          </li>
+          <li>
+            <span class="num">02</span>
+            <h3>Similitudes</h3>
+            <p>Le texte est comparé aux sources que vous déposez&nbsp;: un cours, une page, une autre copie. Les citations entre guillemets sortent du taux. Une recherche web, si vous la lancez, interroge un service à part&nbsp;: une page ne compte que lorsque la phrase y figure vraiment.</p>
+          </li>
+          <li>
+            <span class="num">03</span>
+            <h3>Textes altérés</h3>
+            <p>Lettres d’un autre alphabet qui ressemblent au latin, caractères invisibles, espaces inhabituels, texte passé en blanc dans un fichier .docx. Ce sont des manipulations du fichier, pas des questions de style.</p>
+          </li>
+          <li>
+            <span class="num">04</span>
+            <h3>Réécriture pour la clarté</h3>
+            <p>Des suggestions, une par une&nbsp;: clichés, tournures abstraites, rythme mécanique. Vous gardez la main sur chaque changement. C’est une aide au style. Si une idée vient d’ailleurs, la source reste à citer.</p>
+          </li>
+        </ol>
+      </section>
+
+      <div class="pub" data-pub="accueil" data-nosnippet>
+        <div class="pub-cadre">
+          <a class="pub-maison pub-statique" href="detecteur/">
+            <p class="pub-etiquette">Publicité</p>
+            <p class="pub-titre">Rendre la phrase plus claire</p>
+            <p class="pub-texte">La réécriture travaille le style&nbsp;: verbes concrets, rythme moins mécanique, sources toujours citées. Elle ne sert pas à masquer un emprunt.</p>
+            <p class="pub-suite">Ouvrir l’outil</p>
+          </a>
+        </div>
+      </div>
+
+      <section class="section" id="demarche" aria-labelledby="titre-demarche">
+        <div class="section-entete">
+          <p class="surtitre">Démarche</p>
+          <h2 id="titre-demarche">Trois gestes, pas d’inscription</h2>
+        </div>
+        <ol class="etapes">
+          <li>
+            <strong>Apporter le texte</strong>
+            <p>Collez le passage, ou déposez un .txt, un .docx ou un PDF qui contient déjà du texte. Un scan n’est pas lu&nbsp;: il n’y a pas d’OCR.</p>
+          </li>
+          <li>
+            <strong>Lire les indices</strong>
+            <p>L’analyse tourne dans la page. Les scores, le texte annoté et les comparaisons côte à côte s’affichent tout de suite. Le rapport HTML se télécharge ou s’imprime.</p>
+          </li>
+          <li>
+            <strong>Reprendre le style</strong>
+            <p>Les suggestions de clarté s’appliquent une à une. Un modèle de langage n’intervient que si vous collez une clé et que vous lancez l’appel vous-même.</p>
+          </li>
+        </ol>
+      </section>
+
+      <section class="section" aria-labelledby="titre-limites">
+        <div class="section-entete">
+          <p class="surtitre">Limites</p>
+          <h2 id="titre-limites">Un indicateur se lit, il ne tranche pas</h2>
+        </div>
+        <div class="limites">
+          <article>
+            <h3>La page fait</h3>
+            <ul>
+              <li>un calcul local, immédiat, sans compte&nbsp;;</li>
+              <li>la comparaison avec les sources que vous fournissez&nbsp;;</li>
+              <li>une recherche web optionnelle, qui ne retient une adresse que si la phrase y est retrouvée&nbsp;;</li>
+              <li>un rapport HTML autonome, ouvrable plus tard.</li>
+            </ul>
+          </article>
+          <article>
+            <h3>La page ne prétend pas</h3>
+            <ul>
+              <li>remplacer Compilatio, Turnitin ou le jugement d’un enseignant&nbsp;;</li>
+              <li>prouver qu’un humain ou un modèle a écrit le passage&nbsp;;</li>
+              <li>rendre un texte indétectable, ni contourner un contrôle&nbsp;;</li>
+              <li>lire un PDF scanné, ni voir le texte blanc hors du .docx d’origine.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="prive" id="prive" aria-labelledby="titre-prive">
+        <div class="cadre prive-grille">
+          <blockquote>
+            <p id="titre-prive">Le texte ne quitte pas cette page.</p>
+          </blockquote>
+          <div>
+            <h2>Trois exceptions, toutes volontaires.</h2>
+            <ul class="exceptions">
+              <li><strong>Recherche web.</strong> Si vous la lancez, quelques fragments distinctifs partent vers le service indiqué — par défaut <span class="url">https://bendella-github-io.vercel.app/api/recherche</span>. Le document entier n’est pas téléversé.</li>
+              <li><strong>Modèle de langage.</strong> Si vous demandez une réécriture, le brouillon est envoyé à l’adresse que vous avez saisie, avec votre clé. Rien ne part avant ce clic.</li>
+              <li><strong>Publicité.</strong> Le script Google ne se charge qu’après votre accord. Sinon, l’encart maison reste affiché, sans cookie tiers.</li>
+            </ul>
+            <a class="bouton secondaire" href="confidentialite.html">Lire la politique</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section questions" id="questions" aria-labelledby="titre-questions">
+        <div class="section-entete">
+          <p class="surtitre">Questions</p>
+          <h2 id="titre-questions">Ce qu’on demande souvent</h2>
+        </div>
+        <details class="question">
+          <summary>Est-ce Compilatio ou Turnitin&nbsp;?</summary>
+          <p>Non. La démarche s’inspire de ce que ces outils publient&nbsp;: passages localisés, citations retirées du taux, textes altérés. Il n’y a ici ni base documentaire institutionnelle, ni modèle d’IA entraîné sur des milliers de copies. Un score est un indice à interpréter.</p>
+        </details>
+        <details class="question">
+          <summary>Mon texte est-il envoyé quelque part&nbsp;?</summary>
+          <p>L’analyse elle-même non. Deux actions, que vous déclenchez, sortent de la page&nbsp;: la recherche web (des fragments) et la réécriture par un modèle (le brouillon, vers le service dont vous donnez l’adresse). Le détail est dans la politique de confidentialité.</p>
+        </details>
+        <details class="question">
+          <summary>La réécriture sert-elle à passer un détecteur&nbsp;?</summary>
+          <p>Non. Elle rend le style plus clair et plus concret. Une consigne qui demande de rendre un texte indétectable ou de contourner un logiciel de vérification est refusée. Citer une source reste nécessaire quand l’idée ou les mots viennent de quelqu’un d’autre.</p>
+        </details>
+        <details class="question">
+          <summary>Pourquoi le score d’IA peut-il se tromper&nbsp;?</summary>
+          <p>Il repose sur des habitudes de style. Un texte généré sobrement peut ne rien déclencher. Un texte humain très normé, administratif ou scolaire, peut être signalé à tort. En dessous de 50 mots hors bibliographie, le pourcentage n’est pas calculé. Vous pouvez classer chaque passage vous-même.</p>
+        </details>
+        <details class="question">
+          <summary>À quoi sert la recherche web&nbsp;?</summary>
+          <p>Sans source déposée, le taux de similitudes reste à zéro. La recherche propose des fragments distinctifs, lit quelques pages, et ne compte une adresse que si la phrase y est vraiment. Un lien sans la phrase reste une piste écartée. Sans le service, l’analyse locale et les liens Google à ouvrir à la main continuent de fonctionner.</p>
+        </details>
+        <details class="question">
+          <summary>Faut-il créer un compte&nbsp;?</summary>
+          <p>Non. Rien n’est inscrit sur un serveur de l’outil. Le thème, l’adresse du service de recherche et, si vous le cochez, la clé d’un modèle restent dans ce navigateur.</p>
+        </details>
+        <details class="question">
+          <summary>Comment la page est-elle financée&nbsp;?</summary>
+          <p>Par de la publicité, si vous l’acceptez. Tant que les annonces Google ne s’affichent pas, un encart maison prend la place. Le refus des cookies n’empêche pas d’utiliser l’outil.</p>
+        </details>
+      </section>
+
+      <section class="cta-fin" aria-labelledby="titre-fin">
+        <div>
+          <h2 id="titre-fin">Déposer une copie.</h2>
+          <p>Le texte reste dans l’onglet. Vous repartez avec un rapport, pas avec une certitude.</p>
+        </div>
+        <a class="bouton" href="detecteur/">Analyser un texte</a>
+      </section>
+    </div>
   </main>
+  <footer class="pied">
+    <div class="cadre">
+      <div class="pied-grille">
+        <div>
+          <a class="logo" href="./">
+            <img src="assets/logo.svg" width="36" height="36" alt="">
+            <span class="js-marque">Alinéa</span>
+          </a>
+          <p class="js-baseline">Lire un texte de près</p>
+        </div>
+        <nav aria-label="Pied de page">
+          <a href="detecteur/">L’outil</a>
+          <a href="confidentialite.html">Confidentialité</a>
+          <a href="mentions-legales.html">Mentions légales</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+        <div>
+          <p><a class="js-email" href="mailto:bendella2004@gmail.com">bendella2004@gmail.com</a></p>
+          <button type="button" class="lien-bouton" data-cookies-ouvrir>Cookies</button>
+        </div>
+      </div>
+      <p class="pied-fin">© <span class="js-marque">Alinéa</span> · Hébergé par GitHub Pages · Lecture des PDF&nbsp;: PDF.js, Mozilla, Apache 2.0</p>
+    </div>
+  </footer>
+  <script src="assets/config.js"></script>
+  <script src="assets/site.js"></script>
 </body>
 </html>

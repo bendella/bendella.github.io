@@ -1,10 +1,10 @@
 # bendella.github.io
 
-Site statique publié par GitHub Pages. L’outil de lecture est à [/detecteur/](https://bendella.github.io/detecteur/) : similitudes, indices d’écriture automatique, textes altérés et réécriture de style, calculés dans le navigateur.
+Site statique publié par GitHub Pages, au domaine [detecteuriaplagiat.com](https://detecteuriaplagiat.com/). L’outil de lecture est à [/detecteur/](https://detecteuriaplagiat.com/detecteur/) : similitudes, indices d’écriture automatique, textes altérés et réécriture de style, calculés dans le navigateur.
 
 ## GitHub Pages
 
-Le dépôt s’appelle `bendella.github.io` : c’est un site utilisateur, servi à la racine de `https://bendella.github.io/`. La source déjà en place est la branche par défaut `claude/compilatio-plagiarism-detection-dzrup3`, dossier `/` (déploiement « depuis une branche », pas une action). Un fichier `.nojekyll` évite que Jekyll ne filtre des fichiers.
+Le dépôt s’appelle `bendella.github.io` : c’est un site utilisateur. Le fichier `CNAME` publie le domaine `detecteuriaplagiat.com` (apex en A vers les adresses GitHub Pages, `www` en CNAME vers `bendella.github.io`). L’adresse `https://bendella.github.io/` reste celle du dépôt. La source déjà en place est la branche par défaut `claude/compilatio-plagiarism-detection-dzrup3`, dossier `/` (déploiement « depuis une branche », pas une action). Un fichier `.nojekyll` évite que Jekyll ne filtre des fichiers.
 
 Aucun build n’est nécessaire. Après un push sur cette branche, Pages republie le site tel quel.
 
@@ -23,7 +23,7 @@ Ordre des fournisseurs, selon les variables d’environnement :
 3. `BRAVE_API_KEY`
 4. Sinon DuckDuckGo HTML, marqué comme recherche au mieux (peu de liens, parfois aucun).
 
-Limites par requête : 4 fragments, 3 pages, 9 secondes au total, 6 secondes par lecture directe, 700 Ko lus, 50 000 caractères gardés. Au plus 12 requêtes par adresse IP et par fenêtre de 10 minutes, sur chaque instance. Les adresses locales et les redirections vers un réseau privé sont refusées. Le CORS n’autorise que `https://bendella.github.io`, `http://localhost` et `http://127.0.0.1` (n’importe quel port).
+Limites par requête : 4 fragments, 3 pages, 9 secondes au total, 6 secondes par lecture directe, 700 Ko lus, 50 000 caractères gardés. Au plus 12 requêtes par adresse IP et par fenêtre de 10 minutes, sur chaque instance. Les adresses locales et les redirections vers un réseau privé sont refusées. Le CORS n’autorise que `https://detecteuriaplagiat.com`, `https://www.detecteuriaplagiat.com`, `https://bendella.github.io`, `http://localhost` et `http://127.0.0.1` (n’importe quel port). Après un changement de cette liste, il faut redéployer le projet Vercel : GitHub Pages ne publie pas `api/`.
 
 Aucun `npm install` : le backend n’a pas de dépendance. Fichiers à déposer tels quels (Vercel n’est pas relié au dépôt) :
 
@@ -59,3 +59,12 @@ node --test detecteur/test/*.test.mjs api/test/*.test.mjs
 ```
 
 Ou `npm test`.
+
+## Site public
+
+Les pages (accueil, outil, confidentialité, mentions légales, contact) sont du HTML statique. Le nom affiché, l’encart maison et les annonces se règlent dans `assets/config.js`.
+
+- Identifiant éditeur AdSense : `publicite.adsense.client` (déjà renseigné). Le même numéro est dans `ads.txt` et dans la balise `<meta name="google-adsense-account">` de chaque page.
+- Annonces automatiques : `publicite.adsense.auto`. Le script `adsbygoogle.js` n’est ajouté qu’après « Accepter » sur le bandeau cookies.
+- Unités manuelles : coller les numéros dans `publicite.adsense.emplacements.accueil` et `.outil`. Tant qu’ils sont vides, ou qu’une annonce ne se remplit pas, l’encart `publicite.maison` s’affiche.
+- Changer le nom du site : le champ `marque`.

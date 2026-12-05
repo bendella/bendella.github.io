@@ -43,6 +43,9 @@ test("les adresses locales et les origines sont filtrées", () => {
   assert.equal(urlPublique("file:///etc/passwd"), false);
   assert.equal(urlPublique("https://user:secret@exemple.org/"), false);
   assert.equal(origineAutorisee("https://bendella.github.io"), true);
+  assert.equal(origineAutorisee("https://detecteuriaplagiat.com"), true);
+  assert.equal(origineAutorisee("https://www.detecteuriaplagiat.com"), true);
+  assert.equal(origineAutorisee("http://detecteuriaplagiat.com"), false);
   assert.equal(origineAutorisee("http://localhost:8765"), true);
   assert.equal(origineAutorisee("http://127.0.0.1:4173"), true);
   assert.equal(origineAutorisee("https://evil.example"), false);
@@ -203,6 +206,10 @@ test("le handler refuse une origine étrangère et accepte bendella.github.io", 
     assert.equal(ok.statusCode, 200);
     assert.equal(ok.headers["Access-Control-Allow-Origin"], "https://bendella.github.io");
     assert.equal(ok.payload.secours, true);
+    const domaine = fauxRes();
+    await handler(fauxReq("https://www.detecteuriaplagiat.com", { fragments: [PHRASE] }), domaine);
+    assert.equal(domaine.statusCode, 200);
+    assert.equal(domaine.headers["Access-Control-Allow-Origin"], "https://www.detecteuriaplagiat.com");
   } finally {
     globalThis.fetch = original;
   }
