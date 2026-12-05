@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="/assets/theme-init.js?v=20261205r11"></script>
+  <title data-suffix=" — Checking whether a text was written by ChatGPT">Alinéa — Checking whether a text was written by ChatGPT</title>
+  <meta name="description" content="What a style indicator can show, and what it cannot say: neither the name of the model, nor proof, with false positives and texts that are too short.">
+  <meta name="google-adsense-account" content="ca-pub-7755631380768066">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://detecteuriaplagiat.com/en/guides/verifier-texte-chatgpt.html">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="Alinéa">
+  <meta property="og:title" content="Alinéa — Checking whether a text was written by ChatGPT" data-suffix=" — Checking whether a text was written by ChatGPT">
+  <meta property="og:description" content="What a style indicator can show, and what it cannot say: neither the name of the model, nor proof, with false positives and texts that are too short.">
+  <meta property="og:url" content="https://detecteuriaplagiat.com/en/guides/verifier-texte-chatgpt.html">
+  <meta property="og:image" content="https://detecteuriaplagiat.com/assets/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Alinéa — Checking whether a text was written by ChatGPT" data-suffix=" — Checking whether a text was written by ChatGPT">
+  <meta name="twitter:description" content="What a style indicator can show, and what it cannot say: neither the name of the model, nor proof, with false positives and texts that are too short.">
+  <meta name="twitter:image" content="https://detecteuriaplagiat.com/assets/og.png">
+  <meta name="theme-color" content="#f3efe6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#141210" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="stylesheet" href="/assets/site.css?v=20261205r11">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "How to check whether a text was written by ChatGPT",
+    "description": "What a style indicator can show, and what it cannot say: neither the name of the model, nor proof, with false positives and texts that are too short.",
+    "inLanguage": "en",
+    "datePublished": "2026-12-05",
+    "dateModified": "2026-12-05",
+    "mainEntityOfPage": "https://detecteuriaplagiat.com/en/guides/verifier-texte-chatgpt.html",
+    "author": {
+      "@type": "Person",
+      "name": "Abdeljalil Bendella"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Alinéa",
+      "url": "https://detecteuriaplagiat.com/en/"
+    }
+  }
+  </script>
+  <!--langues-tete-->
+  <link rel="alternate" hreflang="fr" href="https://detecteuriaplagiat.com/guides/verifier-texte-chatgpt.html">
+  <link rel="alternate" hreflang="en" href="https://detecteuriaplagiat.com/en/guides/verifier-texte-chatgpt.html">
+  <link rel="alternate" hreflang="ar" href="https://detecteuriaplagiat.com/ar/guides/verifier-texte-chatgpt.html">
+  <link rel="alternate" hreflang="hi" href="https://detecteuriaplagiat.com/hi/guides/verifier-texte-chatgpt.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://detecteuriaplagiat.com/zh/guides/verifier-texte-chatgpt.html">
+  <link rel="alternate" hreflang="tr" href="https://detecteuriaplagiat.com/tr/guides/verifier-texte-chatgpt.html">
+  <link rel="alternate" hreflang="x-default" href="https://detecteuriaplagiat.com/guides/verifier-texte-chatgpt.html">
+  <!--/langues-tete-->
+</head>
+<body class="page-texte">
+  <a class="skip" href="#contenu">Skip to content</a>
+  <!--langues-barre-->
+  <div class="barre-langues"><nav class="cadre" aria-label="Language"><a href="/guides/verifier-texte-chatgpt.html" hreflang="fr" lang="fr">Français</a><a href="/en/guides/verifier-texte-chatgpt.html" hreflang="en" lang="en" aria-current="true">English</a><a href="/ar/guides/verifier-texte-chatgpt.html" hreflang="ar" lang="ar">العربية</a><a href="/hi/guides/verifier-texte-chatgpt.html" hreflang="hi" lang="hi">हिन्दी</a><a href="/zh/guides/verifier-texte-chatgpt.html" hreflang="zh-Hans" lang="zh-Hans">中文</a><a href="/tr/guides/verifier-texte-chatgpt.html" hreflang="tr" lang="tr">Türkçe</a></nav></div>
+  <!--/langues-barre-->
+  <header class="masthead">
+    <div class="cadre masthead-int">
+      <a class="logo" href="/en/">
+        <img src="/assets/logo.svg" width="36" height="36" alt="">
+        <span class="logo-nom js-marque">Alinéa</span>
+      </a>
+      <nav aria-label="Navigation">
+        <a href="/en/">Home</a>
+        <a href="/en/detecteur/">The tool</a>
+        <a href="/en/guides/">Guides</a>
+        <a href="/en/confidentialite.html">Privacy</a>
+      </nav>
+      <div class="masthead-actions">
+        <button type="button" class="secondaire" id="theme" aria-pressed="false">Dark theme</button>
+        <a class="bouton" href="/en/detecteur/">Analyze a text</a>
+      </div>
+    </div>
+  </header>
+  <main id="contenu" class="cadre prose" tabindex="-1">
+    <p class="surtitre"><a href="/en/guides/">Guides</a></p>
+    <h1>How to check whether a text was written by ChatGPT</h1>
+    <p class="article-meta">By Abdeljalil Bendella · 5 December 2026</p>
+
+    <p>The question comes up often: was this paragraph written by ChatGPT? We would like a yes or no answer. No public page can give it reliably, and this one cannot either. A style indicator says something about the form of the text. It does not say which product produced it, nor even whether it was produced by a model.</p>
+    <p>ChatGPT, Claude, Gemini, a smaller model, a human text edited in a word processor, a mix of both: the file you paste does not carry that label. This guide explains what can be looked at, where errors are common, and how the Alinéa page presents its own indicator so as not to turn a doubt into an accusation.</p>
+
+    <h2>What the score really looks at</h2>
+    <p>This page’s indicator is a heuristic, not a model trained on students’ papers. It relies on habits often seen in very smooth texts: sentences whose length varies little, all-purpose phrases, connectors placed at the start of sentences, lists of three. These are signs of style. They are not a signature of ChatGPT in particular.</p>
+    <p>A passage is classified by a score. From an internal threshold of 0.55, the page presents it as rather generated, unless you say otherwise. Between 0.40 and 0.55, it is in the grey zone: it is shown, underlined, and stays out of the percentage until you confirm it. Below that, it is treated as barely flagged. These thresholds belong to this page. They are not those of a model vendor, and this is not Compilatio’s model.</p>
+
+    <h2>The false positive: a human who writes too regularly</h2>
+    <p>Administrative French, meeting minutes, a very school-like paper, the methods paragraph of an internship report: all of these often aim for neutrality. The sentences are the same size. The connectors come back. The vocabulary is abstract. A style indicator can light up even though the person wrote every word.</p>
+    <p>This is the most common false positive, and the most unfair one if you stop at the percentage. The page says so in its warning: a very formulaic human text can be wrongly flagged. The right reflex is to open the passage, read the indicators shown (phrases found, variation in length, connectors), then choose for yourself: rather human, uncertain, or rather generated. This choice recalculates the rate.</p>
+
+    <h2>The false negative: a generated text that does not “sound” generated</h2>
+    <p>The opposite error is just as common. A generated text that has been cut, mixed with personal notes, translated, or is simply plain, can trigger nothing. Recent models vary sentence length more when asked to. An author who gives a precise instruction often gets a less “typical” text than the examples from 2023.</p>
+    <p>So you should not conclude that a passage is human because the percentage is low. The page’s warning works both ways: a plainly generated text can trigger nothing. The indicator is a lamp, not a fence.</p>
+
+    <h2>Short texts: why the percentage disappears</h2>
+    <p>In a very short message, a single flagged paragraph would represent the whole paper. Showing 100% would be absurd. The page avoids this in two ways. Below 50 words, excluding the bibliography, it does not calculate an automated-writing percentage. This is the same order of magnitude as the public threshold often quoted for Compilatio, without this page being Compilatio.</p>
+    <p>If there are enough words but fewer than three passages, it does not show a percentage either. It shows an average indicator, from 0 to 1, weighted by the length of the passages, and this indicator does not count in the overall score. A text of a few lines should not be judged like a thesis.</p>
+
+    <h2>What not to ask of rewriting</h2>
+    <p>After a high indicator, the temptation is to “get the text through”. That is not what the rewriting offered here is for. It is there to make a sentence clearer and more concrete: fewer empty phrases, less mechanical rhythm. It is not there to make a text undetectable, nor to get around Compilatio, Turnitin or any other detector.</p>
+    <p>Changing the style does not fix a missing source either. If the idea or the words come from elsewhere, they must be cited, whether the sentence is heavy or light. The guide <a href="/en/guides/citer-ses-sources.html">citing your sources properly</a> and the one on <a href="/en/guides/ameliorer-le-style.html">style</a> separate these two actions, which are too often mixed up.</p>
+
+    <h2>A way to check without accusing too fast</h2>
+    <p>First read the text as a reader, before any score. Note what is personal, dated, local, or on the contrary entirely general. Then drop the passage into the tool, with the sources if you have them. Look at the passages one by one, not just the percentage. Set the grey zone aside until you have a reason to confirm it. If the text is short, treat the average indicator as a weak signal.</p>
+    <p>Leave room for uncertainty. Saying “this passage has the style of a very smooth text” is often defensible. Saying “this was written by ChatGPT” almost never is, on the basis of a single indicator. This page’s <a href="/en/guides/detecteur-ia-gratuit.html">free detector</a> is made for the first sentence, not for the second.</p>
+
+    <aside class="cta-article">
+      <h2>Give the text to the page</h2>
+      <p>Paste a passage or drop a file. The calculation stays in the browser. Nothing is proof: the report helps you read, not decide.</p>
+      <a class="bouton" href="/en/detecteur/">Open the tool</a>
+    </aside>
+    <nav class="article-liens" aria-label="Other guides">
+      <h2>See also</h2>
+      <ul>
+        <li><a href="/en/guides/detecteur-ia-gratuit.html">Free AI detector, no sign-up</a></li>
+        <li><a href="/en/guides/ameliorer-le-style.html">Improving the style of a text</a></li>
+        <li><a href="/en/guides/citer-ses-sources.html">Citing your sources</a></li>
+      </ul>
+    </nav>
+  </main>
+  <footer class="pied">
+    <div class="cadre">
+      <div class="pied-grille">
+        <div>
+          <a class="logo" href="/en/">
+            <img src="/assets/logo.svg" width="36" height="36" alt="">
+            <span class="js-marque">Alinéa</span>
+          </a>
+          <p class="js-baseline">Reading a text closely</p>
+        </div>
+        <nav aria-label="Footer">
+          <a href="/en/detecteur/">The tool</a>
+          <a href="/en/guides/">Guides</a>
+          <a href="/en/confidentialite.html">Privacy</a>
+          <a href="/en/contact.html">Contact</a>
+        </nav>
+        <div>
+          <p><a class="js-email" href="mailto:contact@detecteuriaplagiat.com">contact@detecteuriaplagiat.com</a></p>
+          <button type="button" class="lien-bouton" data-cookies-ouvrir>Manage cookies</button>
+        </div>
+      </div>
+      <p class="pied-fin">© <span class="js-marque">Alinéa</span> · Hosted by GitHub Pages</p>
+    </div>
+  </footer>
+  <script src="/assets/i18n/en.js?v=20261205r11"></script>
+  <script src="/assets/config.js?v=20261205r11"></script>
+  <script src="/assets/site.js?v=20261205r11"></script>
+</body>
+</html>

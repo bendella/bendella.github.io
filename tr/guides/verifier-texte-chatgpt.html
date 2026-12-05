@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="/assets/theme-init.js?v=20261205r11"></script>
+  <title data-suffix=" — Bir metnin ChatGPT tarafından yazılıp yazılmadığını kontrol etmek">Alinéa — Bir metnin ChatGPT tarafından yazılıp yazılmadığını kontrol etmek</title>
+  <meta name="description" content="Bir üslup göstergesinin neyi gösterebileceği ve neyi söyleyemeyeceği: ne modelin adını ne de bir kanıtı; yanlış pozitifler ve çok kısa metinlerle birlikte.">
+  <meta name="google-adsense-account" content="ca-pub-7755631380768066">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://detecteuriaplagiat.com/tr/guides/verifier-texte-chatgpt.html">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:site_name" content="Alinéa">
+  <meta property="og:title" content="Alinéa — Bir metnin ChatGPT tarafından yazılıp yazılmadığını kontrol etmek" data-suffix=" — Bir metnin ChatGPT tarafından yazılıp yazılmadığını kontrol etmek">
+  <meta property="og:description" content="Bir üslup göstergesinin neyi gösterebileceği ve neyi söyleyemeyeceği: ne modelin adını ne de bir kanıtı; yanlış pozitifler ve çok kısa metinlerle birlikte.">
+  <meta property="og:url" content="https://detecteuriaplagiat.com/tr/guides/verifier-texte-chatgpt.html">
+  <meta property="og:image" content="https://detecteuriaplagiat.com/assets/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Alinéa — Bir metnin ChatGPT tarafından yazılıp yazılmadığını kontrol etmek" data-suffix=" — Bir metnin ChatGPT tarafından yazılıp yazılmadığını kontrol etmek">
+  <meta name="twitter:description" content="Bir üslup göstergesinin neyi gösterebileceği ve neyi söyleyemeyeceği: ne modelin adını ne de bir kanıtı; yanlış pozitifler ve çok kısa metinlerle birlikte.">
+  <meta name="twitter:image" content="https://detecteuriaplagiat.com/assets/og.png">
+  <meta name="theme-color" content="#f3efe6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#141210" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="stylesheet" href="/assets/site.css?v=20261205r11">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Bir metnin ChatGPT tarafından yazılıp yazılmadığını nasıl kontrol edersiniz",
+    "description": "Bir üslup göstergesinin neyi gösterebileceği ve neyi söyleyemeyeceği: ne modelin adını ne de bir kanıtı; yanlış pozitifler ve çok kısa metinlerle birlikte.",
+    "inLanguage": "tr",
+    "datePublished": "2026-12-05",
+    "dateModified": "2026-12-05",
+    "mainEntityOfPage": "https://detecteuriaplagiat.com/tr/guides/verifier-texte-chatgpt.html",
+    "author": {
+      "@type": "Person",
+      "name": "Abdeljalil Bendella"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Alinéa",
+      "url": "https://detecteuriaplagiat.com/tr/"
+    }
+  }
+  </script>
+  <!--langues-tete-->
+  <link rel="alternate" hreflang="fr" href="https://detecteuriaplagiat.com/guides/verifier-texte-chatgpt.html">
+  <link rel="alternate" hreflang="en" href="https://detecteuriaplagiat.com/en/guides/verifier-texte-chatgpt.html">
+  <link rel="alternate" hreflang="ar" href="https://detecteuriaplagiat.com/ar/guides/verifier-texte-chatgpt.html">
+  <link rel="alternate" hreflang="hi" href="https://detecteuriaplagiat.com/hi/guides/verifier-texte-chatgpt.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://detecteuriaplagiat.com/zh/guides/verifier-texte-chatgpt.html">
+  <link rel="alternate" hreflang="tr" href="https://detecteuriaplagiat.com/tr/guides/verifier-texte-chatgpt.html">
+  <link rel="alternate" hreflang="x-default" href="https://detecteuriaplagiat.com/guides/verifier-texte-chatgpt.html">
+  <!--/langues-tete-->
+</head>
+<body class="page-texte">
+  <a class="skip" href="#contenu">İçeriğe geç</a>
+  <!--langues-barre-->
+  <div class="barre-langues"><nav class="cadre" aria-label="Dil"><a href="/guides/verifier-texte-chatgpt.html" hreflang="fr" lang="fr">Français</a><a href="/en/guides/verifier-texte-chatgpt.html" hreflang="en" lang="en">English</a><a href="/ar/guides/verifier-texte-chatgpt.html" hreflang="ar" lang="ar">العربية</a><a href="/hi/guides/verifier-texte-chatgpt.html" hreflang="hi" lang="hi">हिन्दी</a><a href="/zh/guides/verifier-texte-chatgpt.html" hreflang="zh-Hans" lang="zh-Hans">中文</a><a href="/tr/guides/verifier-texte-chatgpt.html" hreflang="tr" lang="tr" aria-current="true">Türkçe</a></nav></div>
+  <!--/langues-barre-->
+  <header class="masthead">
+    <div class="cadre masthead-int">
+      <a class="logo" href="/tr/">
+        <img src="/assets/logo.svg" width="36" height="36" alt="">
+        <span class="logo-nom js-marque">Alinéa</span>
+      </a>
+      <nav aria-label="Gezinme">
+        <a href="/tr/">Ana sayfa</a>
+        <a href="/tr/detecteur/">Araç</a>
+        <a href="/tr/guides/">Rehberler</a>
+        <a href="/tr/confidentialite.html">Gizlilik</a>
+      </nav>
+      <div class="masthead-actions">
+        <button type="button" class="secondaire" id="theme" aria-pressed="false">Koyu tema</button>
+        <a class="bouton" href="/tr/detecteur/">Metin analiz et</a>
+      </div>
+    </div>
+  </header>
+  <main id="contenu" class="cadre prose" tabindex="-1">
+    <p class="surtitre"><a href="/tr/guides/">Rehberler</a></p>
+    <h1>Bir metnin ChatGPT tarafından yazılıp yazılmadığını nasıl kontrol edersiniz</h1>
+    <p class="article-meta">Yazan: Abdeljalil Bendella · 5 Aralık 2026</p>
+
+    <p>Soru sık sık gelir: Bu paragrafı ChatGPT mi yazdı? Evet ya da hayır şeklinde bir cevap isteriz. Hiçbir herkese açık sayfa bunu güvenilir biçimde veremez, bu sayfa da veremez. Bir üslup göstergesi metnin biçimi hakkında bir şey söyler. Onu hangi ürünün ürettiğini, hatta bir modelin üretip üretmediğini söylemez.</p>
+    <p>ChatGPT, Claude, Gemini, daha küçük bir model, bir düzenleyicide elden geçirilmiş bir insan metni ya da ikisinin karışımı: yapıştırdığınız dosya bu etiketi taşımaz. Bu rehber neye bakılabileceğini, hataların nerede sık olduğunu ve Alinéa sayfasının bir şüpheyi suçlamaya dönüştürmemek için kendi göstergesini nasıl sunduğunu anlatır.</p>
+
+    <h2>Puan gerçekte neye bakar</h2>
+    <p>Bu sayfanın göstergesi bir sezgisel yöntemdir, öğrenci ödevleri üzerinde eğitilmiş bir model değildir. Çok pürüzsüz metinlerde sık görülen alışkanlıklara dayanır: uzunluğu az değişen cümleler, her yere uyan kalıp ifadeler, cümle başına konmuş bağlaçlar, üçlü sıralamalar. Bunlar üslup işaretleridir. Özellikle ChatGPT’nin imzası değildir.</p>
+    <p>Bir pasaj bir puanla sınıflandırılır. 0,55’lik iç eşikten itibaren sayfa onu, siz aksini söylemedikçe, büyük olasılıkla üretilmiş olarak gösterir. 0,40 ile 0,55 arasında gri bölgededir: gösterilir, altı çizilir ve siz onaylamadıkça yüzdeye girmez. Bunun altında az işaretlenmiş sayılır. Bu eşikler bu sayfaya aittir. Bir model şirketinin eşikleri değildir ve bu Compilatio’nun modeli değildir.</p>
+
+    <h2>Yanlış pozitif: fazla düzenli yazan bir insan</h2>
+    <p>Resmî Fransızca, toplantı tutanağı, çok okul usulü bir ödev, bir staj raporundaki yöntem paragrafı: bunların hepsi çoğu zaman tarafsızlığı hedefler. Cümleler aynı boydadır. Bağlaçlar tekrar eder. Kelime dağarcığı soyuttur. Kişi her kelimeyi kendisi yazmış olsa bile bir üslup göstergesi yanabilir.</p>
+    <p>Bu en yaygın yanlış pozitiftir ve yüzdede durursanız en adaletsiz olanıdır. Sayfa bunu uyarısında söyler: çok kalıplaşmış bir insan metni yanlışlıkla işaretlenebilir. Doğru refleks pasajı açmak, gösterilen ipuçlarını (bulunan kalıplar, uzunluk değişimi, bağlaçlar) okumak, sonra kendiniz seçmektir: büyük olasılıkla insan, belirsiz ya da büyük olasılıkla üretilmiş. Bu seçim oranı yeniden hesaplar.</p>
+
+    <h2>Yanlış negatif: öyle “gibi durmayan” üretilmiş bir metin</h2>
+    <p>Ters hata da aynı derecede sıradandır. Üretildikten sonra kesilmiş, kişisel notlarla karıştırılmış, çevrilmiş ya da sadece yalın bir metin hiçbir şeyi tetiklemeyebilir. Yeni modeller istendiğinde cümle uzunluğunu daha çok çeşitlendirir. Kesin bir talimat veren bir yazar çoğu zaman 2023 örneklerinden daha az “tipik” bir metin elde eder.</p>
+    <p>Bu yüzden yüzde düşük diye bir pasajın insan yazısı olduğu sonucuna varmamak gerekir. Sayfanın uyarısı iki yönlüdür: yalın biçimde üretilmiş bir metin hiçbir şeyi tetiklemeyebilir. Gösterge bir lambadır, bir çit değil.</p>
+
+    <h2>Kısa metinler: yüzde neden kaybolur</h2>
+    <p>Çok kısa bir mesajda, işaretlenen tek bir paragraf metnin tamamını temsil ederdi. %100 göstermek saçma olurdu. Sayfa bunu iki şekilde önler. Kaynakça hariç 50 kelimenin altında otomatik yazım yüzdesi hesaplamaz. Bu, Compilatio için sık anılan herkese açık eşikle aynı büyüklüktedir; ama bu sayfa Compilatio değildir.</p>
+    <p>Yeterli kelime olup üçten az pasaj varsa yine yüzde göstermez. Pasajların uzunluğuna göre ağırlıklandırılmış, 0’dan 1’e ortalama bir gösterge gösterir ve bu gösterge genel puana dahil edilmez. Birkaç satırlık bir metin bir tez gibi değerlendirilmemelidir.</p>
+
+    <h2>Yeniden yazımdan ne istememeli</h2>
+    <p>Yüksek bir göstergeden sonra metni “geçirme” isteği doğar. Burada sunulan yeniden yazımın amacı bu değildir. Bir cümleyi daha açık ve daha somut hâle getirmeye yarar: daha az boş kalıp, daha az mekanik ritim. Bir metni tespit edilemez hâle getirmek ya da Compilatio, Turnitin veya başka bir dedektörü atlatmak için değildir.</p>
+    <p>Üslubu değiştirmek eksik bir kaynağı da düzeltmez. Fikir ya da kelimeler başka bir yerden geliyorsa, cümle ister ağır ister hafif olsun, kaynak gösterilmelidir. <a href="/tr/guides/citer-ses-sources.html">Kaynakları doğru göstermek</a> rehberi ve <a href="/tr/guides/ameliorer-le-style.html">üslup</a> rehberi, sık sık birbirine karıştırılan bu iki işi birbirinden ayırır.</p>
+
+    <h2>Aceleyle suçlamadan kontrol etmenin bir yolu</h2>
+    <p>Metni önce, her türlü puandan önce, bir okur gibi okuyun. Kişisel, tarihli, yerel olanı ya da tersine tamamen genel olanı fark edin. Sonra pasajı, varsa kaynaklarla birlikte araca bırakın. Yalnızca yüzdeye değil, pasajlara tek tek bakın. Onaylamak için bir nedeniniz olmadıkça gri bölgeyi bir kenara koyun. Metin kısaysa ortalama göstergeyi zayıf bir sinyal olarak ele alın.</p>
+    <p>Belirsizliğe yer bırakın. “Bu pasaj çok pürüzsüz bir metnin üslubuna sahip” demek çoğu zaman savunulabilir. “Bunu ChatGPT yazdı” demek ise tek bir göstergeye dayanarak neredeyse hiçbir zaman savunulamaz. Bu sayfanın <a href="/tr/guides/detecteur-ia-gratuit.html">ücretsiz dedektörü</a> ilk cümle için yapılmıştır, ikincisi için değil.</p>
+
+    <aside class="cta-article">
+      <h2>Metni sayfaya verin</h2>
+      <p>Bir pasaj yapıştırın ya da bir dosya bırakın. Hesaplama tarayıcıda kalır. Hiçbir şey kanıt değildir: rapor okumaya yarar, karar vermeye değil.</p>
+      <a class="bouton" href="/tr/detecteur/">Aracı aç</a>
+    </aside>
+    <nav class="article-liens" aria-label="Diğer rehberler">
+      <h2>Ayrıca okuyun</h2>
+      <ul>
+        <li><a href="/tr/guides/detecteur-ia-gratuit.html">Ücretsiz yapay zekâ dedektörü, üyelik gerektirmez</a></li>
+        <li><a href="/tr/guides/ameliorer-le-style.html">Bir metnin üslubunu geliştirmek</a></li>
+        <li><a href="/tr/guides/citer-ses-sources.html">Kaynak göstermek</a></li>
+      </ul>
+    </nav>
+  </main>
+  <footer class="pied">
+    <div class="cadre">
+      <div class="pied-grille">
+        <div>
+          <a class="logo" href="/tr/">
+            <img src="/assets/logo.svg" width="36" height="36" alt="">
+            <span class="js-marque">Alinéa</span>
+          </a>
+          <p class="js-baseline">Bir metni yakından okumak</p>
+        </div>
+        <nav aria-label="Alt bilgi">
+          <a href="/tr/detecteur/">Araç</a>
+          <a href="/tr/guides/">Rehberler</a>
+          <a href="/tr/confidentialite.html">Gizlilik</a>
+          <a href="/tr/contact.html">İletişim</a>
+        </nav>
+        <div>
+          <p><a class="js-email" href="mailto:contact@detecteuriaplagiat.com">contact@detecteuriaplagiat.com</a></p>
+          <button type="button" class="lien-bouton" data-cookies-ouvrir>Çerezleri yönet</button>
+        </div>
+      </div>
+      <p class="pied-fin">© <span class="js-marque">Alinéa</span> · GitHub Pages’te barındırılır</p>
+    </div>
+  </footer>
+  <script src="/assets/i18n/tr.js?v=20261205r11"></script>
+  <script src="/assets/config.js?v=20261205r11"></script>
+  <script src="/assets/site.js?v=20261205r11"></script>
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="/assets/theme-init.js?v=20261205r11"></script>
+  <title data-suffix=" — 文档中的隐藏字符与白色文字">Alinéa — 文档中的隐藏字符与白色文字</title>
+  <meta name="description" content=".docx 中伪装的字母、不可见字符和白色文字：页面能发现什么，为什么 PDF 常常会丢失它们，以及如何避免草率指控。">
+  <meta name="google-adsense-account" content="ca-pub-7755631380768066">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://detecteuriaplagiat.com/zh/guides/caracteres-caches.html">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="Alinéa">
+  <meta property="og:title" content="Alinéa — 文档中的隐藏字符与白色文字" data-suffix=" — 文档中的隐藏字符与白色文字">
+  <meta property="og:description" content=".docx 中伪装的字母、不可见字符和白色文字：页面能发现什么，为什么 PDF 常常会丢失它们，以及如何避免草率指控。">
+  <meta property="og:url" content="https://detecteuriaplagiat.com/zh/guides/caracteres-caches.html">
+  <meta property="og:image" content="https://detecteuriaplagiat.com/assets/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Alinéa — 文档中的隐藏字符与白色文字" data-suffix=" — 文档中的隐藏字符与白色文字">
+  <meta name="twitter:description" content=".docx 中伪装的字母、不可见字符和白色文字：页面能发现什么，为什么 PDF 常常会丢失它们，以及如何避免草率指控。">
+  <meta name="twitter:image" content="https://detecteuriaplagiat.com/assets/og.png">
+  <meta name="theme-color" content="#f3efe6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#141210" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="stylesheet" href="/assets/site.css?v=20261205r11">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "文档中的隐藏字符与白色文字",
+    "description": ".docx 中伪装的字母、不可见字符和白色文字：页面能发现什么，为什么 PDF 常常会丢失它们，以及如何避免草率指控。",
+    "inLanguage": "zh-Hans",
+    "datePublished": "2026-12-05",
+    "dateModified": "2026-12-05",
+    "mainEntityOfPage": "https://detecteuriaplagiat.com/zh/guides/caracteres-caches.html",
+    "author": {
+      "@type": "Person",
+      "name": "Abdeljalil Bendella"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Alinéa",
+      "url": "https://detecteuriaplagiat.com/zh/"
+    }
+  }
+  </script>
+  <!--langues-tete-->
+  <link rel="alternate" hreflang="fr" href="https://detecteuriaplagiat.com/guides/caracteres-caches.html">
+  <link rel="alternate" hreflang="en" href="https://detecteuriaplagiat.com/en/guides/caracteres-caches.html">
+  <link rel="alternate" hreflang="ar" href="https://detecteuriaplagiat.com/ar/guides/caracteres-caches.html">
+  <link rel="alternate" hreflang="hi" href="https://detecteuriaplagiat.com/hi/guides/caracteres-caches.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://detecteuriaplagiat.com/zh/guides/caracteres-caches.html">
+  <link rel="alternate" hreflang="tr" href="https://detecteuriaplagiat.com/tr/guides/caracteres-caches.html">
+  <link rel="alternate" hreflang="x-default" href="https://detecteuriaplagiat.com/guides/caracteres-caches.html">
+  <!--/langues-tete-->
+</head>
+<body class="page-texte">
+  <a class="skip" href="#contenu">跳到正文</a>
+  <!--langues-barre-->
+  <div class="barre-langues"><nav class="cadre" aria-label="语言"><a href="/guides/caracteres-caches.html" hreflang="fr" lang="fr">Français</a><a href="/en/guides/caracteres-caches.html" hreflang="en" lang="en">English</a><a href="/ar/guides/caracteres-caches.html" hreflang="ar" lang="ar">العربية</a><a href="/hi/guides/caracteres-caches.html" hreflang="hi" lang="hi">हिन्दी</a><a href="/zh/guides/caracteres-caches.html" hreflang="zh-Hans" lang="zh-Hans" aria-current="true">中文</a><a href="/tr/guides/caracteres-caches.html" hreflang="tr" lang="tr">Türkçe</a></nav></div>
+  <!--/langues-barre-->
+  <header class="masthead">
+    <div class="cadre masthead-int">
+      <a class="logo" href="/zh/">
+        <img src="/assets/logo.svg" width="36" height="36" alt="">
+        <span class="logo-nom js-marque">Alinéa</span>
+      </a>
+      <nav aria-label="导航">
+        <a href="/zh/">首页</a>
+        <a href="/zh/detecteur/">工具</a>
+        <a href="/zh/guides/">指南</a>
+        <a href="/zh/confidentialite.html">隐私</a>
+      </nav>
+      <div class="masthead-actions">
+        <button type="button" class="secondaire" id="theme" aria-pressed="false">深色主题</button>
+        <a class="bouton" href="/zh/detecteur/">分析文本</a>
+      </div>
+    </div>
+  </header>
+  <main id="contenu" class="cadre prose" tabindex="-1">
+    <p class="surtitre"><a href="/zh/guides/">指南</a></p>
+    <h1>文档中的隐藏字符与白色文字</h1>
+    <p class="article-meta">作者：Abdeljalil Bendella · 2026 年 12 月 5 日</p>
+
+    <p>一份文档可能包含眼睛读不到的文字。其他字母表的字母模仿拉丁字母。不可见字符悄悄插在词与词之间。白色字体的文字放在白色背景上。目的有时是拉长作业篇幅、让复制粘贴失败，或隐藏来源。有时这只是格式转换的意外、从网页复制粘贴，或没有清理干净的排版。</p>
+    <p>Alinéa 页面把这些情况与相似度和风格指标分开处理。它们是文件的属性，而不是写作问题。本指南说明查找的是什么、在哪种格式中能看到，以及为什么单个字符不足以下结论。</p>
+
+    <h2>长得相似的字母</h2>
+    <p>有些西里尔字母或希腊字母与拉丁字母的字形相同或几乎相同。一个“a”、“o”或“e”可能是另一个字符，有着另一个编码。在屏幕上，句子看起来很正常。但在词语比较时就不正常了：在来源中找不到这个词，或者只有把这些字母还原为拉丁字母后才能找到。</p>
+    <p>页面会标出这些形近字符（同形异码字）。如果把字母还原后词的其余部分相符，它仍可以把该段落与来源匹配。报告随后会显示一处肉眼看来“略有不同”的抄袭。这并不能证明有意为之。键盘、拼写检查器或经过其他软件处理，都可能带入单个字母。整个词都是外来字母，比单个偶然现象更能说明问题。</p>
+
+    <h2>看不见的字符</h2>
+    <p>存在零宽字符、不常见的空格，以及不会打印出来的标记。插在一个词里，它们会让机器把词断开，而读者看到的仍是完整的词。文本看起来是连续的。复制粘贴或搜索可能失败。</p>
+    <p>页面把它们标记为被篡改的文本，用波浪线标出，并注明类型：不可见字符、可疑空格、字母间隔、隐藏文字。在下结论之前先阅读细节。引文中的不换行空格很常见。一个段落的词语中间夹着十几个不可见字符则不常见。</p>
+
+    <h2>白色文字，以及为什么格式很重要</h2>
+    <p>在 .docx 中，句子可以被设为白色、极小字号或隐藏。眼睛看到的是很短的一页，文件里却有更多内容。简单的字数统计因此可能虚高。比较时可能找到一个在打印页面上没有人“读过”的来源。</p>
+    <p>这些白色文字在原始 .docx 中可以看到，因为颜色和隐藏设置仍然保留在其中。转换成 PDF 后它们常常被抹去：打印引擎不会绘制白底白字，于是文字从文件中消失。如果您只有 PDF，页面无法找回转换中丢失的内容。如果有 .docx，请上传它。 <a href="/zh/guides/rapport-de-similitude.html">相似度报告</a> 指南的前提是，文字确实存在于被分析的文件中。</p>
+
+    <h2>页面不做什么</h2>
+    <p>它不读取扫描件。由页面图像组成的 PDF 没有文字层，或只有空的文字层。没有文字识别，就没有可比较、可标记的内容。这不是免检证明，而是一项在页面上明确说明的技术限制。</p>
+    <p>它也不会判定作者作弊。被篡改的字符是关于文件的事实。意图是另一个问题，需要结合上下文：这段文字从哪里来，是孤立的还是反复出现的，是否位于从网上粘贴的部分。下划线是提醒您去查看，而不是单凭它下结论。</p>
+
+    <h2>如何自己检查</h2>
+    <p>在文字处理软件中打开 .docx。显示格式标记。全选，看看是否有部分文字变色或显现出来。更换字体，寻找奇怪的符号。把一段文字复制到纯文本编辑器中：不可见字符有时会在那里显现，或者词语会断开。</p>
+    <p>然后把同一个文件放入工具；如果想看原始状态，不要使用已经“清理过”的副本。报告会列出篡改类型。请对照 <a href="/zh/guides/detecteur-ia-gratuit.html">页面的总体运作方式</a>：一个文件可能既被篡改又非常规整，或既被篡改又有抄袭。这些是报告中不同的条目。</p>
+    <p>为了可读性而清理文档是正当的：去掉一个多余的字母，删除误粘贴的白色文字块。用这些手段隐藏来源则不正当，而且改写其周围的风格也不会让来源消失。如果文字来自别处，下一步是 <a href="/zh/guides/citer-ses-sources.html">注明它们的出处</a>，而不是让它们更难被看到。</p>
+
+    <aside class="cta-article">
+      <h2>把文本交给页面</h2>
+      <p>粘贴一段文字或拖入文件。计算留在浏览器中。没有什么是证据：报告用来帮助阅读，而不是下结论。</p>
+      <a class="bouton" href="/zh/detecteur/">打开工具</a>
+    </aside>
+    <nav class="article-liens" aria-label="其他指南">
+      <h2>延伸阅读</h2>
+      <ul>
+        <li><a href="/zh/guides/rapport-de-similitude.html">理解相似度报告</a></li>
+        <li><a href="/zh/guides/citer-ses-sources.html">注明出处，而不是隐藏</a></li>
+        <li><a href="/zh/guides/detecteur-ia-gratuit.html">免费检测器：四种分析</a></li>
+      </ul>
+    </nav>
+  </main>
+  <footer class="pied">
+    <div class="cadre">
+      <div class="pied-grille">
+        <div>
+          <a class="logo" href="/zh/">
+            <img src="/assets/logo.svg" width="36" height="36" alt="">
+            <span class="js-marque">Alinéa</span>
+          </a>
+          <p class="js-baseline">细读文本</p>
+        </div>
+        <nav aria-label="页脚">
+          <a href="/zh/detecteur/">工具</a>
+          <a href="/zh/guides/">指南</a>
+          <a href="/zh/confidentialite.html">隐私</a>
+          <a href="/zh/contact.html">联系</a>
+        </nav>
+        <div>
+          <p><a class="js-email" href="mailto:contact@detecteuriaplagiat.com">contact@detecteuriaplagiat.com</a></p>
+          <button type="button" class="lien-bouton" data-cookies-ouvrir>管理 Cookie</button>
+        </div>
+      </div>
+      <p class="pied-fin">© <span class="js-marque">Alinéa</span> · 托管于 GitHub Pages</p>
+    </div>
+  </footer>
+  <script src="/assets/i18n/zh.js?v=20261205r11"></script>
+  <script src="/assets/config.js?v=20261205r11"></script>
+  <script src="/assets/site.js?v=20261205r11"></script>
+</body>
+</html>
