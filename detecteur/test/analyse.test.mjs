@@ -216,3 +216,9 @@ test("docx compressé lu sans DecompressionStream (anciens navigateurs)", async 
     globalThis.DecompressionStream = avant;
   }
 });
+
+test("docx avec tabulation, <w:t/> vide et saut de ligne : pas de plantage", () => {
+  const xml = `<w:document xmlns:w="w"><w:body><w:p><w:r><w:t>Nom</w:t><w:tab/><w:t xml:space="preserve">Prénom </w:t><w:t/><w:t xml:space="preserve"/><w:br/><w:t>Fin &amp; suite</w:t></w:r></w:p></w:body></w:document>`;
+  const { texte } = extraireXmlDocx(xml);
+  assert.equal(texte, "Nom\tPrénom \nFin & suite\n\n");
+});

@@ -3,8 +3,8 @@
  * Port de `scripts/ia.py`. Les poids sont réglés à la main, pas calibrés :
  * le score est un indice de tri, pas une probabilité.
  */
-import { mean, pstdev, pyRe, round, toutes } from "./util.js?v=20261205r6";
-import { estTitre, extrait, phrasesDans } from "./texte.js?v=20261205r6";
+import { mean, pstdev, pyRe, round, toutes } from "./util.js?v=20261205r7";
+import { estTitre, extrait, phrasesDans } from "./texte.js?v=20261205r7";
 
 export const MIN_MOTS_DOCUMENT = 50;
 const MOTS_PASSAGE_MIN = 40;

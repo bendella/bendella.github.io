@@ -3,12 +3,12 @@
  * Le .docx conserve le texte blanc, masqué ou minuscule (comme le script Python).
  * Le PDF passe par PDF.js (Mozilla), embarqué avec la page.
  */
-import { chargerTexte } from "./analyse.js?v=20261205r6";
-import { construire, lireEntete } from "./texte.js?v=20261205r6";
-import { lireZip } from "./zip.js?v=20261205r6";
+import { chargerTexte } from "./analyse.js?v=20261205r7";
+import { construire, lireEntete } from "./texte.js?v=20261205r7";
+import { lireZip } from "./zip.js?v=20261205r7";
 
 function decodeXml(s) {
-  return s
+  return String(s ?? "")
     .replace(/&#x([0-9a-fA-F]+);/g, (_, n) => String.fromCodePoint(parseInt(n, 16)))
     .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
     .replace(/&lt;/g, "<")
@@ -38,11 +38,13 @@ function raisonMasque(runXml) {
 
 function textesDuRun(runXml) {
   let out = "";
-  const re = /<w:t\b[^>]*>([\s\S]*?)<\/w:t>|<w:tab\b[^>]*\/>|<w:br\b[^>]*\/>|<w:cr\b[^>]*\/>/g;
+  // <w:t/> vide est ignoré ; <w:tab/> commence aussi par « <w:t » : on le
+  // reconnaît d'abord, sinon m[1] est vide et la lecture plante.
+  const re = /<w:t(?:\s[^>]*[^/>])?>([\s\S]*?)<\/w:t>|<w:t(?:\s[^>]*)?\/>|<w:tab\b[^>]*\/>|<w:br\b[^>]*\/>|<w:cr\b[^>]*\/>/g;
   for (const m of runXml.matchAll(re)) {
-    if (m[0].startsWith("<w:t")) out += decodeXml(m[1]);
-    else if (m[0].startsWith("<w:tab")) out += "\t";
-    else out += "\n";
+    if (m[0].startsWith("<w:tab")) out += "\t";
+    else if (m[0].startsWith("<w:br") || m[0].startsWith("<w:cr")) out += "\n";
+    else if (m[1] != null) out += decodeXml(m[1]);
   }
   return out;
 }
@@ -189,10 +191,10 @@ let pdfjsPromise = null;
 
 async function pdfjs() {
   if (!pdfjsPromise) {
-    pdfjsPromise = import("../vendor/pdfjs/pdf.min.js?v=20261205r6").then(() => {
+    pdfjsPromise = import("../vendor/pdfjs/pdf.min.js?v=20261205r7").then(() => {
       const lib = globalThis.pdfjsLib;
       if (!lib) throw new Error("Lecteur PDF indisponible.");
-      lib.GlobalWorkerOptions.workerSrc = new URL("../vendor/pdfjs/pdf.worker.min.js?v=20261205r6", import.meta.url).href;
+      lib.GlobalWorkerOptions.workerSrc = new URL("../vendor/pdfjs/pdf.worker.min.js?v=20261205r7", import.meta.url).href;
       return lib;
     });
   }

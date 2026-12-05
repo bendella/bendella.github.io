@@ -1,8 +1,8 @@
 /** Fragments HTML des résultats. Tout le texte du document passe par escapeHtml. */
-import { lienGoogle } from "./analyse.js?v=20261205r6";
-import { annoter, couleursSources, indiceFr, libelleCouleur, niveauIndice, pctFr, AVERTISSEMENT_IA, NOTE_IA_COURT, AVERTISSEMENT_PISTES, NOTE_CITATION, NOTE_RECRITURE } from "./rapport.js?v=20261205r6";
-import { CATEGORIES } from "./reecriture.js?v=20261205r6";
-import { escapeHtml, urlHttp } from "./util.js?v=20261205r6";
+import { lienGoogle } from "./analyse.js?v=20261205r7";
+import { annoter, couleursSources, indiceFr, libelleCouleur, niveauIndice, pctFr, AVERTISSEMENT_IA, NOTE_IA_COURT, AVERTISSEMENT_PISTES, NOTE_CITATION, NOTE_RECRITURE } from "./rapport.js?v=20261205r7";
+import { CATEGORIES } from "./reecriture.js?v=20261205r7";
+import { escapeHtml, urlHttp } from "./util.js?v=20261205r7";
 
 export function libelleType(type) {
   if (type === "exacte") return "copie exacte";
