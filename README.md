@@ -12,7 +12,9 @@ Aucun build n’est nécessaire. Après un push sur cette branche, Pages republi
 
 Le dossier `api/` est une fonction sans serveur. La page l’appelle seulement si on lance « Recherche web automatique ». Sans ce service, l’analyse locale et les liens Google continuent de marcher.
 
-La fonction cherche chaque fragment, lit le texte des 1 à 3 premières pages, et indique `fragmentTrouve` seulement si la phrase normalisée est dans ce texte. La page refait la même vérification avec son propre découpage avant de compter la source. Un lien sans la phrase reste une piste écartée.
+La fonction cherche chaque fragment, obtient le texte des 1 à 3 premières pages, et indique `fragmentTrouve` seulement si la phrase normalisée (casse, accents, espaces) est dans ce texte. La page refait la même vérification avant de compter la source. Un lien sans la phrase reste une piste écartée.
+
+Avec `TAVILY_API_KEY`, le texte vient d’abord du champ `raw_content` de la recherche (`include_raw_content`), puis de l’endpoint Extract de Tavily pour les pages où la phrase manque encore. La lecture directe du site, y compris un PDF simple (FlateDecode ou non compressé), n’est qu’un secours si Tavily n’a pas renvoyé la phrase. Les autres fournisseurs n’ont pas cet extrait : on lit la page directement.
 
 Ordre des fournisseurs, selon les variables d’environnement :
 
@@ -21,7 +23,17 @@ Ordre des fournisseurs, selon les variables d’environnement :
 3. `BRAVE_API_KEY`
 4. Sinon DuckDuckGo HTML, marqué comme recherche au mieux (peu de liens, parfois aucun).
 
-Limites par requête : 4 fragments, 3 pages, 8 secondes au total, 5 secondes par lecture, 700 Ko lus, 50 000 caractères gardés. Au plus 12 requêtes par adresse IP et par fenêtre de 10 minutes, sur chaque instance. Les adresses locales et les redirections vers un réseau privé sont refusées. Le CORS n’autorise que `https://bendella.github.io`, `http://localhost` et `http://127.0.0.1` (n’importe quel port).
+Limites par requête : 4 fragments, 3 pages, 9 secondes au total, 6 secondes par lecture directe, 700 Ko lus, 50 000 caractères gardés. Au plus 12 requêtes par adresse IP et par fenêtre de 10 minutes, sur chaque instance. Les adresses locales et les redirections vers un réseau privé sont refusées. Le CORS n’autorise que `https://bendella.github.io`, `http://localhost` et `http://127.0.0.1` (n’importe quel port).
+
+Aucun `npm install` : le backend n’a pas de dépendance. Fichiers à déposer tels quels (Vercel n’est pas relié au dépôt) :
+
+- `package.json` (seulement `"type": "module"`, pas de dépendances)
+- `vercel.json`
+- `api/recherche.js`
+- `api/lib/extraire.js`
+- `api/lib/moteur.js`
+- `api/lib/urls.js`
+- `api/lib/pdf.js`
 
 ### Importer le dépôt dans Vercel
 

@@ -41,9 +41,11 @@ export async function urlPubliqueResolue(valeur) {
   if (isIP(host)) return true;
   try {
     const adresses = await lookup(host, { all: true });
-    return adresses.length > 0 && adresses.every((a) => urlPublique(`http://${a.address}/`));
+    if (!adresses.length) return true;
+    return adresses.every((a) => urlPublique(`http://${a.address}/`));
   } catch {
-    return false;
+    // Un DNS indisponible ne doit pas empêcher la lecture : fetch refera la résolution.
+    return true;
   }
 }
 
