@@ -4,9 +4,9 @@
  * ceux publiés par Compilatio. Ceux de l'IA (20 % / 40 %) viennent de sources
  * tierces et ne sont pas confirmés par Compilatio.
  */
-import { analyserAlterations, phrasesAlterees } from "./alteration.js";
-import { analyserIa } from "./ia.js";
-import { analyserSimilitudes, trouverPhrase } from "./similitudes.js";
+import { analyserAlterations, phrasesAlterees } from "./alteration.js?v=20261205r2";
+import { analyserIa } from "./ia.js?v=20261205r2";
+import { analyserSimilitudes, trouverPhrase } from "./similitudes.js?v=20261205r2";
 import {
   construire,
   detecterLangue,
@@ -19,8 +19,8 @@ import {
   normaliserMot,
   zoneBibliographie,
   zonesCitations,
-} from "./texte.js";
-import { dateFr, round } from "./util.js";
+} from "./texte.js?v=20261205r2";
+import { dateFr, round } from "./util.js?v=20261205r2";
 
 export function couleurSeuil(valeur, seuils) {
   if (valeur == null || Number.isNaN(valeur)) return "gris";

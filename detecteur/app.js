@@ -1,10 +1,10 @@
-import { analyserDocument, chargerTexte } from "./lib/analyse.js";
-import { classerPages, RECHERCHE_URL_DEFAUT } from "./lib/web.js";
-import { EXEMPLE_DOCUMENT, EXEMPLE_SOURCE, EXEMPLE_SOURCE_NOM } from "./lib/exemple.js";
-import { decoderTexte, ouvrirFichier } from "./lib/extraction.js";
-import { genererRapport } from "./lib/rapport.js";
-import { appliquerSuggestion, suggerer } from "./lib/reecriture.js";
-import { listeSuggestions, panneauAlt, panneauIa, panneauSim, pctFr, libelleCouleur } from "./lib/vue.js";
+import { analyserDocument, chargerTexte } from "./lib/analyse.js?v=20261205r2";
+import { classerPages, RECHERCHE_URL_DEFAUT } from "./lib/web.js?v=20261205r2";
+import { EXEMPLE_DOCUMENT, EXEMPLE_SOURCE, EXEMPLE_SOURCE_NOM } from "./lib/exemple.js?v=20261205r2";
+import { decoderTexte, ouvrirFichier } from "./lib/extraction.js?v=20261205r2";
+import { genererRapport } from "./lib/rapport.js?v=20261205r2";
+import { appliquerSuggestion, suggerer } from "./lib/reecriture.js?v=20261205r2";
+import { listeSuggestions, panneauAlt, panneauIa, panneauSim, pctFr, libelleCouleur } from "./lib/vue.js?v=20261205r2";
 
 const $ = (sel) => document.querySelector(sel);
 const ONGLET_IDS = ["texte", "ia", "sim", "alt", "reecriture", "rapport"];
@@ -48,8 +48,15 @@ function mots(texte) {
 
 function dire(message, erreur = false) {
   const zone = $("#statut");
+  if (!zone) return;
   zone.textContent = message;
   zone.dataset.etat = erreur ? "erreur" : "";
+}
+
+function messageFichier(err) {
+  if (err && typeof err.message === "string" && err.message) return err.message;
+  if (err && err.name) return err.name;
+  return "Fichier illisible.";
 }
 
 function onglet(id) {
@@ -312,6 +319,7 @@ async function lireFichier(file) {
 }
 
 async function chargerPrincipal(file) {
+  dire(`Lecture de ${file.name}…`);
   try {
     const { ouvert, visible } = await lireFichier(file);
     $("#texte").value = visible;
@@ -321,13 +329,14 @@ async function chargerPrincipal(file) {
     majCompteur();
     dire(`${file.name} est chargé. Le texte reste dans cette page.`);
   } catch (err) {
-    dire(err.message || "Fichier illisible.", true);
+    dire(messageFichier(err), true);
   }
 }
 
 async function chargerSource(id, file) {
   const s = etat.sources.find((x) => x.id === id);
   if (!s) return;
+  dire(`Lecture de ${file.name}…`);
   try {
     const { ouvert, visible } = await lireFichier(file);
     s.nom = file.name;
@@ -336,7 +345,7 @@ async function chargerSource(id, file) {
     dessinerSources();
     dire(`Source « ${file.name} » ajoutée.`);
   } catch (err) {
-    dire(err.message || "Source illisible.", true);
+    dire(messageFichier(err), true);
   }
 }
 
@@ -615,7 +624,8 @@ $("#sources").addEventListener("change", (ev) => {
 });
 
 $("#fichier").addEventListener("change", () => {
-  if ($("#fichier").files?.[0]) chargerPrincipal($("#fichier").files[0]);
+  const file = $("#fichier").files?.[0];
+  if (file) chargerPrincipal(file);
 });
 const depot = $("#depot");
 ["dragenter", "dragover"].forEach((nom) => depot.addEventListener(nom, (ev) => {
@@ -666,3 +676,4 @@ majCompteur();
 $("#pan-ia").innerHTML = panneauIa(null);
 $("#pan-sim").innerHTML = panneauSim(null);
 $("#pan-alt").innerHTML = panneauAlt(null);
+window.__outilDemarre?.();
