@@ -49,9 +49,15 @@ export async function urlPubliqueResolue(valeur) {
   }
 }
 
+const ORIGINES = new Set([
+  "https://bendella.github.io",
+  "https://detecteuriaplagiat.com",
+  "https://www.detecteuriaplagiat.com",
+]);
+
 export function origineAutorisee(origin) {
   if (!origin) return false;
-  if (origin === "https://bendella.github.io") return true;
+  if (ORIGINES.has(origin)) return true;
   try {
     const u = new URL(origin);
     return u.protocol === "http:" && (u.hostname === "localhost" || u.hostname === "127.0.0.1");

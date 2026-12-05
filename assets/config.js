@@ -1,0 +1,45 @@
+/**
+ * Marque, contact et publicité — le seul fichier à modifier au quotidien.
+ *
+ * Marque
+ *   `marque` met à jour le nom affiché (en-tête, pied de page, bandeau cookies,
+ *   titres). Le même nom est repris en dur dans les <title> pour les visiteurs
+ *   sans JavaScript : s'il change, les textes de repli suivent au chargement.
+ *
+ * AdSense
+ *   L'identifiant éditeur est déjà dans `publicite.adsense.client`.
+ *   Il est aussi dans ads.txt et dans <meta name="google-adsense-account">
+ *   (balise fixe, lue par Google sans JavaScript).
+ *   `auto: true` charge adsbygoogle.js après le bouton « Accepter » du bandeau.
+ *   Collez les numéros d'unités manuelles dans `emplacements` quand elles
+ *   existent. Une chaîne vide laisse l'encart maison (ou un cadre « Publicité »
+ *   si `maison.actif` est false). Si une unité ne se remplit pas — compte
+ *   désactivé, site pas encore approuvé — l'encart maison revient.
+ *
+ * Encart maison
+ *   `publicite.maison` : titre, texte, url (https://…, mailto:… ou chemin
+ *   commençant par /) et libellé. C'est la publicité de repli, sans cookie tiers.
+ */
+window.SITE = {
+  marque: "Alinéa",
+  baseline: "Lire un texte de près",
+  email: "bendella2004@gmail.com",
+  url: "https://detecteuriaplagiat.com",
+  publicite: {
+    adsense: {
+      client: "ca-pub-7755631380768066",
+      auto: true,
+      emplacements: {
+        accueil: "",
+        outil: "",
+      },
+    },
+    maison: {
+      actif: true,
+      titre: "Rendre la phrase plus claire",
+      texte: "La réécriture travaille le style : verbes concrets, rythme moins mécanique, sources toujours citées. Elle ne sert pas à masquer un emprunt.",
+      url: "/detecteur/",
+      libelle: "Ouvrir l’outil",
+    },
+  },
+};

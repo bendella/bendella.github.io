@@ -17,7 +17,7 @@ export const LIMITES = {
   fenetreMs: 10 * 60 * 1000,
 };
 
-const UA = "bendella-detecteur/1.0 (+https://bendella.github.io/detecteur/)";
+const UA = "bendella-detecteur/1.0 (+https://detecteuriaplagiat.com/detecteur/)";
 const UA_PAGE = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36";
 const seaux = new Map();
 
