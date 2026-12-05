@@ -3,6 +3,7 @@
  * Secours pour les navigateurs sans DecompressionStream("deflate-raw")
  * (Safari avant 16.4, Chrome avant 103) : sans lui, aucun .docx ne s'ouvre.
  */
+import { t } from "./i18n.js?v=20261205r11";
 const LONG_BASE = [3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 15, 17, 19, 23, 27, 31, 35, 43, 51, 59, 67, 83, 99, 115, 131, 163, 195, 227, 258];
 const LONG_EXTRA = [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5, 0];
 const DIST_BASE = [1, 2, 3, 4, 5, 7, 9, 13, 17, 25, 33, 49, 65, 97, 129, 193, 257, 385, 513, 769, 1025, 1537, 2049, 3073, 4097, 6145, 8193, 12289, 16385, 24577];
@@ -43,7 +44,7 @@ export function inflateRawJs(entree) {
 
   const lire = (k) => {
     while (nb < k) {
-      if (pos >= src.length) throw new Error("Données compressées tronquées.");
+      if (pos >= src.length) throw new Error(t("Fichier compressé abîmé."));
       bits |= src[pos++] << nb;
       nb += 8;
     }
@@ -83,10 +84,10 @@ export function inflateRawJs(entree) {
     if (type === 0) {
       bits = 0;
       nb = 0;
-      if (pos + 4 > src.length) throw new Error("Données compressées tronquées.");
+      if (pos + 4 > src.length) throw new Error(t("Fichier compressé abîmé."));
       const len = src[pos] | (src[pos + 1] << 8);
       pos += 4;
-      if (pos + len > src.length) throw new Error("Données compressées tronquées.");
+      if (pos + len > src.length) throw new Error(t("Fichier compressé abîmé."));
       place(len);
       out.set(src.subarray(pos, pos + len), n);
       n += len;
@@ -111,19 +112,19 @@ export function inflateRawJs(entree) {
           let rep;
           let val = 0;
           if (s === 16) {
-            if (!i) throw new Error("Données compressées invalides.");
+            if (!i) throw new Error(t("Fichier compressé abîmé."));
             val = longueurs[i - 1];
             rep = 3 + lire(2);
           } else if (s === 17) rep = 3 + lire(3);
           else rep = 11 + lire(7);
-          if (i + rep > longueurs.length) throw new Error("Données compressées invalides.");
+          if (i + rep > longueurs.length) throw new Error(t("Fichier compressé abîmé."));
           longueurs.fill(val, i, i + rep);
           i += rep;
         }
       }
       lit = table(longueurs.subarray(0, hlit));
       dist = table(longueurs.subarray(hlit));
-    } else throw new Error("Bloc compressé inconnu.");
+    } else throw new Error(t("Fichier compressé abîmé."));
 
     for (;;) {
       const s = decoder(lit);
@@ -133,12 +134,12 @@ export function inflateRawJs(entree) {
       } else if (s === 256) break;
       else {
         const k = s - 257;
-        if (k >= 29) throw new Error("Données compressées invalides.");
+        if (k >= 29) throw new Error(t("Fichier compressé abîmé."));
         const len = LONG_BASE[k] + lire(LONG_EXTRA[k]);
         const d = decoder(dist);
-        if (d >= 30) throw new Error("Données compressées invalides.");
+        if (d >= 30) throw new Error(t("Fichier compressé abîmé."));
         const recul = DIST_BASE[d] + lire(DIST_EXTRA[d]);
-        if (recul > n) throw new Error("Données compressées invalides.");
+        if (recul > n) throw new Error(t("Fichier compressé abîmé."));
         place(len);
         for (let i = 0; i < len; i++, n++) out[n] = out[n - recul];
       }

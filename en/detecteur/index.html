@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="/assets/theme-init.js?v=20261205r11"></script>
+  <title data-suffix=" — Analyze a text: AI and plagiarism detector">Alinéa — Analyze a text: AI and plagiarism detector</title>
+  <meta name="description" content="Free AI and plagiarism detector: paste a text or drop a .docx or a PDF. AI-generated text score, similarities, hidden characters, no sign-up.">
+  <meta name="google-adsense-account" content="ca-pub-7755631380768066">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://detecteuriaplagiat.com/en/detecteur/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="Alinéa">
+  <meta property="og:title" content="Alinéa — Analyze a text: AI and plagiarism detector" data-suffix=" — Analyze a text: AI and plagiarism detector">
+  <meta property="og:description" content="Similarities, signs of automated writing, altered text and style rewriting, in the browser.">
+  <meta property="og:url" content="https://detecteuriaplagiat.com/en/detecteur/">
+  <meta property="og:image" content="https://detecteuriaplagiat.com/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Alinéa — four readings of the same text.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Alinéa — Analyze a text: AI and plagiarism detector" data-suffix=" — Analyze a text: AI and plagiarism detector">
+  <meta name="twitter:description" content="Similarities, signs of automated writing, altered text and style rewriting, in the browser.">
+  <meta name="twitter:image" content="https://detecteuriaplagiat.com/assets/og.png">
+  <meta name="theme-color" content="#f3efe6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#141210" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch.png">
+  <link rel="stylesheet" href="/assets/site.css?v=20261205r11">
+  <link rel="stylesheet" href="/detecteur/styles.css?v=20261205r11">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Alinéa",
+    "url": "https://detecteuriaplagiat.com/en/detecteur/",
+    "inLanguage": "en",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Web",
+    "browserRequirements": "Requires JavaScript",
+    "alternateName": "AI and plagiarism detector",
+    "description": "Free AI and plagiarism detector: paste a text or drop a file. AI-generated text indicator, similarities, hidden characters and clarity rewriting, in your browser.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+    "isAccessibleForFree": true
+  }
+  </script>
+  <!--langues-tete-->
+  <link rel="alternate" hreflang="fr" href="https://detecteuriaplagiat.com/detecteur/">
+  <link rel="alternate" hreflang="en" href="https://detecteuriaplagiat.com/en/detecteur/">
+  <link rel="alternate" hreflang="ar" href="https://detecteuriaplagiat.com/ar/detecteur/">
+  <link rel="alternate" hreflang="hi" href="https://detecteuriaplagiat.com/hi/detecteur/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://detecteuriaplagiat.com/zh/detecteur/">
+  <link rel="alternate" hreflang="tr" href="https://detecteuriaplagiat.com/tr/detecteur/">
+  <link rel="alternate" hreflang="x-default" href="https://detecteuriaplagiat.com/detecteur/">
+  <!--/langues-tete-->
+</head>
+<body class="page-outil" data-theme-app="1">
+  <a class="skip" href="#contenu">Skip to content</a>
+  <!--langues-barre-->
+  <div class="barre-langues"><nav class="cadre" aria-label="Language"><a href="/detecteur/" hreflang="fr" lang="fr">Français</a><a href="/en/detecteur/" hreflang="en" lang="en" aria-current="true">English</a><a href="/ar/detecteur/" hreflang="ar" lang="ar">العربية</a><a href="/hi/detecteur/" hreflang="hi" lang="hi">हिन्दी</a><a href="/zh/detecteur/" hreflang="zh-Hans" lang="zh-Hans">中文</a><a href="/tr/detecteur/" hreflang="tr" lang="tr">Türkçe</a></nav></div>
+  <!--/langues-barre-->
+  <header class="masthead">
+    <div class="cadre masthead-int">
+      <a class="logo" href="/en/">
+        <img src="/assets/logo.svg" width="36" height="36" alt="">
+        <span class="logo-nom js-marque">Alinéa</span>
+      </a>
+      <nav aria-label="Navigation">
+        <a href="/en/">Home</a>
+        <a href="/en/detecteur/" aria-current="page">The tool</a>
+        <a href="/guides/">Guides (in French)</a>
+        <a href="/en/confidentialite.html">Privacy</a>
+        <a href="/en/contact.html">Contact</a>
+      </nav>
+      <div class="masthead-actions">
+        <button type="button" class="secondaire" id="theme" aria-pressed="false">Dark theme</button>
+      </div>
+    </div>
+  </header>
+  <div class="outil-intro">
+    <p class="surtitre">The tool</p>
+    <h1>Analyze a text: AI and plagiarism</h1>
+    <p class="chapo">Four readings of a pasted text or a file: signs of automated writing, similarities, altered text, and rewriting for clarity. The computation stays in this page.</p>
+  </div>
+  <div class="outil">
+    <div class="outil-principal">
+      <div id="statut" class="statut" role="status" aria-live="polite"></div>
+      <div id="scores" class="scores" hidden></div>
+      <div class="onglets" role="tablist" aria-label="Tools">
+        <button type="button" role="tab" id="tab-texte" aria-controls="pan-texte" aria-selected="true" tabindex="0">Text</button>
+        <button type="button" role="tab" id="tab-ia" aria-controls="pan-ia" aria-selected="false" tabindex="-1">AI detection</button>
+        <button type="button" role="tab" id="tab-sim" aria-controls="pan-sim" aria-selected="false" tabindex="-1">Similarities</button>
+        <button type="button" role="tab" id="tab-alt" aria-controls="pan-alt" aria-selected="false" tabindex="-1">Altered text</button>
+        <button type="button" role="tab" id="tab-reecriture" aria-controls="pan-reecriture" aria-selected="false" tabindex="-1">Natural rewriting</button>
+        <button type="button" role="tab" id="tab-rapport" aria-controls="pan-rapport" aria-selected="false" tabindex="-1">Report</button>
+      </div>
+      <main id="contenu" tabindex="-1">
+        <section class="panneau" role="tabpanel" id="pan-texte" aria-labelledby="tab-texte">
+          <p>Drop a <strong>.txt</strong>, a <strong>.docx</strong> or a <strong>.pdf</strong> file containing text (not a scan). You can also paste the passage. Compare it with one or more sources: a course, a web page, another paper.</p>
+          <div class="rangee">
+            <label for="texte">Text to analyze</label>
+            <span id="compteur" class="meta">0 words</span>
+          </div>
+          <textarea id="texte" spellcheck="true" placeholder="Paste the text here."></textarea>
+          <label class="depot" id="depot" for="fichier">Drop a file here, or <span class="lien">browse</span> (.txt, .docx, .pdf)</label>
+          <input id="fichier" type="file" accept=".txt,.md,.html,.htm,.docx,.pdf,text/plain,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
+          <p id="fichier-info" class="meta"></p>
+          <div class="actions">
+            <button type="button" id="analyser">Analyze</button>
+            <button type="button" class="secondaire" id="exemple">Load the example</button>
+            <button type="button" class="secondaire" id="effacer">Clear</button>
+          </div>
+          <h2>Comparison sources</h2>
+          <p class="meta">Each source is a reference text. Without a source, the similarity rate stays at zero; Google leads, the AI score and alterations still work.</p>
+          <div id="sources"></div>
+          <button type="button" class="secondaire" id="ajouter-source">Add a source</button>
+          <details id="recherche-web">
+            <summary>Automatic web search</summary>
+            <p>A small, separate service looks up the distinctive fragments and reads the text of the pages. A page only counts in the rate if the sentence really appears in it. Without this service, or if it does not answer, the local analysis and the Google links remain intact.</p>
+            <label for="recherche-auto"><input id="recherche-auto" type="checkbox"> Run this search after the analysis</label>
+            <div id="recherche-adresse" hidden>
+              <label for="recherche-url">Service address</label>
+              <input id="recherche-url" type="url" inputmode="url" autocomplete="off" spellcheck="false">
+            </div>
+            <div class="actions">
+              <button type="button" id="recherche-lancer">Search the web</button>
+            </div>
+            <p id="recherche-etat" class="meta" role="status"></p>
+          </details>
+        </section>
+
+        <section class="panneau" role="tabpanel" id="pan-ia" aria-labelledby="tab-ia" hidden></section>
+        <section class="panneau" role="tabpanel" id="pan-sim" aria-labelledby="tab-sim" hidden></section>
+        <section class="panneau" role="tabpanel" id="pan-alt" aria-labelledby="tab-alt" hidden></section>
+
+        <section class="panneau" role="tabpanel" id="pan-reecriture" aria-labelledby="tab-reecriture" hidden>
+          <h2>Natural rewriting</h2>
+          <p>To make the text clearer and more concrete: stock phrases, repeated connectors, overly regular sentences, clichés, bureaucratic phrasing. Each suggestion is applied one by one. The rules currently spot French phrasing only. This is not a way to make a text undetectable, or to get around checking software.</p>
+          <p class="avert">If you reuse someone else’s words or ideas, cite the source. A more natural sentence does not replace a reference.</p>
+          <label for="brouillon">Draft</label>
+          <textarea id="brouillon" spellcheck="true"></textarea>
+          <div class="actions">
+            <button type="button" class="secondaire" id="recharger-brouillon">Use the analyzed text again</button>
+            <button type="button" class="secondaire" id="actualiser-suggestions">Refresh suggestions</button>
+          </div>
+          <div id="suggestions"></div>
+          <template id="llm-gabarit">
+            <section id="llm-bloc">
+              <h2>Rewrite with a language model</h2>
+              <p>The key stays in this browser. The text is only sent to the service whose address you give, and only when you start the rewrite. Many providers block direct calls from a web page: a service that allows browsers (for example OpenRouter) or a relay of your own will work. Others fail, without the key leaving this page for any recipient other than the address entered.</p>
+              <label for="llm-fournisseur">Service</label>
+              <select id="llm-fournisseur">
+                <option value="openrouter">OpenRouter (calls often accepted from the browser)</option>
+                <option value="openai">OpenAI</option>
+                <option value="mistral">Mistral</option>
+                <option value="groq">Groq</option>
+                <option value="autre">Compatible address (OpenAI)</option>
+              </select>
+              <label for="llm-base">API address</label>
+              <input id="llm-base" type="url" inputmode="url" autocomplete="off" spellcheck="false" value="https://openrouter.ai/api/v1">
+              <label for="llm-modele">Model</label>
+              <input id="llm-modele" type="text" autocomplete="off" value="openai/gpt-4o-mini">
+              <label for="llm-cle">API key</label>
+              <input id="llm-cle" type="password" autocomplete="off" spellcheck="false">
+              <label for="llm-memo"><input id="llm-memo" type="checkbox"> Remember the key on this device (localStorage). Clear it on a shared computer.</label>
+              <label for="llm-consigne">Style instruction (optional)</label>
+              <textarea id="llm-consigne" placeholder="For example: shorter, more concrete, keep a formal tone."></textarea>
+              <div class="actions">
+                <button type="button" id="llm-lancer">Suggest a rewrite</button>
+                <button type="button" class="secondaire" id="llm-oublier">Clear the key</button>
+              </div>
+              <p id="llm-etat" class="meta" role="status"></p>
+              <div id="llm-apercu"></div>
+            </section>
+          </template>
+        </section>
+
+        <section class="panneau" role="tabpanel" id="pan-rapport" aria-labelledby="tab-rapport" hidden>
+          <h2>Report</h2>
+          <p>Self-contained HTML file, to open later or print to PDF from the browser. It includes the scores, the annotated text, comparisons, alterations and the rewriting suggestions still on offer.</p>
+          <div class="actions">
+            <button type="button" id="telecharger">Download the HTML report</button>
+            <button type="button" class="secondaire" id="imprimer">Print or save as PDF</button>
+          </div>
+          <div id="rapport-corps"></div>
+        </section>
+      </main>
+    </div>
+    <aside class="outil-pub" aria-label="Advertisement">
+      <div class="pub" data-pub="outil" data-nosnippet></div>
+    </aside>
+  </div>
+  <footer class="pied">
+    <div class="cadre">
+      <div class="note-methode">
+        <p>Method inspired by what Compilatio publishes on Magister+ (similarity thresholds, located passages, quotations removed from the rate, altered text). This is not Compilatio: no document database, no trained AI model. The web search, if you turn it on, reads pages through a separate service and only counts an address when the sentence is found there. Deep paraphrases and translations only appear if the source, or its translation, is provided. A scanned PDF contains no readable text here. White-font text is only visible in the original .docx.</p>
+        <p>The automatic web search goes through a separate service (Vercel). Without it, nothing is searched on its own: the Google links remain leads to open by hand.</p>
+        <p>PDF reading: PDF.js, Mozilla, Apache 2.0 license.</p>
+      </div>
+      <div class="pied-grille">
+        <div>
+          <a class="logo" href="/en/">
+            <img src="/assets/logo.svg" width="36" height="36" alt="">
+            <span class="js-marque">Alinéa</span>
+          </a>
+          <p class="js-baseline">Reading a text closely</p>
+        </div>
+        <nav aria-label="Footer">
+          <a href="/en/detecteur/">The tool</a>
+          <a href="/guides/">Guides (in French)</a>
+          <a href="/en/confidentialite.html">Privacy</a>
+          <a href="/en/mentions-legales.html">Legal notice</a>
+          <a href="/en/contact.html">Contact</a>
+        </nav>
+        <div>
+          <p><a class="js-email" href="mailto:contact@detecteuriaplagiat.com">contact@detecteuriaplagiat.com</a></p>
+          <button type="button" class="lien-bouton" data-cookies-ouvrir>Manage cookies</button>
+        </div>
+      </div>
+      <p class="pied-fin">© <span class="js-marque">Alinéa</span> · Hosted by GitHub Pages</p>
+    </div>
+  </footer>
+  <noscript><p class="cadre">This page needs JavaScript. The analysis runs in your browser; there is no version without scripts.</p></noscript>
+  <iframe id="impression" title="Print preview"></iframe>
+  <script src="/assets/i18n/en.js?v=20261205r11"></script>
+  <script src="/assets/config.js?v=20261205r11"></script>
+  <script src="/assets/site.js?v=20261205r11"></script>
+  <script>
+    (function () {
+      var demarre = false;
+      window.__outilDemarre = function () { demarre = true; };
+      function panne(detail) {
+        if (demarre) return;
+        var zone = document.getElementById("statut");
+        if (!zone) return;
+        zone.dataset.etat = "erreur";
+        zone.textContent = "The program did not start. Reload the page." + (detail ? " (" + detail + ")" : "");
+        var info = document.getElementById("fichier-info");
+        if (info) {
+          info.dataset.etat = "erreur";
+          info.textContent = "L’outil n’a pas démarré dans ce navigateur. Rechargez la page ; si rien ne change, mettez le navigateur à jour ou essayez Chrome ou Firefox." + (detail ? " (" + detail + ")" : "");
+        }
+      }
+      window.addEventListener("error", function (ev) {
+        var cible = ev.target;
+        var script = cible && cible.tagName === "SCRIPT";
+        if (cible && cible !== window && !script) return;
+        panne(ev.message || (script ? "script" : ""));
+      });
+      window.addEventListener("unhandledrejection", function (ev) {
+        var raison = ev.reason;
+        panne((raison && raison.message) || "");
+      });
+      window.addEventListener("load", function () {
+        if (!demarre) panne("le module principal ne s’est pas exécuté");
+      });
+    })();
+  </script>
+  <script type="module" src="/detecteur/app.js?v=20261205r11"></script>
+</body>
+</html>

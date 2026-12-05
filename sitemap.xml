@@ -1,51 +1,333 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://detecteuriaplagiat.com/</loc>
     <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://detecteuriaplagiat.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://detecteuriaplagiat.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://detecteuriaplagiat.com/ar/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://detecteuriaplagiat.com/hi/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://detecteuriaplagiat.com/zh/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://detecteuriaplagiat.com/tr/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://detecteuriaplagiat.com/"/>
+  </url>
+  <url>
+    <loc>https://detecteuriaplagiat.com/en/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://detecteuriaplagiat.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://detecteuriaplagiat.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://detecteuriaplagiat.com/ar/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://detecteuriaplagiat.com/hi/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://detecteuriaplagiat.com/zh/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://detecteuriaplagiat.com/tr/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://detecteuriaplagiat.com/"/>
+  </url>
+  <url>
+    <loc>https://detecteuriaplagiat.com/ar/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://detecteuriaplagiat.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://detecteuriaplagiat.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://detecteuriaplagiat.com/ar/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://detecteuriaplagiat.com/hi/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://detecteuriaplagiat.com/zh/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://detecteuriaplagiat.com/tr/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://detecteuriaplagiat.com/"/>
+  </url>
+  <url>
+    <loc>https://detecteuriaplagiat.com/hi/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://detecteuriaplagiat.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://detecteuriaplagiat.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://detecteuriaplagiat.com/ar/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://detecteuriaplagiat.com/hi/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://detecteuriaplagiat.com/zh/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://detecteuriaplagiat.com/tr/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://detecteuriaplagiat.com/"/>
+  </url>
+  <url>
+    <loc>https://detecteuriaplagiat.com/zh/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://detecteuriaplagiat.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://detecteuriaplagiat.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://detecteuriaplagiat.com/ar/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://detecteuriaplagiat.com/hi/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://detecteuriaplagiat.com/zh/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://detecteuriaplagiat.com/tr/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://detecteuriaplagiat.com/"/>
+  </url>
+  <url>
+    <loc>https://detecteuriaplagiat.com/tr/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://detecteuriaplagiat.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://detecteuriaplagiat.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://detecteuriaplagiat.com/ar/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://detecteuriaplagiat.com/hi/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://detecteuriaplagiat.com/zh/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://detecteuriaplagiat.com/tr/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://detecteuriaplagiat.com/"/>
   </url>
   <url>
     <loc>https://detecteuriaplagiat.com/detecteur/</loc>
     <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://detecteuriaplagiat.com/detecteur/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://detecteuriaplagiat.com/en/detecteur/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://detecteuriaplagiat.com/ar/detecteur/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://detecteuriaplagiat.com/hi/detecteur/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://detecteuriaplagiat.com/zh/detecteur/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://detecteuriaplagiat.com/tr/detecteur/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://detecteuriaplagiat.com/detecteur/"/>
+  </url>
+  <url>
+    <loc>https://detecteuriaplagiat.com/en/detecteur/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://detecteuriaplagiat.com/detecteur/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://detecteuriaplagiat.com/en/detecteur/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://detecteuriaplagiat.com/ar/detecteur/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://detecteuriaplagiat.com/hi/detecteur/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://detecteuriaplagiat.com/zh/detecteur/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://detecteuriaplagiat.com/tr/detecteur/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://detecteuriaplagiat.com/detecteur/"/>
+  </url>
+  <url>
+    <loc>https://detecteuriaplagiat.com/ar/detecteur/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://detecteuriaplagiat.com/detecteur/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://detecteuriaplagiat.com/en/detecteur/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://detecteuriaplagiat.com/ar/detecteur/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://detecteuriaplagiat.com/hi/detecteur/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://detecteuriaplagiat.com/zh/detecteur/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://detecteuriaplagiat.com/tr/detecteur/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://detecteuriaplagiat.com/detecteur/"/>
+  </url>
+  <url>
+    <loc>https://detecteuriaplagiat.com/hi/detecteur/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://detecteuriaplagiat.com/detecteur/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://detecteuriaplagiat.com/en/detecteur/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://detecteuriaplagiat.com/ar/detecteur/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://detecteuriaplagiat.com/hi/detecteur/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://detecteuriaplagiat.com/zh/detecteur/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://detecteuriaplagiat.com/tr/detecteur/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://detecteuriaplagiat.com/detecteur/"/>
+  </url>
+  <url>
+    <loc>https://detecteuriaplagiat.com/zh/detecteur/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://detecteuriaplagiat.com/detecteur/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://detecteuriaplagiat.com/en/detecteur/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://detecteuriaplagiat.com/ar/detecteur/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://detecteuriaplagiat.com/hi/detecteur/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://detecteuriaplagiat.com/zh/detecteur/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://detecteuriaplagiat.com/tr/detecteur/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://detecteuriaplagiat.com/detecteur/"/>
+  </url>
+  <url>
+    <loc>https://detecteuriaplagiat.com/tr/detecteur/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://detecteuriaplagiat.com/detecteur/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://detecteuriaplagiat.com/en/detecteur/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://detecteuriaplagiat.com/ar/detecteur/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://detecteuriaplagiat.com/hi/detecteur/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://detecteuriaplagiat.com/zh/detecteur/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://detecteuriaplagiat.com/tr/detecteur/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://detecteuriaplagiat.com/detecteur/"/>
   </url>
   <url>
     <loc>https://detecteuriaplagiat.com/confidentialite.html</loc>
     <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://detecteuriaplagiat.com/confidentialite.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://detecteuriaplagiat.com/en/confidentialite.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://detecteuriaplagiat.com/ar/confidentialite.html"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://detecteuriaplagiat.com/hi/confidentialite.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://detecteuriaplagiat.com/zh/confidentialite.html"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://detecteuriaplagiat.com/tr/confidentialite.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://detecteuriaplagiat.com/confidentialite.html"/>
+  </url>
+  <url>
+    <loc>https://detecteuriaplagiat.com/en/confidentialite.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://detecteuriaplagiat.com/confidentialite.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://detecteuriaplagiat.com/en/confidentialite.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://detecteuriaplagiat.com/ar/confidentialite.html"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://detecteuriaplagiat.com/hi/confidentialite.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://detecteuriaplagiat.com/zh/confidentialite.html"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://detecteuriaplagiat.com/tr/confidentialite.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://detecteuriaplagiat.com/confidentialite.html"/>
+  </url>
+  <url>
+    <loc>https://detecteuriaplagiat.com/ar/confidentialite.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://detecteuriaplagiat.com/confidentialite.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://detecteuriaplagiat.com/en/confidentialite.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://detecteuriaplagiat.com/ar/confidentialite.html"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://detecteuriaplagiat.com/hi/confidentialite.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://detecteuriaplagiat.com/zh/confidentialite.html"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://detecteuriaplagiat.com/tr/confidentialite.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://detecteuriaplagiat.com/confidentialite.html"/>
+  </url>
+  <url>
+    <loc>https://detecteuriaplagiat.com/hi/confidentialite.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://detecteuriaplagiat.com/confidentialite.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://detecteuriaplagiat.com/en/confidentialite.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://detecteuriaplagiat.com/ar/confidentialite.html"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://detecteuriaplagiat.com/hi/confidentialite.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://detecteuriaplagiat.com/zh/confidentialite.html"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://detecteuriaplagiat.com/tr/confidentialite.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://detecteuriaplagiat.com/confidentialite.html"/>
+  </url>
+  <url>
+    <loc>https://detecteuriaplagiat.com/zh/confidentialite.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://detecteuriaplagiat.com/confidentialite.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://detecteuriaplagiat.com/en/confidentialite.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://detecteuriaplagiat.com/ar/confidentialite.html"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://detecteuriaplagiat.com/hi/confidentialite.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://detecteuriaplagiat.com/zh/confidentialite.html"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://detecteuriaplagiat.com/tr/confidentialite.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://detecteuriaplagiat.com/confidentialite.html"/>
+  </url>
+  <url>
+    <loc>https://detecteuriaplagiat.com/tr/confidentialite.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://detecteuriaplagiat.com/confidentialite.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://detecteuriaplagiat.com/en/confidentialite.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://detecteuriaplagiat.com/ar/confidentialite.html"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://detecteuriaplagiat.com/hi/confidentialite.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://detecteuriaplagiat.com/zh/confidentialite.html"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://detecteuriaplagiat.com/tr/confidentialite.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://detecteuriaplagiat.com/confidentialite.html"/>
   </url>
   <url>
     <loc>https://detecteuriaplagiat.com/mentions-legales.html</loc>
     <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://detecteuriaplagiat.com/mentions-legales.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://detecteuriaplagiat.com/en/mentions-legales.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://detecteuriaplagiat.com/ar/mentions-legales.html"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://detecteuriaplagiat.com/hi/mentions-legales.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://detecteuriaplagiat.com/zh/mentions-legales.html"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://detecteuriaplagiat.com/tr/mentions-legales.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://detecteuriaplagiat.com/mentions-legales.html"/>
+  </url>
+  <url>
+    <loc>https://detecteuriaplagiat.com/en/mentions-legales.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://detecteuriaplagiat.com/mentions-legales.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://detecteuriaplagiat.com/en/mentions-legales.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://detecteuriaplagiat.com/ar/mentions-legales.html"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://detecteuriaplagiat.com/hi/mentions-legales.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://detecteuriaplagiat.com/zh/mentions-legales.html"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://detecteuriaplagiat.com/tr/mentions-legales.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://detecteuriaplagiat.com/mentions-legales.html"/>
+  </url>
+  <url>
+    <loc>https://detecteuriaplagiat.com/ar/mentions-legales.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://detecteuriaplagiat.com/mentions-legales.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://detecteuriaplagiat.com/en/mentions-legales.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://detecteuriaplagiat.com/ar/mentions-legales.html"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://detecteuriaplagiat.com/hi/mentions-legales.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://detecteuriaplagiat.com/zh/mentions-legales.html"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://detecteuriaplagiat.com/tr/mentions-legales.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://detecteuriaplagiat.com/mentions-legales.html"/>
+  </url>
+  <url>
+    <loc>https://detecteuriaplagiat.com/hi/mentions-legales.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://detecteuriaplagiat.com/mentions-legales.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://detecteuriaplagiat.com/en/mentions-legales.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://detecteuriaplagiat.com/ar/mentions-legales.html"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://detecteuriaplagiat.com/hi/mentions-legales.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://detecteuriaplagiat.com/zh/mentions-legales.html"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://detecteuriaplagiat.com/tr/mentions-legales.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://detecteuriaplagiat.com/mentions-legales.html"/>
+  </url>
+  <url>
+    <loc>https://detecteuriaplagiat.com/zh/mentions-legales.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://detecteuriaplagiat.com/mentions-legales.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://detecteuriaplagiat.com/en/mentions-legales.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://detecteuriaplagiat.com/ar/mentions-legales.html"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://detecteuriaplagiat.com/hi/mentions-legales.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://detecteuriaplagiat.com/zh/mentions-legales.html"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://detecteuriaplagiat.com/tr/mentions-legales.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://detecteuriaplagiat.com/mentions-legales.html"/>
+  </url>
+  <url>
+    <loc>https://detecteuriaplagiat.com/tr/mentions-legales.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://detecteuriaplagiat.com/mentions-legales.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://detecteuriaplagiat.com/en/mentions-legales.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://detecteuriaplagiat.com/ar/mentions-legales.html"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://detecteuriaplagiat.com/hi/mentions-legales.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://detecteuriaplagiat.com/zh/mentions-legales.html"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://detecteuriaplagiat.com/tr/mentions-legales.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://detecteuriaplagiat.com/mentions-legales.html"/>
   </url>
   <url>
     <loc>https://detecteuriaplagiat.com/contact.html</loc>
     <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://detecteuriaplagiat.com/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://detecteuriaplagiat.com/en/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://detecteuriaplagiat.com/ar/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://detecteuriaplagiat.com/hi/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://detecteuriaplagiat.com/zh/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://detecteuriaplagiat.com/tr/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://detecteuriaplagiat.com/contact.html"/>
   </url>
   <url>
-    <loc>https://detecteuriaplagiat.com/guides/</loc>
+    <loc>https://detecteuriaplagiat.com/en/contact.html</loc>
     <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://detecteuriaplagiat.com/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://detecteuriaplagiat.com/en/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://detecteuriaplagiat.com/ar/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://detecteuriaplagiat.com/hi/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://detecteuriaplagiat.com/zh/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://detecteuriaplagiat.com/tr/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://detecteuriaplagiat.com/contact.html"/>
   </url>
   <url>
-    <loc>https://detecteuriaplagiat.com/guides/detecteur-ia-gratuit.html</loc>
+    <loc>https://detecteuriaplagiat.com/ar/contact.html</loc>
     <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://detecteuriaplagiat.com/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://detecteuriaplagiat.com/en/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://detecteuriaplagiat.com/ar/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://detecteuriaplagiat.com/hi/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://detecteuriaplagiat.com/zh/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://detecteuriaplagiat.com/tr/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://detecteuriaplagiat.com/contact.html"/>
   </url>
   <url>
-    <loc>https://detecteuriaplagiat.com/guides/verifier-texte-chatgpt.html</loc>
+    <loc>https://detecteuriaplagiat.com/hi/contact.html</loc>
     <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://detecteuriaplagiat.com/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://detecteuriaplagiat.com/en/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://detecteuriaplagiat.com/ar/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://detecteuriaplagiat.com/hi/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://detecteuriaplagiat.com/zh/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://detecteuriaplagiat.com/tr/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://detecteuriaplagiat.com/contact.html"/>
   </url>
   <url>
-    <loc>https://detecteuriaplagiat.com/guides/rapport-de-similitude.html</loc>
+    <loc>https://detecteuriaplagiat.com/zh/contact.html</loc>
     <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://detecteuriaplagiat.com/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://detecteuriaplagiat.com/en/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://detecteuriaplagiat.com/ar/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://detecteuriaplagiat.com/hi/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://detecteuriaplagiat.com/zh/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://detecteuriaplagiat.com/tr/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://detecteuriaplagiat.com/contact.html"/>
   </url>
   <url>
-    <loc>https://detecteuriaplagiat.com/guides/caracteres-caches.html</loc>
+    <loc>https://detecteuriaplagiat.com/tr/contact.html</loc>
     <lastmod>2026-12-05</lastmod>
-  </url>
-  <url>
-    <loc>https://detecteuriaplagiat.com/guides/citer-ses-sources.html</loc>
-    <lastmod>2026-12-05</lastmod>
-  </url>
-  <url>
-    <loc>https://detecteuriaplagiat.com/guides/ameliorer-le-style.html</loc>
-    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://detecteuriaplagiat.com/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://detecteuriaplagiat.com/en/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://detecteuriaplagiat.com/ar/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://detecteuriaplagiat.com/hi/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://detecteuriaplagiat.com/zh/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://detecteuriaplagiat.com/tr/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://detecteuriaplagiat.com/contact.html"/>
   </url>
 </urlset>

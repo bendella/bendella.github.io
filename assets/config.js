@@ -27,8 +27,9 @@ window.SITE = {
   // ce qui gêne les robots qui ramassent les adresses pour le spam.
   email: { nom: "contact", domaine: "detecteuriaplagiat.com" },
   // Pas de nom ni de ville : l’éditeur ne souhaite pas les afficher.
-  // Remplacez « en cours » par le numéro quand la déclaration F214 est déposée.
-  cndp: "en cours",
+  // Numéro de déclaration CNDP : à remplir seulement quand la déclaration est
+  // déposée. Vide, aucune mention n’est affichée (ne rien annoncer de faux).
+  cndp: "",
   url: "https://detecteuriaplagiat.com",
   publicite: {
     adsense: {

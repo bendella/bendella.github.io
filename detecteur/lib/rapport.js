@@ -3,9 +3,10 @@
  * Similitudes en surlignage, IA en soulignement, texte altéré en vague,
  * citations en brun — comme la lecture du rapport Compilatio, sans en être un.
  */
-import { lienGoogle } from "./analyse.js?v=20261205r10";
-import { CATEGORIES } from "./reecriture.js?v=20261205r10";
-import { escapeHtml, urlHttp } from "./util.js?v=20261205r10";
+import { lienGoogle } from "./analyse.js?v=20261205r11";
+import { CATEGORIES } from "./reecriture.js?v=20261205r11";
+import { escapeHtml, urlHttp } from "./util.js?v=20261205r11";
+import { LANGUE, nb, t, tn } from "./i18n.js?v=20261205r11";
 
 export const AVERTISSEMENT_IA =
   "Indicateur non calibré, pas une preuve. Ce pourcentage repose sur des indices de style (longueur des phrases, formules passe-partout, connecteurs en tête de phrase). Ce n’est pas le modèle entraîné de Compilatio : un texte généré sobrement peut ne rien déclencher, et un texte humain très normé peut être signalé à tort.";
@@ -30,30 +31,30 @@ export function couleursSources(res) {
 }
 
 export function pctFr(v) {
-  if (v == null) return "n/d";
-  return `${Number(v).toLocaleString("fr-FR", { minimumFractionDigits: 1, maximumFractionDigits: 1 })} %`;
+  if (v == null) return t("n/d");
+  return t("{n} %", { n: nb(v, 1) });
 }
 
 /** Indice moyen 0–1 affiché à la place du pourcentage pour un texte court. */
 export function indiceFr(v) {
-  if (v == null) return "n/d";
-  return Number(v).toLocaleString("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  if (v == null) return t("n/d");
+  return nb(v, 2);
 }
 
 export function niveauIndice(v) {
-  if (v == null) return "non calculé";
-  if (v >= 0.55) return "indice élevé";
-  if (v >= 0.4) return "indice moyen";
-  return "indice faible";
+  if (v == null) return t("non calculé");
+  if (v >= 0.55) return t("indice élevé");
+  if (v >= 0.4) return t("indice moyen");
+  return t("indice faible");
 }
 
 export const NOTE_IA_COURT = "Texte trop court pour un pourcentage d’IA fiable : moins de 3 passages. Un seul passage signalé donnerait 100 %. La page affiche donc l’indice moyen (de 0 à 1) et ne le compte pas dans le score global.";
 
 export function libelleCouleur(c) {
-  if (c === "vert") return "vert";
-  if (c === "orange") return "orange";
-  if (c === "rouge") return "rouge";
-  return "non calculé";
+  if (c === "vert") return t("vert");
+  if (c === "orange") return t("orange");
+  if (c === "rouge") return t("rouge");
+  return t("non calculé");
 }
 
 function gap(txt) {
@@ -73,8 +74,8 @@ export function annoter(res) {
   const bib = res.bib;
   const badges = new Map();
   for (const p of res.passagesIa || []) {
-    if (p.verdict === "ia") badges.set(p.debut, `<span class="badge b-ia">${escapeHtml(p.id)} · IA ${escapeHtml(String(p.scoreHeuristique).replace(".", ","))}</span>`);
-    else if (p.niveauHeuristique === "zone grise") badges.set(p.debut, `<span class="badge b-gris">${escapeHtml(p.id)} · zone grise ${escapeHtml(String(p.scoreHeuristique).replace(".", ","))}</span>`);
+    if (p.verdict === "ia") badges.set(p.debut, `<span class="badge b-ia">${escapeHtml(p.id)} · ${t("IA")} ${escapeHtml(nb(p.scoreHeuristique))}</span>`);
+    else if (p.niveauHeuristique === "zone grise") badges.set(p.debut, `<span class="badge b-gris">${escapeHtml(p.id)} · ${t("zone grise")} ${escapeHtml(nb(p.scoreHeuristique))}</span>`);
   }
   const morceaux = ["<p>"];
   let pos = 0;
@@ -113,7 +114,7 @@ export function annoter(res) {
       classes.push("s");
       const coul = couleurs[c.source] || "#ddd";
       attrs += ` style="background:${coul}"`;
-      attrs += ` title="${escapeHtml(`${c.source} — similitude ${c.type}`)}"`;
+      attrs += ` title="${escapeHtml(`${c.source} — ${t("similitude")} ${t(c.type)}`)}"`;
       if (c.numero) attrs += ` href="#cmp-${c.numero}"`;
     }
     if (ia.has(i)) classes.push("ia");
@@ -166,7 +167,7 @@ h2{font-family:Georgia,Palatino,serif;font-size:1.25rem;margin:0 0 12px}
 .badge{display:inline-block;font:600 .72rem "Segoe UI",system-ui,sans-serif;border:1px solid currentColor;border-radius:99px;padding:0 6px;margin-right:4px}
 .b-ia{color:var(--ia)}.b-gris{color:var(--orange)}
 table{width:100%;border-collapse:collapse;font-size:.92rem}
-th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--bord);vertical-align:top}
+th,td{text-align:start;padding:6px 8px;border-bottom:1px solid var(--bord);vertical-align:top}
 .comp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0 16px}
 .comp div{border:1px solid var(--bord);border-radius:8px;padding:8px}
 .comp h3{margin:0 0 6px;font-size:.8rem;color:var(--doux)}
@@ -179,46 +180,47 @@ a{color:inherit}
 export function genererRapport(res, { suggestions = [] } = {}) {
   const sc = res.scores;
   const couleurs = couleursSources(res);
-  const iaNote = sc.iaCourt ? ` ${NOTE_IA_COURT}` : sc.ia == null ? " (moins de 50 mots : non calculé)" : "";
-  const synthese = `<section id="synthese"><h2>Synthèse</h2><div class="grille">
-    ${tuile("Textes suspects (global)", sc.global, res.couleurs.global)}
-    ${tuile("Similitudes", sc.similitudes, res.couleurs.similitudes)}
+  const iaNote = sc.iaCourt ? ` ${t(NOTE_IA_COURT)}` : sc.ia == null ? ` ${t("(moins de 50 mots : non calculé)")}` : "";
+  const synthese = `<section id="synthese"><h2>${t("Synthèse")}</h2><div class="grille">
+    ${tuile(t("Textes suspects (global)"), sc.global, res.couleurs.global)}
+    ${tuile(t("Similitudes"), sc.similitudes, res.couleurs.similitudes)}
     ${sc.iaCourt
-    ? tuile("Indice d’IA (texte court)", null, res.couleurs.ia, niveauIndice(sc.iaIndice), indiceFr(sc.iaIndice))
-    : tuile("Potentiellement généré par IA", sc.ia, res.couleurs.ia)}
-    ${tuile("Textes altérés", sc.altere, res.couleurs.altere)}
-    ${tuile("Entre guillemets", sc.citations, "gris", "hors taux")}
+    ? tuile(t("Indice d’IA (texte court)"), null, res.couleurs.ia, niveauIndice(sc.iaIndice), indiceFr(sc.iaIndice))
+    : tuile(t("Potentiellement généré par IA"), sc.ia, res.couleurs.ia)}
+    ${tuile(t("Textes altérés"), sc.altere, res.couleurs.altere)}
+    ${tuile(t("Entre guillemets"), sc.citations, "gris", t("hors taux"))}
   </div>
-  <p class="petit">${res.motsAnalyses} mots analysés · langue : ${escapeHtml(res.langue)} · ${res.sources.length} source(s) avec un recoupement · bibliographie ${res.bibliographieExclue ? "exclue du calcul" : "absente ou incluse"}. Le score global n’est pas la somme des trois autres : un même passage peut relever de plusieurs catégories.${escapeHtml(iaNote)}</p>
-  <p class="petit">Similitudes : vert sous 10&nbsp;%, orange de 10 à 24&nbsp;%, rouge à partir de 25&nbsp;% (seuils publiés par Compilatio). IA : vert sous 20&nbsp;%, orange de 20&nbsp;% à moins de 40&nbsp;%, rouge à partir de 40&nbsp;% (seuils rapportés par des tiers, non confirmés par Compilatio).</p>
-  <div class="avert"><strong>À lire.</strong> ${escapeHtml(AVERTISSEMENT_IA)} Les similitudes ne couvrent que les sources déposées ici, plus les pistes de recherche à vérifier soi-même.</div>
+  <p class="petit">${escapeHtml(t("{mots} mots analysés · langue : {langue} · {sources} source(s) avec un recoupement · bibliographie {bib}.", { mots: nb(res.motsAnalyses), langue: res.langue, sources: res.sources.length, bib: res.bibliographieExclue ? t("exclue du calcul") : t("absente ou incluse") }))} ${t("Le score global n’est pas la somme des trois autres : un même passage peut relever de plusieurs catégories.")}${escapeHtml(iaNote)}</p>
+  <p class="petit">${t("Similitudes : vert sous 10&nbsp;%, orange de 10 à 24&nbsp;%, rouge à partir de 25&nbsp;% (seuils publiés par Compilatio). IA : vert sous 20&nbsp;%, orange de 20&nbsp;% à moins de 40&nbsp;%, rouge à partir de 40&nbsp;% (seuils rapportés par des tiers, non confirmés par Compilatio).")}</p>
+  <div class="avert"><strong>${t("À lire.")}</strong> ${escapeHtml(t(AVERTISSEMENT_IA))} ${t("Les similitudes ne couvrent que les sources déposées ici, plus les pistes de recherche à vérifier soi-même.")}</div>
   </section>`;
 
-  const legende = `<p class="petit">Surlignage = similitude (une couleur par source). Soulignement violet = passage classé IA. Soulignement orange = zone grise, affichée mais non comptée dans le pourcentage. Vague rouge = texte altéré. Italique brun = citation entre guillemets, retirée du taux de similitudes.</p>`;
-  const points = `<section id="texte"><h2>Texte annoté</h2>${legende}<div class="doc">${annoter(res)}</div></section>`;
+  const legende = `<p class="petit">${t("Surlignage = similitude (une couleur par source). Soulignement violet = passage classé IA. Soulignement orange = zone grise, affichée mais non comptée dans le pourcentage. Vague rouge = texte altéré. Italique brun = citation entre guillemets, retirée du taux de similitudes.")}</p>`;
+  const points = `<section id="texte"><h2>${t("Texte annoté")}</h2>${legende}<div class="doc">${annoter(res)}</div></section>`;
 
   const lignes = res.sources.map((s) => {
     const lien = urlHttp(s.url) ? `<a href="${escapeHtml(urlHttp(s.url))}">${escapeHtml(s.url)}</a>` : "";
-    return `<tr><td><span style="background:${couleurs[s.id] || "#ddd"};display:inline-block;width:12px;height:12px;border-radius:3px"></span> ${escapeHtml(s.id)}</td><td>${escapeHtml(s.titre || s.nom)}<br><span class="petit">${lien}</span></td><td>${escapeHtml(s.type)}</td><td>${pctFr(s.partPct)}</td><td>${s.motsCommuns}</td></tr>`;
+    return `<tr><td><span style="background:${couleurs[s.id] || "#ddd"};display:inline-block;width:12px;height:12px;border-radius:3px"></span> ${escapeHtml(s.id)}</td><td>${escapeHtml(s.titre || s.nom)}<br><span class="petit">${lien}</span></td><td>${escapeHtml(t(s.type))}</td><td>${pctFr(s.partPct)}</td><td>${s.motsCommuns}</td></tr>`;
   }).join("");
-  const sources = `<section id="sources"><h2>Sources de similitudes</h2>${lignes ? `<table><tr><th>Réf.</th><th>Source</th><th>Type</th><th>Part</th><th>Mots</th></tr>${lignes}</table>` : `<p class="petit">Aucune similitude dans les sources comparées. Déposez des textes de référence, ou suivez les pistes de recherche.</p>`}</section>`;
+  const sources = `<section id="sources"><h2>${t("Sources de similitudes")}</h2>${lignes ? `<table><tr><th>${t("Réf.")}</th><th>${t("Source")}</th><th>${t("Type")}</th><th>${t("Part")}</th><th>${t("Mots")}</th></tr>${lignes}</table>` : `<p class="petit">${t("Aucune similitude dans les sources comparées. Déposez des textes de référence, ou suivez les pistes de recherche.")}</p>`}</section>`;
 
-  const comps = res.correspondances.map((c) => `<div id="cmp-${c.numero}"><strong>#${c.numero}</strong> — ${escapeHtml(c.source)} · ${escapeHtml(c.type)}${c.type.startsWith("reformulation") ? ` · proximité ${escapeHtml(String(c.score))}` : ""}<div class="comp"><div><h3>Document</h3>${escapeHtml(c.texteDocument || "")}</div><div><h3>Source</h3>${escapeHtml(c.texteSource || "(phrase signalée sans extrait de source)")}</div></div></div>`).join("");
-  const comparaisons = comps ? `<section id="comparaisons"><h2>Comparaison côte à côte</h2>${comps}</section>` : "";
+  const comps = res.correspondances.map((c) => `<div id="cmp-${c.numero}"><strong>#${c.numero}</strong> — ${escapeHtml(c.source)} · ${escapeHtml(t(c.type))}${c.type.startsWith("reformulation") ? ` · ${t("proximité")} ${escapeHtml(nb(c.score))}` : ""}<div class="comp"><div><h3>${t("Document")}</h3>${escapeHtml(c.texteDocument || "")}</div><div><h3>${t("Source")}</h3>${escapeHtml(c.texteSource || t("(phrase signalée sans extrait de source)"))}</div></div></div>`).join("");
+  const comparaisons = comps ? `<section id="comparaisons"><h2>${t("Comparaison côte à côte")}</h2>${comps}</section>` : "";
 
-  const iaLignes = (res.passagesIa || []).map((p) => `<tr><td>${escapeHtml(p.id)}</td><td>${p.mots}</td><td>${escapeHtml(String(p.scoreHeuristique).replace(".", ","))}</td><td>${escapeHtml(p.niveauHeuristique)}</td><td>${escapeHtml(p.verdict)}</td><td>${escapeHtml((p.indices.tics_de_langage || []).slice(0, 4).join(", ") || "—")}</td></tr>`).join("");
-  const ia = res.passagesIa ? `<section id="ia"><h2>Détail par passage</h2><div class="avert">${escapeHtml(AVERTISSEMENT_IA)}</div><table><tr><th>Passage</th><th>Mots</th><th>Score</th><th>Niveau</th><th>Verdict retenu</th><th>Indices</th></tr>${iaLignes}</table></section>` : `<section id="ia"><h2>Détection IA</h2><p>Texte de moins de 50 mots (hors bibliographie) : pas de score, comme le seuil public de Compilatio.</p></section>`;
+  const iaLignes = (res.passagesIa || []).map((p) => `<tr><td>${escapeHtml(p.id)}</td><td>${p.mots}</td><td>${escapeHtml(nb(p.scoreHeuristique))}</td><td>${escapeHtml(t(p.niveauHeuristique))}</td><td>${escapeHtml(t(p.verdict))}</td><td>${escapeHtml((p.indices.tics_de_langage || []).slice(0, 4).join(", ") || "—")}</td></tr>`).join("");
+  const ia = res.passagesIa ? `<section id="ia"><h2>${t("Détail par passage")}</h2><div class="avert">${escapeHtml(t(AVERTISSEMENT_IA))}</div><table><tr><th>${t("Passage")}</th><th>${t("Mots")}</th><th>${t("Score")}</th><th>${t("Niveau")}</th><th>${t("Verdict retenu")}</th><th>${t("Indices")}</th></tr>${iaLignes}</table></section>` : `<section id="ia"><h2>${t("Détection IA")}</h2><p>${t("Texte de moins de 50 mots (hors bibliographie) : pas de score, comme le seuil public de Compilatio.")}</p></section>`;
 
-  const alts = res.alterations.map((a) => `<tr><td>${escapeHtml(a.type)}</td><td>${escapeHtml(a.detail)}</td></tr>`).join("");
-  const alteration = `<section id="alterations"><h2>Textes altérés</h2>${alts ? `<table><tr><th>Type</th><th>Détail</th></tr>${alts}</table>` : `<p class="petit">Aucune altération repérée (homoglyphes, caractères invisibles, espaces exotiques, lettres espacées, texte blanc ou masqué).</p>`}</section>`;
+  const alts = res.alterations.map((a) => `<tr><td>${escapeHtml(t(a.type))}</td><td>${escapeHtml(a.detail)}</td></tr>`).join("");
+  const alteration = `<section id="alterations"><h2>${t("Textes altérés")}</h2>${alts ? `<table><tr><th>${t("Type")}</th><th>${t("Détail")}</th></tr>${alts}</table>` : `<p class="petit">${t("Aucune altération repérée (homoglyphes, caractères invisibles, espaces exotiques, lettres espacées, texte blanc ou masqué).")}</p>`}</section>`;
 
-  const pistes = res.requetes.map((r) => `<li><a href="${escapeHtml(lienGoogle(r.phrase))}">Rechercher sur Google</a> — ${escapeHtml(r.phrase)} <span class="petit">(${r.mots} mots)</span></li>`).join("");
-  const web = `<section id="pistes"><h2>Pistes de recherche</h2><div class="avert">${escapeHtml(AVERTISSEMENT_PISTES)}</div>${pistes ? `<ol>${pistes}</ol>` : `<p class="petit">Pas de fragment assez distinctif.</p>`}</section>`;
+  const pistes = res.requetes.map((r) => `<li><a href="${escapeHtml(lienGoogle(r.phrase))}">${t("Rechercher sur Google")}</a> — ${escapeHtml(r.phrase)} <span class="petit">(${escapeHtml(tn(r.mots, "{n} mot", "{n} mots"))})</span></li>`).join("");
+  const web = `<section id="pistes"><h2>${t("Pistes de recherche")}</h2><div class="avert">${escapeHtml(t(AVERTISSEMENT_PISTES))}</div>${pistes ? `<ol>${pistes}</ol>` : `<p class="petit">${t("Pas de fragment assez distinctif.")}</p>`}</section>`;
 
-  const sugg = suggestions.length ? `<section id="reecriture"><h2>Pistes de réécriture</h2><p>${escapeHtml(NOTE_RECRITURE)}</p><p>${escapeHtml(NOTE_CITATION)}</p><ul>${suggestions.map((s) => `<li><strong>${escapeHtml(CATEGORIES[s.categorie] || s.titre)}.</strong> ${escapeHtml(s.explication)}<br><span class="petit">« ${escapeHtml(s.original)} » → « ${escapeHtml(s.proposition)} »</span></li>`).join("")}</ul></section>` : "";
+  const sugg = suggestions.length ? `<section id="reecriture"><h2>${t("Pistes de réécriture")}</h2><p>${escapeHtml(t(NOTE_RECRITURE))}</p><p>${escapeHtml(t(NOTE_CITATION))}</p><ul>${suggestions.map((s) => `<li><strong>${escapeHtml(t(CATEGORIES[s.categorie] || s.titre))}.</strong> ${escapeHtml(t(s.explication))}<br><span class="petit">« ${escapeHtml(s.original)} » → « ${escapeHtml(s.proposition)} »</span></li>`).join("")}</ul></section>` : "";
 
-  return `<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rapport — ${escapeHtml(res.document)}</title><style>${CSS_RAPPORT}</style></head><body>
-<header><h1>Rapport — ${escapeHtml(res.document)}</h1><p>Similitudes, indices d’écriture automatique et textes altérés · ${escapeHtml(res.date)}. Analyse locale, dans le navigateur.</p></header>
-<nav><a href="#synthese">Synthèse</a><a href="#texte">Texte</a><a href="#sources">Sources</a><a href="#comparaisons">Comparaisons</a><a href="#ia">IA</a><a href="#alterations">Altérations</a><a href="#pistes">Pistes</a></nav>
+  const dir = LANGUE === "ar" ? ' dir="rtl"' : "";
+  return `<!doctype html><html lang="${LANGUE}"${dir}><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${t("Rapport")} — ${escapeHtml(res.document)}</title><style>${CSS_RAPPORT}</style></head><body>
+<header><h1>${t("Rapport")} — ${escapeHtml(res.document)}</h1><p>${t("Similitudes, indices d’écriture automatique et textes altérés")} · ${escapeHtml(res.date)}. ${t("Analyse locale, dans le navigateur.")}</p></header>
+<nav><a href="#synthese">${t("Synthèse")}</a><a href="#texte">${t("Texte")}</a><a href="#sources">${t("Sources")}</a><a href="#comparaisons">${t("Comparaisons")}</a><a href="#ia">${t("IA")}</a><a href="#alterations">${t("Altérations")}</a><a href="#pistes">${t("Pistes")}</a></nav>
 <main>${synthese}${points}${sources}${comparaisons}${ia}${alteration}${web}${sugg}</main></body></html>`;
 }

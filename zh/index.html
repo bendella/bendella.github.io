@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="/assets/theme-init.js?v=20261205r11"></script>
+  <title data-suffix=" — 免费 AI 与抄袭检测工具">Alinéa — 免费 AI 与抄袭检测工具</title>
+  <meta name="description" content="免费 AI 与抄袭检测工具，无需注册：AI 生成文本的迹象、与您的来源的相似之处、隐藏字符。分析始终在您的浏览器中进行。">
+  <meta name="google-adsense-account" content="ca-pub-7755631380768066">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://detecteuriaplagiat.com/zh/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="Alinéa">
+  <meta property="og:title" content="Alinéa — 免费 AI 与抄袭检测工具" data-suffix=" — 免费 AI 与抄袭检测工具">
+  <meta property="og:description" content="免费 AI 与抄袭检测工具，无需注册：AI 生成文本的迹象、与您的来源的相似之处、隐藏字符。分析始终在您的浏览器中进行。">
+  <meta property="og:url" content="https://detecteuriaplagiat.com/zh/">
+  <meta property="og:image" content="https://detecteuriaplagiat.com/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Alinéa — 同一文本的四种解读。">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Alinéa — 免费 AI 与抄袭检测工具" data-suffix=" — 免费 AI 与抄袭检测工具">
+  <meta name="twitter:description" content="免费 AI 与抄袭检测工具，无需注册：AI 生成文本的迹象、与您的来源的相似之处、隐藏字符。分析始终在您的浏览器中进行。">
+  <meta name="twitter:image" content="https://detecteuriaplagiat.com/assets/og.png">
+  <meta name="theme-color" content="#f3efe6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#141210" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch.png">
+  <link rel="preload" href="/assets/fonts/fraunces-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/figtree-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css?v=20261205r11">
+  <link rel="prefetch" href="/zh/detecteur/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Alinéa",
+    "url": "https://detecteuriaplagiat.com/zh/detecteur/",
+    "inLanguage": "zh-Hans",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Web",
+    "browserRequirements": "Requires JavaScript",
+    "alternateName": "AI 与抄袭检测工具",
+    "description": "在浏览器中运行的免费 AI 与抄袭检测工具：AI 生成文本的迹象、与您的来源的相似之处、被篡改的文本，以及为清晰而改写。",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+    "isAccessibleForFree": true
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Est-ce Compilatio ou Turnitin ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Non. La démarche s’inspire de ce que ces outils publient : passages localisés, citations retirées du taux, textes altérés. Il n’y a ici ni base documentaire institutionnelle, ni modèle d’IA entraîné sur des milliers de copies. Un score est un indice à interpréter."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Mon texte est-il envoyé quelque part ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "L’analyse elle-même non. Deux actions, que vous déclenchez, sortent de la page : la recherche web (des fragments) et la réécriture par un modèle (le brouillon, vers le service dont vous donnez l’adresse). Le détail est dans la politique de confidentialité."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "La réécriture sert-elle à passer un détecteur ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Non. Elle rend le style plus clair et plus concret. Une consigne qui demande de rendre un texte indétectable ou de contourner un logiciel de vérification est refusée. Citer une source reste nécessaire quand l’idée ou les mots viennent de quelqu’un d’autre."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Pourquoi le score d’IA peut-il se tromper ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Il repose sur des habitudes de style. Un texte généré sobrement peut ne rien déclencher. Un texte humain très normé, administratif ou scolaire, peut être signalé à tort. En dessous de 50 mots hors bibliographie, le pourcentage n’est pas calculé. Vous pouvez classer chaque passage vous-même."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "À quoi sert la recherche web ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Sans source déposée, le taux de similitudes reste à zéro. La recherche propose des fragments distinctifs, lit quelques pages, et ne compte une adresse que si la phrase y est vraiment. Un lien sans la phrase reste une piste écartée. Sans le service, l’analyse locale et les liens Google à ouvrir à la main continuent de fonctionner."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Faut-il créer un compte ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Non. Rien n’est inscrit sur un serveur de l’outil. Le thème et le choix de lancer la recherche web après l’analyse restent dans ce navigateur."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Comment la page est-elle financée ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Par de la publicité, si vous l’acceptez. Tant que les annonces Google ne s’affichent pas, un encart maison prend la place. Le refus des cookies n’empêche pas d’utiliser l’outil."
+        }
+      }
+    ]
+  }
+  </script>
+  <!--langues-tete-->
+  <link rel="alternate" hreflang="fr" href="https://detecteuriaplagiat.com/">
+  <link rel="alternate" hreflang="en" href="https://detecteuriaplagiat.com/en/">
+  <link rel="alternate" hreflang="ar" href="https://detecteuriaplagiat.com/ar/">
+  <link rel="alternate" hreflang="hi" href="https://detecteuriaplagiat.com/hi/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://detecteuriaplagiat.com/zh/">
+  <link rel="alternate" hreflang="tr" href="https://detecteuriaplagiat.com/tr/">
+  <link rel="alternate" hreflang="x-default" href="https://detecteuriaplagiat.com/">
+  <!--/langues-tete-->
+</head>
+<body class="page-accueil">
+  <a class="skip" href="#contenu">跳到正文</a>
+  <!--langues-barre-->
+  <div class="barre-langues"><nav class="cadre" aria-label="语言"><a href="/" hreflang="fr" lang="fr">Français</a><a href="/en/" hreflang="en" lang="en">English</a><a href="/ar/" hreflang="ar" lang="ar">العربية</a><a href="/hi/" hreflang="hi" lang="hi">हिन्दी</a><a href="/zh/" hreflang="zh-Hans" lang="zh-Hans" aria-current="true">中文</a><a href="/tr/" hreflang="tr" lang="tr">Türkçe</a></nav></div>
+  <!--/langues-barre-->
+  <header class="masthead">
+    <div class="cadre masthead-int">
+      <a class="logo" href="/zh/" aria-current="page">
+        <img src="/assets/logo.svg" width="36" height="36" alt="">
+        <span class="logo-nom js-marque">Alinéa</span>
+      </a>
+      <nav aria-label="导航">
+        <a href="/zh/detecteur/">工具</a>
+        <a href="/guides/">指南（法语）</a>
+        <a href="#demarche">工作方式</a>
+        <a href="#questions">常见问题</a>
+        <a href="/zh/confidentialite.html">隐私</a>
+      </nav>
+      <div class="masthead-actions">
+        <button type="button" class="secondaire" id="theme" aria-pressed="false">深色主题</button>
+        <a class="bouton" href="/zh/detecteur/">分析文本</a>
+      </div>
+    </div>
+  </header>
+  <main id="contenu" tabindex="-1">
+    <div class="cadre">
+      <section class="hero">
+        <div class="hero-texte">
+          <h1>免费 AI 与抄袭检测工具</h1>
+          <p class="hero-affiche">对 <em>同一</em> 文本的四种解读。</p>
+          <p class="lede">自动写作的迹象、与您的来源的相似之处、伪装字符，以及为清晰而改写。计算始终在您的设备上进行。</p>
+          <div class="hero-actions">
+            <a class="bouton" href="/zh/detecteur/">打开工具</a>
+            <a class="bouton secondaire" href="#demarche">本页如何工作</a>
+          </div>
+          <ul class="faits">
+            <li>为法语和英语设计</li>
+            <li>无需账号</li>
+            <li>可打印报告</li>
+          </ul>
+        </div>
+        <div>
+          <div class="hero-visuel">
+            <div class="feuille" aria-hidden="true">
+              <div class="feuille-barre"><span>论文</span><span>示例</span></div>
+              <div class="ligne"></div>
+              <div class="ligne courte"></div>
+              <div class="ligne marque"></div>
+              <div class="ligne moy"></div>
+              <div class="ligne violet"></div>
+              <div class="ligne"></div>
+              <div class="ligne vague"></div>
+              <div class="ligne courte"></div>
+              <p class="feuille-legende">高亮、下划线、波浪线：三类标记，需结合起来阅读。</p>
+            </div>
+            <div class="pastilles-demo" aria-hidden="true">
+              <div><strong>12&nbsp;%</strong><span>相似度</span></div>
+              <div><strong>18&nbsp;%</strong><span>AI 指数</span></div>
+              <div><strong>0&nbsp;%</strong><span>被篡改的文本</span></div>
+            </div>
+          </div>
+          <p class="visuel-note">示意图，并非结果</p>
+        </div>
+      </section>
+
+      <section class="section" id="lectures" aria-labelledby="titre-lectures">
+        <div class="section-entete">
+          <p class="surtitre">四种解读</p>
+          <h2 id="titre-lectures">本页检查什么</h2>
+          <p>论文、作业、文章或粘贴的段落。每种解读揭示不同的方面，但都不能代替人的判断。</p>
+        </div>
+        <ol class="lectures">
+          <li>
+            <span class="num">01</span>
+            <h3>自动写作</h3>
+            <p>文体迹象：句子长度过于整齐、套话、句首连接词。百分比只计入超过阈值的段落，您也可以手动修改分类。这不是经过训练的模型，也不是证据。</p>
+          </li>
+          <li>
+            <span class="num">02</span>
+            <h3>相似度</h3>
+            <p>文本会与您添加的来源进行比较：课程、网页或另一篇论文。引号内的引文不计入比例。网络搜索（如果您启动）会调用一个独立服务：只有当句子确实出现在页面中时，该页面才会被计入。</p>
+          </li>
+          <li>
+            <span class="num">03</span>
+            <h3>被篡改的文本</h3>
+            <p>看起来像拉丁字母的其他字母表字符、不可见字符、异常空格、.docx 文件中被设为白色的文字。这些是对文件的操纵，而不是文风问题。</p>
+          </li>
+          <li>
+            <span class="num">04</span>
+            <h3>为清晰而改写</h3>
+            <p>逐条给出建议：陈词滥调、抽象表达、机械的节奏。每一处修改都由您决定。这是文风辅助工具。如果某个观点来自他人，仍需注明来源。</p>
+          </li>
+        </ol>
+      </section>
+
+      <div class="pub" data-pub="accueil" data-nosnippet>
+        <div class="pub-cadre">
+          <a class="pub-maison pub-statique" href="/zh/detecteur/">
+            <p class="pub-etiquette">广告</p>
+            <p class="pub-titre">让句子更清晰</p>
+            <p class="pub-texte">改写针对的是文风：具体的动词、不那么机械的节奏、始终注明来源。它不是用来掩盖借用内容的。</p>
+            <p class="pub-suite">打开工具</p>
+          </a>
+        </div>
+      </div>
+
+      <section class="section" id="demarche" aria-labelledby="titre-demarche">
+        <div class="section-entete">
+          <p class="surtitre">工作方式</p>
+          <h2 id="titre-demarche">三步完成，无需注册</h2>
+        </div>
+        <ol class="etapes">
+          <li>
+            <strong>提供文本</strong>
+            <p>粘贴段落，或放入已包含文字的 .txt、.docx 或 PDF 文件。扫描件无法读取：没有文字识别（OCR）。</p>
+          </li>
+          <li>
+            <strong>查看迹象</strong>
+            <p>分析在页面内运行。分数、带标注的文本和逐句对照会立即显示。HTML 报告可以下载或打印。</p>
+          </li>
+          <li>
+            <strong>调整文风</strong>
+            <p>清晰度建议在页面内逐条应用。不会为了改写文风而发送任何内容。</p>
+          </li>
+        </ol>
+      </section>
+
+      <section class="section" aria-labelledby="titre-limites">
+        <div class="section-entete">
+          <p class="surtitre">局限</p>
+          <h2 id="titre-limites">指数用于参考，而不是裁决</h2>
+        </div>
+        <div class="limites">
+          <article>
+            <h3>本页能做到</h3>
+            <ul>
+              <li>本地即时计算，无需账号；</li>
+              <li>与您提供的来源进行比较；</li>
+              <li>可选的网络搜索，只有在页面中找到句子时才保留该地址；</li>
+              <li>独立的 HTML 报告，可稍后打开。</li>
+            </ul>
+          </article>
+          <article>
+            <h3>本页不声称能够</h3>
+            <ul>
+              <li>取代 Compilatio、Turnitin 或教师的判断；</li>
+              <li>证明段落是由人或模型写的；</li>
+              <li>让文本无法被检测，或规避检查；</li>
+              <li>读取扫描版 PDF，或在原始 .docx 之外看到白色文字。</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="prive" id="prive" aria-labelledby="titre-prive">
+        <div class="cadre prive-grille">
+          <blockquote>
+            <p id="titre-prive">文本不会离开本页。</p>
+          </blockquote>
+          <div>
+            <h2>两个例外，均为可选。</h2>
+            <ul class="exceptions">
+              <li><strong>网络搜索。</strong> 如果您启动它，少量有代表性的片段会发送到一个读取网页的独立服务。整篇文档不会被上传。</li>
+              <li><strong>广告。</strong> Google 脚本只有在您同意后才会加载。否则，页面只显示我们自己的广告位，不使用第三方 Cookie。</li>
+            </ul>
+            <a class="bouton secondaire" href="/zh/confidentialite.html">阅读隐私政策</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="guides" aria-labelledby="titre-guides">
+        <div class="section-entete">
+          <p class="surtitre">指南（法语）</p>
+          <h2 id="titre-guides">下结论之前请先阅读</h2>
+          <p>六篇文章，帮助您理解自动写作指标、相似率、隐藏字符、引文或需要澄清的句子。</p>
+        </div>
+        <p><a class="bouton secondaire" href="/guides/">全部指南</a></p>
+      </section>
+
+      <section class="section questions" id="questions" aria-labelledby="titre-questions">
+        <div class="section-entete">
+          <p class="surtitre">常见问题</p>
+          <h2 id="titre-questions">常见问题</h2>
+        </div>
+        <details class="question">
+          <summary>这是 Compilatio 或 Turnitin 吗？</summary>
+          <p>不是。方法参考了这些工具公开的做法：定位段落、引文不计入比例、被篡改的文本。这里没有机构文献库，也没有在数千篇论文上训练的 AI 模型。分数只是需要解读的线索。</p>
+        </details>
+        <details class="question">
+          <summary>我的文本会被发送到别处吗？</summary>
+          <p>分析本身不会。只有两个由您触发的操作会离开本页：网络搜索（片段）和模型改写（草稿，发送到您提供地址的服务）。详情见隐私政策。</p>
+        </details>
+        <details class="question">
+          <summary>改写是为了骗过检测工具吗？</summary>
+          <p>不是。它让文风更清晰、更具体。要求让文本无法被检测或规避查重软件的指令会被拒绝。当观点或文字来自他人时，仍需注明来源。</p>
+        </details>
+        <details class="question">
+          <summary>为什么 AI 分数可能出错？</summary>
+          <p>它依据的是写作习惯。文风朴素的生成文本可能不会触发任何迹象；非常规范的人工文本（公文或学校作文）则可能被误判。参考文献以外少于 50 个词时，不计算百分比。您可以自己为每个段落分类。AI 指数只针对法语和英语文本调校；对中文文本并不可靠。</p>
+        </details>
+        <details class="question">
+          <summary>网络搜索有什么用？</summary>
+          <p>没有添加来源时，相似度为零。搜索会提出有辨识度的片段，读取一些页面，只有当句子确实存在时才计入该地址。不含该句子的链接只是被排除的线索。没有这项服务时，本地分析和需要手动打开的 Google 链接仍可正常使用。</p>
+        </details>
+        <details class="question">
+          <summary>需要注册账号吗？</summary>
+          <p>不会。工具的服务器上不记录任何内容。主题以及分析后是否运行网络搜索的选择，都只保存在此浏览器中。</p>
+        </details>
+        <details class="question">
+          <summary>本页如何维持运营？</summary>
+          <p>如果您同意，靠广告。在 Google 广告未显示时，由我们自己的广告位代替。拒绝 Cookie 不影响使用工具。</p>
+        </details>
+      </section>
+
+      <section class="cta-fin" aria-labelledby="titre-fin">
+        <div>
+          <h2 id="titre-fin">放入一篇文章。</h2>
+          <p>文本留在标签页中。您得到的是一份报告，而不是确定的结论。</p>
+        </div>
+        <a class="bouton" href="/zh/detecteur/">分析文本</a>
+      </section>
+    </div>
+  </main>
+  <footer class="pied">
+    <div class="cadre">
+      <div class="pied-grille">
+        <div>
+          <a class="logo" href="/zh/">
+            <img src="/assets/logo.svg" width="36" height="36" alt="">
+            <span class="js-marque">Alinéa</span>
+          </a>
+          <p class="js-baseline">细读文本</p>
+        </div>
+        <nav aria-label="页脚">
+          <a href="/zh/detecteur/">工具</a>
+          <a href="/guides/">指南（法语）</a>
+          <a href="/zh/confidentialite.html">隐私</a>
+          <a href="/zh/mentions-legales.html">法律声明</a>
+          <a href="/zh/contact.html">联系</a>
+        </nav>
+        <div>
+          <p><a class="js-email" href="mailto:contact@detecteuriaplagiat.com">contact@detecteuriaplagiat.com</a></p>
+          <button type="button" class="lien-bouton" data-cookies-ouvrir>管理 Cookie</button>
+        </div>
+      </div>
+      <p class="pied-fin">© <span class="js-marque">Alinéa</span> · 托管于 GitHub Pages · PDF 读取：PDF.js、Mozilla、Apache 2.0</p>
+    </div>
+  </footer>
+  <script src="/assets/i18n/zh.js?v=20261205r11"></script>
+  <script src="/assets/config.js?v=20261205r11"></script>
+  <script src="/assets/site.js?v=20261205r11"></script>
+</body>
+</html>
