@@ -1,10 +1,10 @@
-import { analyserDocument, chargerTexte } from "./lib/analyse.js?v=20261205r5";
-import { classerPages, RECHERCHE_URL_DEFAUT } from "./lib/web.js?v=20261205r5";
-import { EXEMPLE_DOCUMENT, EXEMPLE_SOURCE, EXEMPLE_SOURCE_NOM } from "./lib/exemple.js?v=20261205r5";
-import { decoderTexte, ouvrirFichier } from "./lib/extraction.js?v=20261205r5";
-import { genererRapport } from "./lib/rapport.js?v=20261205r5";
-import { appliquerSuggestion, suggerer } from "./lib/reecriture.js?v=20261205r5";
-import { indiceFr, listeSuggestions, niveauIndice, panneauAlt, panneauIa, panneauSim, pctFr, libelleCouleur } from "./lib/vue.js?v=20261205r5";
+import { analyserDocument, chargerTexte } from "./lib/analyse.js?v=20261205r6";
+import { classerPages, RECHERCHE_URL_DEFAUT } from "./lib/web.js?v=20261205r6";
+import { EXEMPLE_DOCUMENT, EXEMPLE_SOURCE, EXEMPLE_SOURCE_NOM } from "./lib/exemple.js?v=20261205r6";
+import { decoderTexte, ouvrirFichier } from "./lib/extraction.js?v=20261205r6";
+import { genererRapport } from "./lib/rapport.js?v=20261205r6";
+import { appliquerSuggestion, suggerer } from "./lib/reecriture.js?v=20261205r6";
+import { indiceFr, listeSuggestions, niveauIndice, panneauAlt, panneauIa, panneauSim, pctFr, libelleCouleur } from "./lib/vue.js?v=20261205r6";
 
 const $ = (sel) => document.querySelector(sel);
 const ONGLET_IDS = ["texte", "ia", "sim", "alt", "reecriture", "rapport"];
@@ -322,18 +322,37 @@ async function lireFichier(file) {
   return { ouvert, visible };
 }
 
+/** Message juste sous la zone de dépôt : sur téléphone, #statut est hors de l'écran. */
+function infoFichier(message, etatInfo = "") {
+  const zone = $("#fichier-info");
+  zone.textContent = message;
+  zone.dataset.etat = etatInfo;
+}
+
 async function chargerPrincipal(file) {
   dire(`Lecture de ${file.name}…`);
+  infoFichier(`Lecture de ${file.name}…`, "chargement");
+  // Laisse le navigateur afficher l'animation avant le calcul.
+  await new Promise((r) => setTimeout(r, 30));
   try {
     const { ouvert, visible } = await lireFichier(file);
     $("#texte").value = visible;
     etat.nom = file.name;
     etat.pret = { doc: ouvert.doc, texte: visible };
-    $("#fichier-info").textContent = `${file.name} · ${mots(ouvert.doc.texte).toLocaleString("fr-FR")} mots`;
+    const n = mots(ouvert.doc.texte);
     majCompteur();
+    if (!n) {
+      const msg = `${file.name} est ouvert, mais aucun texte n’y a été trouvé. Collez le texte directement.`;
+      infoFichier(msg, "erreur");
+      dire(msg, true);
+      return;
+    }
+    infoFichier(`${file.name} · ${n.toLocaleString("fr-FR")} mots`, "ok");
     dire(`${file.name} est chargé. Le texte reste dans cette page.`);
   } catch (err) {
-    dire(messageFichier(err), true);
+    const msg = messageFichier(err);
+    infoFichier(msg, "erreur");
+    dire(msg, true);
   }
 }
 
@@ -482,7 +501,7 @@ $("#exemple").addEventListener("click", () => {
   etat.brouillonSale = false;
   ajouterSource(EXEMPLE_SOURCE_NOM, EXEMPLE_SOURCE, null);
   majCompteur();
-  $("#fichier-info").textContent = "Exemple chargé : rapport de stage piégé et une source web.";
+  infoFichier("Exemple chargé : rapport de stage piégé et une source web.");
   dire("Exemple chargé. Lancez l’analyse pour voir les trois familles de signaux.");
 });
 $("#effacer").addEventListener("click", () => {
@@ -492,7 +511,7 @@ $("#effacer").addEventListener("click", () => {
   etat.avis = { ia: {}, similitudes: {} };
   etat.brouillonSale = false;
   $("#brouillon").value = "";
-  $("#fichier-info").textContent = "";
+  infoFichier("");
   dessinerResultats();
   majCompteur();
   dire("Texte effacé.");
@@ -628,8 +647,31 @@ $("#sources").addEventListener("change", (ev) => {
 });
 
 $("#fichier").addEventListener("change", () => {
-  const file = $("#fichier").files?.[0];
-  if (file) chargerPrincipal(file);
+  const champ = $("#fichier");
+  const file = champ.files?.[0];
+  if (!file) return;
+  chargerPrincipal(file).finally(() => {
+    // Sans cette remise à zéro, choisir à nouveau le même fichier ne fait rien.
+    champ.value = "";
+  });
+});
+// Un fichier lâché sur la zone de texte est lu comme sur la zone de dépôt ;
+// ailleurs dans la page, le navigateur ne doit pas l'ouvrir à la place de l'outil.
+const zoneTexte = $("#texte");
+zoneTexte.addEventListener("dragover", (ev) => {
+  if ([...(ev.dataTransfer?.types || [])].includes("Files")) ev.preventDefault();
+});
+zoneTexte.addEventListener("drop", (ev) => {
+  const f = ev.dataTransfer?.files?.[0];
+  if (!f) return;
+  ev.preventDefault();
+  chargerPrincipal(f);
+});
+window.addEventListener("dragover", (ev) => {
+  if ([...(ev.dataTransfer?.types || [])].includes("Files")) ev.preventDefault();
+});
+window.addEventListener("drop", (ev) => {
+  if (ev.dataTransfer?.files?.length) ev.preventDefault();
 });
 const depot = $("#depot");
 ["dragenter", "dragover"].forEach((nom) => depot.addEventListener(nom, (ev) => {

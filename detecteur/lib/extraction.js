@@ -3,9 +3,9 @@
  * Le .docx conserve le texte blanc, masqué ou minuscule (comme le script Python).
  * Le PDF passe par PDF.js (Mozilla), embarqué avec la page.
  */
-import { chargerTexte } from "./analyse.js?v=20261205r5";
-import { construire, lireEntete } from "./texte.js?v=20261205r5";
-import { lireZip } from "./zip.js?v=20261205r5";
+import { chargerTexte } from "./analyse.js?v=20261205r6";
+import { construire, lireEntete } from "./texte.js?v=20261205r6";
+import { lireZip } from "./zip.js?v=20261205r6";
 
 function decodeXml(s) {
   return s
@@ -86,7 +86,8 @@ function documentPrincipal(files) {
 }
 
 export async function extraireDocx(buffer) {
-  const files = await lireZip(buffer);
+  // Seuls les XML et les relations servent : les images ne sont pas décompressées.
+  const files = await lireZip(buffer, (nom) => /\.(xml|rels)$/i.test(nom));
   const principal = documentPrincipal(files);
   if (!principal) throw new Error("Ce fichier .docx ne contient pas de document lisible.");
   let texte = "";
@@ -188,10 +189,10 @@ let pdfjsPromise = null;
 
 async function pdfjs() {
   if (!pdfjsPromise) {
-    pdfjsPromise = import("../vendor/pdfjs/pdf.min.js?v=20261205r5").then(() => {
+    pdfjsPromise = import("../vendor/pdfjs/pdf.min.js?v=20261205r6").then(() => {
       const lib = globalThis.pdfjsLib;
       if (!lib) throw new Error("Lecteur PDF indisponible.");
-      lib.GlobalWorkerOptions.workerSrc = new URL("../vendor/pdfjs/pdf.worker.min.js?v=20261205r5", import.meta.url).href;
+      lib.GlobalWorkerOptions.workerSrc = new URL("../vendor/pdfjs/pdf.worker.min.js?v=20261205r6", import.meta.url).href;
       return lib;
     });
   }

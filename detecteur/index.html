@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <script src="../assets/theme-init.js?v=20261205r5"></script>
+  <script src="../assets/theme-init.js?v=20261205r6"></script>
   <title data-suffix=" — Analyser un texte : détecteur d’IA et de plagiat">Alinéa — Analyser un texte : détecteur d’IA et de plagiat</title>
   <meta name="description" content="Détecteur d’IA et de plagiat gratuit : collez un texte ou déposez un .docx ou un PDF. Indice de texte généré par IA, similitudes, caractères cachés, sans inscription.">
   <meta name="google-adsense-account" content="ca-pub-7755631380768066">
@@ -28,8 +28,8 @@
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="../assets/apple-touch.png">
-  <link rel="stylesheet" href="../assets/site.css?v=20261205r5">
-  <link rel="stylesheet" href="styles.css?v=20261205r5">
+  <link rel="stylesheet" href="../assets/site.css?v=20261205r6">
+  <link rel="stylesheet" href="styles.css?v=20261205r6">
 </head>
 <body class="page-outil" data-theme-app="1">
   <a class="skip" href="#contenu">Aller au contenu</a>
@@ -189,8 +189,8 @@
   </footer>
   <noscript><p class="cadre">Cette page a besoin de JavaScript. L’analyse s’exécute dans votre navigateur&nbsp;; il n’y a pas de version sans script.</p></noscript>
   <iframe id="impression" title="Aperçu d’impression"></iframe>
-  <script src="../assets/config.js?v=20261205r5"></script>
-  <script src="../assets/site.js?v=20261205r5"></script>
+  <script src="../assets/config.js?v=20261205r6"></script>
+  <script src="../assets/site.js?v=20261205r6"></script>
   <script>
     (function () {
       var demarre = false;
@@ -201,6 +201,11 @@
         if (!zone) return;
         zone.dataset.etat = "erreur";
         zone.textContent = "Le programme n’a pas démarré. Rechargez la page." + (detail ? " (" + detail + ")" : "");
+        var info = document.getElementById("fichier-info");
+        if (info) {
+          info.dataset.etat = "erreur";
+          info.textContent = "L’outil n’a pas démarré dans ce navigateur. Rechargez la page ; si rien ne change, mettez le navigateur à jour ou essayez Chrome ou Firefox." + (detail ? " (" + detail + ")" : "");
+        }
       }
       window.addEventListener("error", function (ev) {
         var cible = ev.target;
@@ -217,6 +222,6 @@
       });
     })();
   </script>
-  <script type="module" src="app.js?v=20261205r5"></script>
+  <script type="module" src="app.js?v=20261205r6"></script>
 </body>
 </html>
