@@ -4,9 +4,9 @@
  * ceux publiés par Compilatio. Ceux de l'IA (20 % / 40 %) viennent de sources
  * tierces et ne sont pas confirmés par Compilatio.
  */
-import { analyserAlterations, phrasesAlterees } from "./alteration.js?v=20261205r2";
-import { analyserIa } from "./ia.js?v=20261205r2";
-import { analyserSimilitudes, trouverPhrase } from "./similitudes.js?v=20261205r2";
+import { analyserAlterations, phrasesAlterees } from "./alteration.js?v=20261205r3";
+import { analyserIa, SEUIL_GRIS } from "./ia.js?v=20261205r3";
+import { analyserSimilitudes, trouverPhrase } from "./similitudes.js?v=20261205r3";
 import {
   construire,
   detecterLangue,
@@ -19,8 +19,11 @@ import {
   normaliserMot,
   zoneBibliographie,
   zonesCitations,
-} from "./texte.js?v=20261205r2";
-import { dateFr, round } from "./util.js?v=20261205r2";
+} from "./texte.js?v=20261205r3";
+import { dateFr, round } from "./util.js?v=20261205r3";
+
+/** En dessous, le pourcentage d'IA n'est pas affiché : trop peu de passages. */
+export const MIN_PASSAGES_TAUX = 3;
 
 export function couleurSeuil(valeur, seuils) {
   if (valeur == null || Number.isNaN(valeur)) return "gris";
@@ -191,6 +194,22 @@ export function analyserDocument(doc, sources, options = {}) {
   const alt = new Set();
   for (const i of analysesIdx) if (altPhrase.has(i)) alt.add(i);
 
+  // Moins de MIN_PASSAGES_TAUX passages : un seul passage classé IA ferait
+  // 100 %. On montre alors l'indice moyen, sans pourcentage, et l'IA n'entre
+  // pas dans le score global.
+  const iaCourt = passages != null && passages.length < MIN_PASSAGES_TAUX;
+  let iaIndice = null;
+  if (passages && passages.length) {
+    let poids = 0;
+    let somme = 0;
+    for (const p of passages) {
+      poids += p.mots;
+      somme += p.scoreHeuristique * p.mots;
+    }
+    iaIndice = round(somme / Math.max(poids, 1), 2);
+  }
+  if (iaCourt) iaMots.clear();
+
   const parSource = new Map();
   for (const i of sim) {
     const id = etiquette[i].source;
@@ -205,7 +224,9 @@ export function analyserDocument(doc, sources, options = {}) {
   const scores = {
     global: pct(union),
     similitudes: pct(sim),
-    ia: passages == null ? null : pct(iaMots),
+    ia: passages == null || iaCourt ? null : pct(iaMots),
+    iaIndice,
+    iaCourt,
     altere: pct(alt),
     citations: round((100 * nCite) / total, 1),
   };
@@ -241,7 +262,7 @@ export function analyserDocument(doc, sources, options = {}) {
     couleurs: {
       global: couleurSeuil(scores.global, seuils.sim),
       similitudes: couleurSeuil(scores.similitudes, seuils.sim),
-      ia: couleurSeuil(scores.ia, seuils.ia),
+      ia: iaCourt ? (iaIndice >= SEUIL_GRIS ? "orange" : "vert") : couleurSeuil(scores.ia, seuils.ia),
       altere: !scores.altere ? "vert" : scores.altere < 5 ? "orange" : "rouge",
     },
     seuils,

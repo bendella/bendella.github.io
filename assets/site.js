@@ -242,8 +242,38 @@
     if (valeur === "accepte") monterPublicite();
   }
 
+  // Sur téléphone, les liens du menu se replient derrière un bouton « Menu ».
+  function brancherMenu() {
+    const bloc = document.querySelector(".masthead-int");
+    const nav = bloc?.querySelector("nav");
+    if (!bloc || !nav || bloc.querySelector(".menu-bouton")) return;
+    if (!nav.id) nav.id = "nav-principale";
+    const bouton = document.createElement("button");
+    bouton.type = "button";
+    bouton.className = "secondaire menu-bouton";
+    bouton.setAttribute("aria-controls", nav.id);
+    const regler = (ouvert) => {
+      bloc.classList.toggle("menu-ouvert", ouvert);
+      bouton.setAttribute("aria-expanded", String(ouvert));
+      bouton.textContent = ouvert ? "Fermer" : "Menu";
+    };
+    regler(false);
+    bloc.appendChild(bouton);
+    bouton.addEventListener("click", () => regler(!bloc.classList.contains("menu-ouvert")));
+    nav.addEventListener("click", (ev) => {
+      if (ev.target.closest("a")) regler(false);
+    });
+    document.addEventListener("keydown", (ev) => {
+      if (ev.key === "Escape" && bloc.classList.contains("menu-ouvert")) {
+        regler(false);
+        bouton.focus();
+      }
+    });
+  }
+
   function demarrer() {
     appliquerMarque();
+    brancherMenu();
     brancherTheme();
     monterPublicite();
     if (!consentement()) ouvrirBandeau();

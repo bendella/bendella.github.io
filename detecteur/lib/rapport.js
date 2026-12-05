@@ -3,9 +3,9 @@
  * Similitudes en surlignage, IA en soulignement, texte altéré en vague,
  * citations en brun — comme la lecture du rapport Compilatio, sans en être un.
  */
-import { lienGoogle } from "./analyse.js?v=20261205r2";
-import { CATEGORIES } from "./reecriture.js?v=20261205r2";
-import { escapeHtml, urlHttp } from "./util.js?v=20261205r2";
+import { lienGoogle } from "./analyse.js?v=20261205r3";
+import { CATEGORIES } from "./reecriture.js?v=20261205r3";
+import { escapeHtml, urlHttp } from "./util.js?v=20261205r3";
 
 export const AVERTISSEMENT_IA =
   "Indicateur non calibré, pas une preuve. Ce pourcentage repose sur des indices de style (longueur des phrases, formules passe-partout, connecteurs en tête de phrase). Ce n’est pas le modèle entraîné de Compilatio : un texte généré sobrement peut ne rien déclencher, et un texte humain très normé peut être signalé à tort.";
@@ -33,6 +33,21 @@ export function pctFr(v) {
   if (v == null) return "n/d";
   return `${Number(v).toLocaleString("fr-FR", { minimumFractionDigits: 1, maximumFractionDigits: 1 })} %`;
 }
+
+/** Indice moyen 0–1 affiché à la place du pourcentage pour un texte court. */
+export function indiceFr(v) {
+  if (v == null) return "n/d";
+  return Number(v).toLocaleString("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
+export function niveauIndice(v) {
+  if (v == null) return "non calculé";
+  if (v >= 0.55) return "indice élevé";
+  if (v >= 0.4) return "indice moyen";
+  return "indice faible";
+}
+
+export const NOTE_IA_COURT = "Texte trop court pour un pourcentage d’IA fiable : moins de 3 passages. Un seul passage signalé donnerait 100 %. La page affiche donc l’indice moyen (de 0 à 1) et ne le compte pas dans le score global.";
 
 export function libelleCouleur(c) {
   if (c === "vert") return "vert";
@@ -118,8 +133,8 @@ export function annoter(res) {
   return morceaux.join("").replace(/<p><\/p>/g, "");
 }
 
-function tuile(label, valeur, couleur, mot = libelleCouleur(couleur)) {
-  return `<div class="tuile"><div class="v ${couleur}">${pctFr(valeur)}</div><div class="l">${escapeHtml(label)}</div><div class="pastille-mot">${escapeHtml(mot)}</div></div>`;
+function tuile(label, valeur, couleur, mot = libelleCouleur(couleur), texte = pctFr(valeur)) {
+  return `<div class="tuile"><div class="v ${couleur}">${texte}</div><div class="l">${escapeHtml(label)}</div><div class="pastille-mot">${escapeHtml(mot)}</div></div>`;
 }
 
 const CSS_RAPPORT = `
@@ -164,11 +179,13 @@ a{color:inherit}
 export function genererRapport(res, { suggestions = [] } = {}) {
   const sc = res.scores;
   const couleurs = couleursSources(res);
-  const iaNote = sc.ia == null ? " (moins de 50 mots : non calculé)" : "";
+  const iaNote = sc.iaCourt ? ` ${NOTE_IA_COURT}` : sc.ia == null ? " (moins de 50 mots : non calculé)" : "";
   const synthese = `<section id="synthese"><h2>Synthèse</h2><div class="grille">
     ${tuile("Textes suspects (global)", sc.global, res.couleurs.global)}
     ${tuile("Similitudes", sc.similitudes, res.couleurs.similitudes)}
-    ${tuile("Potentiellement généré par IA", sc.ia, res.couleurs.ia)}
+    ${sc.iaCourt
+    ? tuile("Indice d’IA (texte court)", null, res.couleurs.ia, niveauIndice(sc.iaIndice), indiceFr(sc.iaIndice))
+    : tuile("Potentiellement généré par IA", sc.ia, res.couleurs.ia)}
     ${tuile("Textes altérés", sc.altere, res.couleurs.altere)}
     ${tuile("Entre guillemets", sc.citations, "gris", "hors taux")}
   </div>

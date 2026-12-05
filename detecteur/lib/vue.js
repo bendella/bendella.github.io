@@ -1,8 +1,8 @@
 /** Fragments HTML des résultats. Tout le texte du document passe par escapeHtml. */
-import { lienGoogle } from "./analyse.js?v=20261205r2";
-import { annoter, couleursSources, libelleCouleur, pctFr, AVERTISSEMENT_IA, AVERTISSEMENT_PISTES, NOTE_CITATION, NOTE_RECRITURE } from "./rapport.js?v=20261205r2";
-import { CATEGORIES } from "./reecriture.js?v=20261205r2";
-import { escapeHtml, urlHttp } from "./util.js?v=20261205r2";
+import { lienGoogle } from "./analyse.js?v=20261205r3";
+import { annoter, couleursSources, indiceFr, libelleCouleur, niveauIndice, pctFr, AVERTISSEMENT_IA, NOTE_IA_COURT, AVERTISSEMENT_PISTES, NOTE_CITATION, NOTE_RECRITURE } from "./rapport.js?v=20261205r3";
+import { CATEGORIES } from "./reecriture.js?v=20261205r3";
+import { escapeHtml, urlHttp } from "./util.js?v=20261205r3";
 
 export function libelleType(type) {
   if (type === "exacte") return "copie exacte";
@@ -65,7 +65,10 @@ export function panneauIa(res) {
       <button type="button" data-action="verdict" data-id="${escapeHtml(p.id)}" data-verdict="ia" aria-pressed="${p.avis === "ia" ? "true" : "false"}">Plutôt généré</button>
     </div>
   </article>`).join("");
-  return `<div class="avert"><strong>Indicateur, pas une preuve.</strong> ${escapeHtml(AVERTISSEMENT_IA)} Le pourcentage ne compte que les passages classés IA (score d’au moins 0,55, ou votre lecture). La zone grise (0,40 à 0,55) est montrée, elle n’entre pas dans le taux tant que vous ne la confirmez pas.</div>
+  const court = res.scores.iaCourt
+    ? `<div class="avert"><strong>Texte court : indice ${escapeHtml(indiceFr(res.scores.iaIndice))} (${escapeHtml(niveauIndice(res.scores.iaIndice))}).</strong> ${escapeHtml(NOTE_IA_COURT)}</div>`
+    : "";
+  return `${court}<div class="avert"><strong>Indicateur, pas une preuve.</strong> ${escapeHtml(AVERTISSEMENT_IA)} Le pourcentage ne compte que les passages classés IA (score d’au moins 0,55, ou votre lecture). La zone grise (0,40 à 0,55) est montrée, elle n’entre pas dans le taux tant que vous ne la confirmez pas.</div>
   ${legende()}
   <div class="doc">${annoter(res)}</div>
   <h3 class="sous-titre">Passages</h3>
@@ -151,4 +154,4 @@ export function listeSuggestions(bloc, ignores) {
   return `${rythme}<p class="meta">${escapeHtml(NOTE_RECRITURE)} ${escapeHtml(NOTE_CITATION)}</p>${cartes}`;
 }
 
-export { libelleCouleur, pctFr };
+export { indiceFr, libelleCouleur, niveauIndice, pctFr };

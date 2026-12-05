@@ -1,10 +1,10 @@
-import { analyserDocument, chargerTexte } from "./lib/analyse.js?v=20261205r2";
-import { classerPages, RECHERCHE_URL_DEFAUT } from "./lib/web.js?v=20261205r2";
-import { EXEMPLE_DOCUMENT, EXEMPLE_SOURCE, EXEMPLE_SOURCE_NOM } from "./lib/exemple.js?v=20261205r2";
-import { decoderTexte, ouvrirFichier } from "./lib/extraction.js?v=20261205r2";
-import { genererRapport } from "./lib/rapport.js?v=20261205r2";
-import { appliquerSuggestion, suggerer } from "./lib/reecriture.js?v=20261205r2";
-import { listeSuggestions, panneauAlt, panneauIa, panneauSim, pctFr, libelleCouleur } from "./lib/vue.js?v=20261205r2";
+import { analyserDocument, chargerTexte } from "./lib/analyse.js?v=20261205r3";
+import { classerPages, RECHERCHE_URL_DEFAUT } from "./lib/web.js?v=20261205r3";
+import { EXEMPLE_DOCUMENT, EXEMPLE_SOURCE, EXEMPLE_SOURCE_NOM } from "./lib/exemple.js?v=20261205r3";
+import { decoderTexte, ouvrirFichier } from "./lib/extraction.js?v=20261205r3";
+import { genererRapport } from "./lib/rapport.js?v=20261205r3";
+import { appliquerSuggestion, suggerer } from "./lib/reecriture.js?v=20261205r3";
+import { indiceFr, listeSuggestions, niveauIndice, panneauAlt, panneauIa, panneauSim, pctFr, libelleCouleur } from "./lib/vue.js?v=20261205r3";
 
 const $ = (sel) => document.querySelector(sel);
 const ONGLET_IDS = ["texte", "ia", "sim", "alt", "reecriture", "rapport"];
@@ -133,8 +133,8 @@ function sourcesPretes() {
   return pretes;
 }
 
-function tuile(label, valeur, couleur, mot = libelleCouleur(couleur)) {
-  return `<div class="tuile"><div class="v ${couleur}">${pctFr(valeur)}</div><div class="l">${label}</div><div class="mot">${mot}</div></div>`;
+function tuile(label, valeur, couleur, mot = libelleCouleur(couleur), texte = pctFr(valeur)) {
+  return `<div class="tuile"><div class="v ${couleur}">${texte}</div><div class="l">${label}</div><div class="mot">${mot}</div></div>`;
 }
 
 function dessinerScores() {
@@ -150,7 +150,9 @@ function dessinerScores() {
   zone.innerHTML = [
     tuile("Textes suspects", s.global, res.couleurs.global),
     tuile("Similitudes", s.similitudes, res.couleurs.similitudes),
-    tuile("Indice d’IA", s.ia, res.couleurs.ia),
+    s.iaCourt
+      ? tuile("Indice d’IA (texte court)", null, res.couleurs.ia, niveauIndice(s.iaIndice), indiceFr(s.iaIndice))
+      : tuile("Indice d’IA", s.ia, res.couleurs.ia),
     tuile("Textes altérés", s.altere, res.couleurs.altere),
     tuile("Citations", s.citations, "gris", "hors taux"),
   ].join("");
@@ -176,7 +178,9 @@ function lancerAnalyse() {
   etat.resultat.avertissementWeb = etat.avertissementWeb;
   dessinerResultats();
   const s = etat.resultat.scores;
-  const ia = s.ia == null ? "non calculé" : pctFr(s.ia);
+  const ia = s.iaCourt
+    ? `indice ${indiceFr(s.iaIndice)} sur 1 (texte court, pas de pourcentage)`
+    : s.ia == null ? "non calculé" : pctFr(s.ia);
   dire(`Analyse terminée en ${Math.max(1, Math.round(performance.now() - t0))} ms. Global ${pctFr(s.global)}, similitudes ${pctFr(s.similitudes)}, IA ${ia}, textes altérés ${pctFr(s.altere)}.`);
   return true;
 }
