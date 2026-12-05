@@ -166,3 +166,24 @@ test("police blanche repérée dans le XML même sans archive", () => {
   assert.equal(masques[0][2], "texte en police blanche");
   assert.ok(!texte.slice(masques[0][0], masques[0][1]).includes("visible"));
 });
+
+test("texte court : pas de 100 % d'IA pour un seul passage, indice moyen à la place", () => {
+  const texte = "En outre, il est important de souligner que l'intelligence artificielle joue un rôle crucial dans notre société moderne. De plus, elle permet d'optimiser de nombreux processus. Par ailleurs, il convient de noter que les enjeux éthiques sont nombreux. En conclusion, l'intelligence artificielle représente une opportunité majeure pour l'avenir. Il est essentiel de rester vigilant face aux défis qu'elle soulève. Ainsi, une approche équilibrée s'impose.";
+  const res = analyserDocument(chargerTexte("court.txt", texte).doc, []);
+  assert.equal(res.passagesIa.length, 1);
+  assert.equal(res.scores.iaCourt, true);
+  assert.equal(res.scores.ia, null);
+  assert.ok(res.scores.iaIndice > 0 && res.scores.iaIndice <= 1);
+  assert.notEqual(res.couleurs.ia, "rouge");
+  assert.equal(res.scores.global, 0);
+  const html = genererRapport(res);
+  assert.ok(html.includes("Indice d’IA (texte court)"));
+  assert.ok(!html.includes("100,0"));
+});
+
+test("texte long : le pourcentage d'IA reste calculé", () => {
+  const res = fixture();
+  assert.ok(res.passagesIa.length >= 3);
+  assert.equal(res.scores.iaCourt, false);
+  assert.equal(typeof res.scores.ia, "number");
+});

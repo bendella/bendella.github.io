@@ -2,8 +2,8 @@
  * Une page renvoyée par la recherche ne devient une source que si le fragment
  * y est retrouvé avec le même découpage que le moteur de similitudes.
  */
-import { trouverPhrase } from "./similitudes.js?v=20261205r2";
-import { construire, normaliserMot } from "./texte.js?v=20261205r2";
+import { trouverPhrase } from "./similitudes.js?v=20261205r3";
+import { construire, normaliserMot } from "./texte.js?v=20261205r3";
 
 export const RECHERCHE_URL_DEFAUT = "https://bendella-github-io.vercel.app/api/recherche";
 
