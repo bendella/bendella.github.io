@@ -49,6 +49,17 @@
         <p class="meta">Chaque source est un texte de référence. Sans source, le taux de similitudes reste à zéro&nbsp;; les pistes Google, l’indice d’IA et les altérations fonctionnent quand même.</p>
         <div id="sources"></div>
         <button type="button" class="secondaire" id="ajouter-source">Ajouter une source</button>
+        <details id="recherche-web">
+          <summary>Recherche web automatique</summary>
+          <p>Un petit service, à part, cherche les fragments distinctifs et lit le texte des pages. Une page ne compte dans le taux que si la phrase y figure vraiment. Sans ce service, ou s’il ne répond pas, l’analyse locale et les liens Google restent entiers.</p>
+          <label for="recherche-auto"><input id="recherche-auto" type="checkbox"> Lancer cette recherche après l’analyse</label>
+          <label for="recherche-url">Adresse du service</label>
+          <input id="recherche-url" type="url" inputmode="url" autocomplete="off" spellcheck="false">
+          <div class="actions">
+            <button type="button" id="recherche-lancer">Chercher sur le web</button>
+          </div>
+          <p id="recherche-etat" class="meta" role="status"></p>
+        </details>
       </section>
 
       <section class="panneau" role="tabpanel" id="pan-ia" aria-labelledby="tab-ia" hidden></section>
@@ -107,7 +118,8 @@
     </main>
   </div>
   <footer class="pied">
-    <p>Méthode inspirée de ce que Compilatio publie sur Magister+ (seuils de similitudes, passages localisés, guillemets retirés du taux, textes altérés). Ce n’est pas Compilatio&nbsp;: pas de base documentaire, pas de modèle d’IA entraîné, pas de recherche web automatique. Les reformulations profondes et les traductions n’apparaissent que si vous fournissez la source, ou sa traduction. Un PDF scanné ne contient pas de texte lisible ici. Le texte en police blanche ne se voit que dans le .docx d’origine.</p>
+    <p>Méthode inspirée de ce que Compilatio publie sur Magister+ (seuils de similitudes, passages localisés, guillemets retirés du taux, textes altérés). Ce n’est pas Compilatio&nbsp;: pas de base documentaire, pas de modèle d’IA entraîné. La recherche web, si vous l’activez, lit des pages via un service séparé et ne compte une adresse que lorsque la phrase y est retrouvée. Les reformulations profondes et les traductions n’apparaissent que si la source, ou sa traduction, est fournie. Un PDF scanné ne contient pas de texte lisible ici. Le texte en police blanche ne se voit que dans le .docx d’origine.</p>
+    <p>La recherche web automatique passe par un service séparé (Vercel). Sans lui, rien n’est cherché tout seul&nbsp;: les liens Google restent des pistes à ouvrir à la main.</p>
     <p>Lecture des PDF&nbsp;: PDF.js, Mozilla, licence Apache 2.0.</p>
   </footer>
   <noscript><p class="enveloppe">Cette page a besoin de JavaScript. L’analyse s’exécute dans votre navigateur&nbsp;; il n’y a pas de version sans script.</p></noscript>

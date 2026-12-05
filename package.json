@@ -1,0 +1,8 @@
+{
+  "name": "bendella-github-io",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test detecteur/test/*.test.mjs api/test/*.test.mjs"
+  }
+}

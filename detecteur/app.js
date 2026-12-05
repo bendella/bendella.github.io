@@ -1,4 +1,5 @@
 import { analyserDocument, chargerTexte } from "./lib/analyse.js";
+import { classerPages, RECHERCHE_URL_DEFAUT } from "./lib/web.js";
 import { EXEMPLE_DOCUMENT, EXEMPLE_SOURCE, EXEMPLE_SOURCE_NOM } from "./lib/exemple.js";
 import { decoderTexte, ouvrirFichier } from "./lib/extraction.js";
 import { genererRapport } from "./lib/rapport.js";
@@ -35,6 +36,10 @@ const etat = {
   ignores: new Set(),
   bloc: null,
   llmTexte: "",
+  sourcesWeb: [],
+  pistesNonVerifiees: [],
+  avertissementWeb: "",
+  rechercheEnCours: false,
 };
 
 function mots(texte) {
@@ -113,6 +118,11 @@ function sourcesPretes() {
       if (charge.doc.tokens.length) pretes.push(charge);
     }
   }
+  const deja = new Set(pretes.map((s) => s.url).filter(Boolean));
+  for (const s of etat.sourcesWeb) {
+    if (s.url && deja.has(s.url)) continue;
+    if (s.doc?.tokens?.length) pretes.push(s);
+  }
   return pretes;
 }
 
@@ -147,19 +157,105 @@ function dessinerResultats() {
   if (!$("#pan-rapport").hidden) remplirRapport();
 }
 
-function analyser() {
+function lancerAnalyse() {
   const doc = documentPrincipal();
   if (!doc.tokens.length) {
     dire("Collez un texte ou déposez un fichier avant d’analyser.", true);
-    return;
+    return false;
   }
   const t0 = performance.now();
   etat.resultat = analyserDocument(doc, sourcesPretes(), { avis: etat.avis });
+  etat.resultat.pistesNonVerifiees = etat.pistesNonVerifiees;
+  etat.resultat.avertissementWeb = etat.avertissementWeb;
   dessinerResultats();
   const s = etat.resultat.scores;
   const ia = s.ia == null ? "non calculé" : pctFr(s.ia);
   dire(`Analyse terminée en ${Math.max(1, Math.round(performance.now() - t0))} ms. Global ${pctFr(s.global)}, similitudes ${pctFr(s.similitudes)}, IA ${ia}, textes altérés ${pctFr(s.altere)}.`);
-  if ($("#tab-texte").getAttribute("aria-selected") === "true") onglet("ia");
+  return true;
+}
+
+function urlRecherche() {
+  const valeur = $("#recherche-url").value.trim();
+  try {
+    const u = new URL(valeur);
+    if (u.protocol === "https:" || u.hostname === "localhost" || u.hostname === "127.0.0.1") return u.href;
+  } catch {
+    /* adresse vide ou mal formée */
+  }
+  return "";
+}
+
+async function rechercheWeb() {
+  if (etat.rechercheEnCours) return;
+  if (!etat.resultat && !lancerAnalyse()) return;
+  const fragments = (etat.resultat.requetes || []).map((r) => r.phrase).slice(0, 4);
+  const etatWeb = $("#recherche-etat");
+  if (!fragments.length) {
+    etatWeb.textContent = "Pas de fragment assez distinctif pour une recherche. L’analyse locale reste valable.";
+    return;
+  }
+  const url = urlRecherche();
+  if (!url) {
+    etatWeb.textContent = "Indiquez une adresse https du service (ou localhost pour un essai).";
+    return;
+  }
+  etat.rechercheEnCours = true;
+  $("#recherche-lancer").disabled = true;
+  const retenues = [];
+  const nonVerifiees = [];
+  let avertissement = "";
+  try {
+    for (let i = 0; i < fragments.length; i++) {
+      etatWeb.textContent = `Fragment ${i + 1} sur ${fragments.length} : recherche et lecture des pages…`;
+      const reponse = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ fragments: [fragments[i]] }),
+        signal: AbortSignal.timeout(20000),
+      });
+      const data = await reponse.json().catch(() => ({}));
+      if (!reponse.ok) throw new Error(data.erreur || `Le service a répondu ${reponse.status}.`);
+      if (data.avertissement) avertissement = data.avertissement;
+      const bloc = (data.resultats || []).find((r) => r.fragment === fragments[i]) || data.resultats?.[0];
+      const classes = classerPages(fragments[i], bloc?.pages || []);
+      retenues.push(...classes.retenues);
+      nonVerifiees.push(...classes.nonVerifiees);
+    }
+  } catch (err) {
+    const reseau = err?.name === "TypeError" || err?.name === "TimeoutError" || err?.name === "AbortError";
+    etatWeb.textContent = reseau
+      ? "Le service n’a pas répondu. L’analyse locale n’a pas changé. Vérifiez l’adresse, ou le fait que ce service autorise cette page."
+      : `Recherche interrompue. L’analyse locale n’a pas changé. ${err.message || ""}`;
+    return;
+  } finally {
+    etat.rechercheEnCours = false;
+    $("#recherche-lancer").disabled = false;
+  }
+  const vues = new Set();
+  etat.sourcesWeb = [];
+  for (const page of retenues) {
+    if (vues.has(page.url)) continue;
+    vues.add(page.url);
+    const entete = `URL: ${page.url}\nTITRE: ${(page.titre || page.url).replace(/\n/g, " ")}\nTYPE: web\n`;
+    etat.sourcesWeb.push(chargerTexte(page.titre || page.url, entete + page.texte));
+  }
+  const vuesEcartees = new Set();
+  etat.pistesNonVerifiees = nonVerifiees.filter((p) => {
+    if (p.url && vues.has(p.url)) return false;
+    const cle = p.url || p.raison;
+    if (vuesEcartees.has(cle)) return false;
+    vuesEcartees.add(cle);
+    return true;
+  });
+  etat.avertissementWeb = avertissement;
+  lancerAnalyse();
+  const n = etat.sourcesWeb.length;
+  const ecartees = etat.pistesNonVerifiees.length;
+  etatWeb.textContent = n
+    ? `${n} page${n > 1 ? "s" : ""} retenue${n > 1 ? "s" : ""}, parce que la phrase y figure. ${ecartees} page${ecartees > 1 ? "s" : ""} lue${ecartees > 1 ? "s" : ""} sans la phrase, non comptée${ecartees > 1 ? "s" : ""}.`
+    : `Aucune page ne contient les phrases cherchées. ${ecartees} lecture${ecartees > 1 ? "s" : ""} écartée${ecartees > 1 ? "s" : ""}.`;
+  dire(etatWeb.textContent);
+  onglet("sim");
 }
 
 function cleSuggestion(s) {
@@ -358,7 +454,12 @@ function poserThemeInitial() {
 }
 
 $("#theme").addEventListener("click", basculerTheme);
-$("#analyser").addEventListener("click", analyser);
+$("#analyser").addEventListener("click", async () => {
+  if (!lancerAnalyse()) return;
+  if ($("#tab-texte").getAttribute("aria-selected") === "true" && !$("#recherche-auto").checked) onglet("ia");
+  if ($("#recherche-auto").checked) await rechercheWeb();
+});
+$("#recherche-lancer").addEventListener("click", () => rechercheWeb());
 $("#exemple").addEventListener("click", () => {
   $("#texte").value = EXEMPLE_DOCUMENT;
   etat.nom = "rapport_test.txt";
@@ -387,6 +488,9 @@ $("#ajouter-source").addEventListener("click", () => ajouterSource());
 $("#texte").addEventListener("input", () => {
   if (etat.pret && etat.pret.texte !== $("#texte").value) etat.pret = null;
   etat.avis = { ia: {}, similitudes: {} };
+  etat.sourcesWeb = [];
+  etat.pistesNonVerifiees = [];
+  etat.avertissementWeb = "";
   majCompteur();
 });
 $("#brouillon").addEventListener("input", () => {
@@ -466,7 +570,7 @@ document.body.addEventListener("click", (ev) => {
     dessinerSources();
   } else if (action === "verdict") {
     etat.avis.ia[btn.dataset.id] = { verdict: btn.dataset.verdict };
-    analyser();
+    lancerAnalyse();
     onglet("ia");
   } else if (action === "confirmer-ref" || action === "rejeter-ref") {
     const cand = etat.resultat?.reformulationsAVerifier.find((c) => c.id === btn.dataset.id);
@@ -475,7 +579,7 @@ document.body.addEventListener("click", (ev) => {
       verdict: action === "confirmer-ref" ? "reformulation" : "non",
       source: cand.sourceNom,
     };
-    analyser();
+    lancerAnalyse();
     onglet("sim");
     document.getElementById(`cand-${cand.id}`)?.scrollIntoView({ block: "center" });
   } else if (action === "appliquer") {
@@ -533,8 +637,29 @@ depot.addEventListener("drop", (ev) => {
   }
 });
 
+function chargerRechercheLocale() {
+  $("#recherche-url").value = RECHERCHE_URL_DEFAUT;
+  try {
+    const garde = JSON.parse(localStorage.getItem("detecteur.recherche") || "null");
+    if (!garde) return;
+    if (garde.url) $("#recherche-url").value = garde.url;
+    $("#recherche-auto").checked = Boolean(garde.auto);
+  } catch {
+    localStorage.removeItem("detecteur.recherche");
+  }
+}
+function memoriserRecherche() {
+  localStorage.setItem("detecteur.recherche", JSON.stringify({
+    url: $("#recherche-url").value.trim(),
+    auto: $("#recherche-auto").checked,
+  }));
+}
+$("#recherche-url").addEventListener("change", memoriserRecherche);
+$("#recherche-auto").addEventListener("change", memoriserRecherche);
+
 poserThemeInitial();
 chargerCleLocale();
+chargerRechercheLocale();
 dessinerSources();
 dessinerResultats();
 majCompteur();
