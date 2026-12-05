@@ -1,10 +1,11 @@
-import { analyserDocument, chargerTexte } from "./lib/analyse.js?v=20261205r9";
-import { classerPages, RECHERCHE_URL_DEFAUT } from "./lib/web.js?v=20261205r9";
-import { EXEMPLE_DOCUMENT, EXEMPLE_SOURCE, EXEMPLE_SOURCE_NOM } from "./lib/exemple.js?v=20261205r9";
-import { decoderTexte, ouvrirFichier } from "./lib/extraction.js?v=20261205r9";
-import { genererRapport } from "./lib/rapport.js?v=20261205r9";
-import { appliquerSuggestion, suggerer } from "./lib/reecriture.js?v=20261205r9";
-import { indiceFr, listeSuggestions, niveauIndice, panneauAlt, panneauIa, panneauSim, pctFr, libelleCouleur } from "./lib/vue.js?v=20261205r9";
+import { analyserDocument, chargerTexte } from "./lib/analyse.js?v=20261205r10";
+import { classerPages, RECHERCHE_URL_DEFAUT } from "./lib/web.js?v=20261205r10";
+import { EXEMPLE_DOCUMENT, EXEMPLE_SOURCE, EXEMPLE_SOURCE_NOM } from "./lib/exemple.js?v=20261205r10";
+import { decoderTexte, ouvrirFichier } from "./lib/extraction.js?v=20261205r10";
+import { genererRapport } from "./lib/rapport.js?v=20261205r10";
+import { appliquerSuggestion, suggerer } from "./lib/reecriture.js?v=20261205r10";
+import { nb, t, tn } from "./lib/i18n.js?v=20261205r10";
+import { indiceFr, listeSuggestions, niveauIndice, panneauAlt, panneauIa, panneauSim, pctFr, libelleCouleur } from "./lib/vue.js?v=20261205r10";
 
 const $ = (sel) => document.querySelector(sel);
 const ONGLET_IDS = ["texte", "ia", "sim", "alt", "reecriture", "rapport"];
@@ -17,12 +18,12 @@ const FOURNISSEURS = {
 };
 const CLE_LLM = "detecteur.llm.v1";
 const CLE_THEME = "detecteur.theme";
-const CONSIGNE = `Tu aides un auteur à rendre son texte plus clair, plus concret et plus naturel.
+const CONSIGNE = t(`Tu aides un auteur à rendre son texte plus clair, plus concret et plus naturel.
 Conserve le sens, les faits, les chiffres, les noms propres et les citations.
 Ne retire pas une source citée. Si une idée vient d'autrui, garde la mention de la source.
 N'essaie pas de rendre le texte indétectable ni de contourner un logiciel anti-plagiat ou un détecteur d'écriture automatique.
 Évite les formules creuses, les connecteurs mécaniques et les phrases toutes de la même longueur.
-Préfère des verbes concrets. Réponds uniquement par le texte réécrit, sans préambule.`;
+Préfère des verbes concrets. Réponds uniquement par le texte réécrit, sans préambule.`);
 const REFUS_CONSIGNE = /(ind[ée]tectable|undetectable|bypass|contourn\w*\s+(compilatio|turnitin|le d[ée]tecteur|la d[ée]tection)|[ée]chapper\s+[àa]\s+(compilatio|turnitin|la d[ée]tection))/i;
 
 const etat = {
@@ -43,7 +44,7 @@ const etat = {
 };
 
 function mots(texte) {
-  return (texte.match(/\p{L}+/gu) || []).length;
+  return (texte.match(/[\p{L}\p{M}]+/gu) || []).length;
 }
 
 function dire(message, erreur = false) {
@@ -57,11 +58,11 @@ function messageFichier(err) {
   // Une erreur de programmation (TypeError…) n'a rien à dire à l'utilisateur
   // en l'état : on explique quoi faire et on garde le détail pour le signalement.
   if (err instanceof TypeError || err instanceof RangeError || err instanceof ReferenceError) {
-    return `Ce fichier n’a pas pu être lu à cause d’une erreur de l’outil. Copiez-collez le texte en attendant, et signalez-le via la page Contact (détail : ${err.message}).`;
+    return t("Ce fichier n’a pas pu être lu à cause d’une erreur de l’outil. Copiez-collez le texte en attendant, et signalez-le via la page Contact (détail : {detail}).", { detail: err.message });
   }
   if (err && typeof err.message === "string" && err.message) return err.message;
   if (err && err.name) return err.name;
-  return "Fichier illisible.";
+  return t("Fichier illisible.");
 }
 
 function onglet(id) {
@@ -79,20 +80,20 @@ function onglet(id) {
 
 function majCompteur() {
   const n = mots($("#texte").value);
-  $("#compteur").textContent = `${n.toLocaleString("fr-FR")} mot${n > 1 ? "s" : ""}`;
+  $("#compteur").textContent = tn(n, "{n} mot", "{n} mots");
 }
 
 function dessinerSources() {
   const root = $("#sources");
   if (!etat.sources.length) {
-    root.innerHTML = `<p class="vide">Aucune source pour l’instant.</p>`;
+    root.innerHTML = `<p class="vide">${t("Aucune source pour l’instant.")}</p>`;
     return;
   }
   root.innerHTML = etat.sources.map((s) => `<article class="source-carte" data-source="${s.id}">
-    <div class="rangee"><h3>Source</h3><button type="button" class="secondaire" data-action="retirer-source" data-id="${s.id}">Retirer</button></div>
-    <label>Nom <input class="source-nom" type="text" value=""></label>
-    <label>Texte <textarea class="source-texte"></textarea></label>
-    <label class="depot">Remplacer par un fichier <input class="source-fichier" type="file" accept=".txt,.md,.html,.htm,.docx,.pdf,text/plain,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document"></label>
+    <div class="rangee"><h3>${t("Source")}</h3><button type="button" class="secondaire" data-action="retirer-source" data-id="${s.id}">${t("Retirer")}</button></div>
+    <label>${t("Nom")} <input class="source-nom" type="text" value=""></label>
+    <label>${t("Texte")} <textarea class="source-texte"></textarea></label>
+    <label class="depot">${t("Remplacer par un fichier")} <input class="source-fichier" type="file" accept=".txt,.md,.html,.htm,.docx,.pdf,text/plain,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document"></label>
   </article>`).join("");
   for (const s of etat.sources) {
     const art = root.querySelector(`[data-source="${s.id}"]`);
@@ -153,13 +154,13 @@ function dessinerScores() {
   const s = res.scores;
   zone.hidden = false;
   zone.innerHTML = [
-    tuile("Textes suspects", s.global, res.couleurs.global),
-    tuile("Similitudes", s.similitudes, res.couleurs.similitudes),
+    tuile(t("Textes suspects"), s.global, res.couleurs.global),
+    tuile(t("Similitudes"), s.similitudes, res.couleurs.similitudes),
     s.iaCourt
-      ? tuile("Indice d’IA (texte court)", null, res.couleurs.ia, niveauIndice(s.iaIndice), indiceFr(s.iaIndice))
-      : tuile("Indice d’IA", s.ia, res.couleurs.ia),
-    tuile("Textes altérés", s.altere, res.couleurs.altere),
-    tuile("Citations", s.citations, "gris", "hors taux"),
+      ? tuile(t("Indice d’IA (texte court)"), null, res.couleurs.ia, niveauIndice(s.iaIndice), indiceFr(s.iaIndice))
+      : tuile(t("Indice d’IA"), s.ia, res.couleurs.ia),
+    tuile(t("Textes altérés"), s.altere, res.couleurs.altere),
+    tuile(t("Citations"), s.citations, "gris", t("hors taux")),
   ].join("");
 }
 
@@ -174,7 +175,7 @@ function dessinerResultats() {
 function lancerAnalyse() {
   const doc = documentPrincipal();
   if (!doc.tokens.length) {
-    dire("Collez un texte ou déposez un fichier avant d’analyser.", true);
+    dire(t("Collez un texte ou déposez un fichier avant d’analyser."), true);
     return false;
   }
   const t0 = performance.now();
@@ -184,9 +185,9 @@ function lancerAnalyse() {
   dessinerResultats();
   const s = etat.resultat.scores;
   const ia = s.iaCourt
-    ? `indice ${indiceFr(s.iaIndice)} sur 1 (texte court, pas de pourcentage)`
-    : s.ia == null ? "non calculé" : pctFr(s.ia);
-  dire(`Analyse terminée en ${Math.max(1, Math.round(performance.now() - t0))} ms. Global ${pctFr(s.global)}, similitudes ${pctFr(s.similitudes)}, IA ${ia}, textes altérés ${pctFr(s.altere)}.`);
+    ? t("indice {v} sur 1 (texte court, pas de pourcentage)", { v: indiceFr(s.iaIndice) })
+    : s.ia == null ? t("non calculé") : pctFr(s.ia);
+  dire(t("Analyse terminée en {ms} ms. Global {global}, similitudes {sim}, IA {ia}, textes altérés {alt}.", { ms: nb(Math.max(1, Math.round(performance.now() - t0))), global: pctFr(s.global), sim: pctFr(s.similitudes), ia, alt: pctFr(s.altere) }));
   return true;
 }
 
@@ -207,12 +208,12 @@ async function rechercheWeb() {
   const fragments = (etat.resultat.requetes || []).map((r) => r.phrase).slice(0, 4);
   const etatWeb = $("#recherche-etat");
   if (!fragments.length) {
-    etatWeb.textContent = "Pas de fragment assez distinctif pour une recherche. L’analyse locale reste valable.";
+    etatWeb.textContent = t("Pas de fragment assez distinctif pour une recherche. L’analyse locale reste valable.");
     return;
   }
   const url = urlRecherche();
   if (!url) {
-    etatWeb.textContent = "Indiquez une adresse https du service (ou localhost pour un essai).";
+    etatWeb.textContent = t("Indiquez une adresse https du service (ou localhost pour un essai).");
     return;
   }
   etat.rechercheEnCours = true;
@@ -222,7 +223,7 @@ async function rechercheWeb() {
   let avertissement = "";
   try {
     for (let i = 0; i < fragments.length; i++) {
-      etatWeb.textContent = `Fragment ${i + 1} sur ${fragments.length} : recherche et lecture des pages…`;
+      etatWeb.textContent = t("Fragment {i} sur {n} : recherche et lecture des pages…", { i: i + 1, n: fragments.length });
       const reponse = await fetch(url, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -230,7 +231,7 @@ async function rechercheWeb() {
         signal: AbortSignal.timeout(20000),
       });
       const data = await reponse.json().catch(() => ({}));
-      if (!reponse.ok) throw new Error(data.erreur || `Le service a répondu ${reponse.status}.`);
+      if (!reponse.ok) throw new Error(data.erreur || t("Le service a répondu {code}.", { code: reponse.status }));
       if (data.avertissement) avertissement = data.avertissement;
       const bloc = (data.resultats || []).find((r) => r.fragment === fragments[i]) || data.resultats?.[0];
       const classes = classerPages(fragments[i], bloc?.pages || []);
@@ -240,8 +241,8 @@ async function rechercheWeb() {
   } catch (err) {
     const reseau = err?.name === "TypeError" || err?.name === "TimeoutError" || err?.name === "AbortError";
     etatWeb.textContent = reseau
-      ? "Le service n’a pas répondu. L’analyse locale n’a pas changé. Vérifiez l’adresse, ou le fait que ce service autorise cette page."
-      : `Recherche interrompue. L’analyse locale n’a pas changé. ${err.message || ""}`;
+      ? t("Le service n’a pas répondu. L’analyse locale n’a pas changé. Vérifiez l’adresse, ou le fait que ce service autorise cette page.")
+      : `${t("Recherche interrompue. L’analyse locale n’a pas changé.")} ${err.message || ""}`;
     return;
   } finally {
     etat.rechercheEnCours = false;
@@ -268,8 +269,8 @@ async function rechercheWeb() {
   const n = etat.sourcesWeb.length;
   const ecartees = etat.pistesNonVerifiees.length;
   etatWeb.textContent = n
-    ? `${n} page${n > 1 ? "s" : ""} retenue${n > 1 ? "s" : ""}, parce que la phrase y figure. ${ecartees} page${ecartees > 1 ? "s" : ""} lue${ecartees > 1 ? "s" : ""} sans la phrase, non comptée${ecartees > 1 ? "s" : ""}.`
-    : `Aucune page ne contient les phrases cherchées. ${ecartees} lecture${ecartees > 1 ? "s" : ""} écartée${ecartees > 1 ? "s" : ""}.`;
+    ? `${tn(n, "{n} page retenue, parce que la phrase y figure.", "{n} pages retenues, parce que la phrase y figure.")} ${tn(ecartees, "{n} page lue sans la phrase, non comptée.", "{n} pages lues sans la phrase, non comptées.")}`
+    : `${t("Aucune page ne contient les phrases cherchées.")} ${tn(ecartees, "{n} lecture écartée.", "{n} lectures écartées.")}`;
   dire(etatWeb.textContent);
   onglet("sim");
 }
@@ -300,17 +301,17 @@ function appliquer(id) {
   etat.brouillonSale = true;
   etat.ignores.clear();
   rafraichirSuggestions();
-  dire("Suggestion appliquée au brouillon.");
+  dire(t("Suggestion appliquée au brouillon."));
 }
 
 function remplirRapport() {
   const zone = $("#rapport-corps");
   if (!etat.resultat) {
-    zone.innerHTML = `<p class="vide">Lancez d’abord une analyse. Le rapport reprendra aussi les suggestions de réécriture encore affichées.</p>`;
+    zone.innerHTML = `<p class="vide">${t("Lancez d’abord une analyse. Le rapport reprendra aussi les suggestions de réécriture encore affichées.")}</p>`;
     return;
   }
   const suggestions = (etat.bloc?.suggestions || []).filter((s) => !etat.ignores.has(cleSuggestion(s)));
-  zone.innerHTML = `<p class="meta">Aperçu du fichier. Le téléchargement est un HTML complet, ouvrable sans cette page.</p><iframe class="apercu-rapport" title="Aperçu du rapport" style="width:100%;min-height:480px;border:1px solid var(--filet);border-radius:12px;background:#fff"></iframe>`;
+  zone.innerHTML = `<p class="meta">${t("Aperçu du fichier. Le téléchargement est un HTML complet, ouvrable sans cette page.")}</p><iframe class="apercu-rapport" title="${t("Aperçu du rapport")}" style="width:100%;min-height:480px;border:1px solid var(--filet);border-radius:12px;background:#fff"></iframe>`;
   zone.querySelector("iframe").srcdoc = genererRapport(etat.resultat, { suggestions });
 }
 
@@ -335,8 +336,8 @@ function infoFichier(message, etatInfo = "") {
 }
 
 async function chargerPrincipal(file) {
-  dire(`Lecture de ${file.name}…`);
-  infoFichier(`Lecture de ${file.name}…`, "chargement");
+  dire(t("Lecture de {nom}…", { nom: file.name }));
+  infoFichier(t("Lecture de {nom}…", { nom: file.name }), "chargement");
   // Laisse le navigateur afficher l'animation avant le calcul.
   await new Promise((r) => setTimeout(r, 30));
   try {
@@ -347,13 +348,13 @@ async function chargerPrincipal(file) {
     const n = mots(ouvert.doc.texte);
     majCompteur();
     if (!n) {
-      const msg = `${file.name} est ouvert, mais aucun texte n’y a été trouvé. Collez le texte directement.`;
+      const msg = t("{nom} est ouvert, mais aucun texte n’y a été trouvé. Collez le texte directement.", { nom: file.name });
       infoFichier(msg, "erreur");
       dire(msg, true);
       return;
     }
-    infoFichier(`${file.name} · ${n.toLocaleString("fr-FR")} mots`, "ok");
-    dire(`${file.name} est chargé. Le texte reste dans cette page.`);
+    infoFichier(`${file.name} · ${tn(n, "{n} mot", "{n} mots")}`, "ok");
+    dire(t("{nom} est chargé. Le texte reste dans cette page.", { nom: file.name }));
   } catch (err) {
     const msg = messageFichier(err);
     infoFichier(msg, "erreur");
@@ -364,14 +365,14 @@ async function chargerPrincipal(file) {
 async function chargerSource(id, file) {
   const s = etat.sources.find((x) => x.id === id);
   if (!s) return;
-  dire(`Lecture de ${file.name}…`);
+  dire(t("Lecture de {nom}…", { nom: file.name }));
   try {
     const { ouvert, visible } = await lireFichier(file);
     s.nom = file.name;
     s.texte = visible;
     s.pret = { ...ouvert, texte: visible };
     dessinerSources();
-    dire(`Source « ${file.name} » ajoutée.`);
+    dire(t("Source « {nom} » ajoutée.", { nom: file.name }));
   } catch (err) {
     dire(messageFichier(err), true);
   }
@@ -380,7 +381,7 @@ async function chargerSource(id, file) {
 function theme(suivant) {
   const sombre = suivant === "dark" || (suivant == null && document.documentElement.dataset.theme !== "dark" && (localStorage.getItem(CLE_THEME) === "dark" || (suivant === undefined && matchMedia("(prefers-color-scheme: dark)").matches && !localStorage.getItem(CLE_THEME))));
   document.documentElement.dataset.theme = sombre ? "dark" : "light";
-  $("#theme").textContent = sombre ? "Thème clair" : "Thème sombre";
+  $("#theme").textContent = sombre ? t("Thème clair") : t("Thème sombre");
   $("#theme").setAttribute("aria-pressed", sombre ? "true" : "false");
 }
 
@@ -400,7 +401,7 @@ function chargerCleLocale() {
     if (garde.cle) {
       $("#llm-cle").value = garde.cle;
       $("#llm-memo").checked = true;
-      $("#llm-etat").textContent = "Une clé est déjà mémorisée sur cet appareil.";
+      $("#llm-etat").textContent = t("Une clé est déjà mémorisée sur cet appareil.");
     }
   } catch {
     localStorage.removeItem(CLE_LLM);
@@ -434,7 +435,7 @@ async function lancerLlm() {
   const consigne = $("#llm-consigne").value;
   const etatLlm = $("#llm-etat");
   if (REFUS_CONSIGNE.test(consigne)) {
-    etatLlm.textContent = "Cette consigne demande de contourner un détecteur. La réécriture sert à clarifier le style et à citer ses sources, pas à masquer un emprunt.";
+    etatLlm.textContent = t("Cette consigne demande de contourner un détecteur. La réécriture sert à clarifier le style et à citer ses sources, pas à masquer un emprunt.");
     return;
   }
   const base = urlApi($("#llm-base").value.trim());
@@ -442,11 +443,11 @@ async function lancerLlm() {
   const modele = $("#llm-modele").value.trim();
   const texte = $("#brouillon").value.trim();
   if (!base || !cle || !modele || !texte) {
-    etatLlm.textContent = "Il manque l’adresse https, le modèle, la clé ou le brouillon.";
+    etatLlm.textContent = t("Il manque l’adresse https, le modèle, la clé ou le brouillon.");
     return;
   }
   memoriserCle();
-  etatLlm.textContent = "Envoi du brouillon au service indiqué…";
+  etatLlm.textContent = t("Envoi du brouillon au service indiqué…");
   $("#llm-lancer").disabled = true;
   try {
     const reponse = await fetch(`${base}/chat/completions`, {
@@ -463,21 +464,21 @@ async function lancerLlm() {
       signal: AbortSignal.timeout(90000),
     });
     const data = await reponse.json().catch(() => ({}));
-    if (!reponse.ok) throw new Error(data.error?.message || `Le service a répondu ${reponse.status}.`);
+    if (!reponse.ok) throw new Error(data.error?.message || t("Le service a répondu {code}.", { code: reponse.status }));
     let sortie = data.choices?.[0]?.message?.content || "";
     const cloture = /^```[a-z]*\n([\s\S]*?)\n```$/i.exec(sortie.trim());
     if (cloture) sortie = cloture[1];
     sortie = sortie.trim();
-    if (!sortie) throw new Error("Le service n’a pas renvoyé de texte.");
+    if (!sortie) throw new Error(t("Le service n’a pas renvoyé de texte."));
     etat.llmTexte = sortie;
-    $("#llm-apercu").innerHTML = `<div class="apercu-llm"><h3>Proposition du modèle</h3><p></p><div class="choix"><button type="button" data-action="adopter-llm">Remplacer le brouillon</button></div></div>`;
+    $("#llm-apercu").innerHTML = `<div class="apercu-llm"><h3>${t("Proposition du modèle")}</h3><p></p><div class="choix"><button type="button" data-action="adopter-llm">${t("Remplacer le brouillon")}</button></div></div>`;
     $("#llm-apercu p").textContent = sortie;
-    etatLlm.textContent = "Proposition reçue. Elle ne remplace le brouillon que si vous l’acceptez.";
+    etatLlm.textContent = t("Proposition reçue. Elle ne remplace le brouillon que si vous l’acceptez.");
   } catch (err) {
     const nom = err?.name || "";
     etatLlm.textContent = nom === "TypeError" || nom === "TimeoutError" || nom === "AbortError"
-      ? "L’appel n’a pas abouti. Le navigateur bloque souvent la requête (CORS), ou le délai est dépassé. Essayez un service qui accepte les pages web, ou un relais compatible que vous contrôlez."
-      : (err.message || "Échec de l’appel.");
+      ? t("L’appel n’a pas abouti. Le navigateur bloque souvent la requête (CORS), ou le délai est dépassé. Essayez un service qui accepte les pages web, ou un relais compatible que vous contrôlez.")
+      : (err.message || t("Échec de l’appel."));
   } finally {
     $("#llm-lancer").disabled = false;
   }
@@ -506,8 +507,8 @@ $("#exemple").addEventListener("click", () => {
   etat.brouillonSale = false;
   ajouterSource(EXEMPLE_SOURCE_NOM, EXEMPLE_SOURCE, null);
   majCompteur();
-  infoFichier("Exemple chargé : rapport de stage piégé et une source web.");
-  dire("Exemple chargé. Lancez l’analyse pour voir les trois familles de signaux.");
+  infoFichier(t("Exemple chargé : rapport de stage piégé et une source web."));
+  dire(t("Exemple chargé. Lancez l’analyse pour voir les trois familles de signaux."));
 });
 $("#effacer").addEventListener("click", () => {
   $("#texte").value = "";
@@ -519,7 +520,7 @@ $("#effacer").addEventListener("click", () => {
   infoFichier("");
   dessinerResultats();
   majCompteur();
-  dire("Texte effacé.");
+  dire(t("Texte effacé."));
 });
 $("#ajouter-source").addEventListener("click", () => ajouterSource());
 $("#texte").addEventListener("input", () => {
@@ -541,7 +542,7 @@ $("#recharger-brouillon").addEventListener("click", () => {
 $("#actualiser-suggestions").addEventListener("click", rafraichirSuggestions);
 $("#telecharger").addEventListener("click", () => {
   if (!etat.resultat) {
-    dire("Lancez une analyse avant de télécharger le rapport.", true);
+    dire(t("Lancez une analyse avant de télécharger le rapport."), true);
     return;
   }
   const blob = new Blob([rapportHtml()], { type: "text/html;charset=utf-8" });
@@ -553,7 +554,7 @@ $("#telecharger").addEventListener("click", () => {
 });
 $("#imprimer").addEventListener("click", () => {
   if (!etat.resultat) {
-    dire("Lancez une analyse avant d’imprimer.", true);
+    dire(t("Lancez une analyse avant d’imprimer."), true);
     return;
   }
   const frame = $("#impression");
@@ -571,7 +572,7 @@ $("#llm-oublier").addEventListener("click", () => {
   $("#llm-cle").value = "";
   $("#llm-memo").checked = false;
   localStorage.removeItem(CLE_LLM);
-  $("#llm-etat").textContent = "Clé effacée de cet appareil.";
+  $("#llm-etat").textContent = t("Clé effacée de cet appareil.");
 });
 $("#llm-memo").addEventListener("change", memoriserCle);
 
@@ -630,7 +631,7 @@ document.body.addEventListener("click", (ev) => {
     etat.brouillonSale = true;
     etat.ignores.clear();
     rafraichirSuggestions();
-    dire("Brouillon remplacé par la proposition du modèle.");
+    dire(t("Brouillon remplacé par la proposition du modèle."));
   }
 });
 

@@ -101,7 +101,7 @@
   display: inline-block;
   width: 0.9em;
   height: 0.9em;
-  margin-right: 8px;
+  margin-inline-end: 8px;
   vertical-align: -0.1em;
   border: 2px solid currentColor;
   border-right-color: transparent;
@@ -114,7 +114,7 @@
 }
 .rangee { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
 .avert {
-  border-left: 4px solid var(--orange);
+  border-inline-start: 4px solid var(--orange);
   background: color-mix(in srgb, var(--orange) 12%, var(--carte));
   padding: 10px 12px;
   border-radius: 8px;
@@ -144,7 +144,7 @@
   border: 1px solid currentColor;
   border-radius: 99px;
   padding: 0 6px;
-  margin-right: 4px;
+  margin-inline-end: 4px;
   vertical-align: middle;
 }
 .b-ia { color: var(--ia); }
@@ -165,10 +165,10 @@
   height: 0.8em;
   border-radius: 3px;
   vertical-align: -1px;
-  margin-right: 4px;
+  margin-inline-end: 4px;
 }
 table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
-th, td { text-align: left; padding: 8px; border-bottom: 1px solid var(--filet); vertical-align: top; }
+th, td { text-align: start; padding: 8px; border-bottom: 1px solid var(--filet); vertical-align: top; }
 .defil { overflow-x: auto; }
 .cote-a-cote { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .cote-a-cote > div, .suggestion, .passage, .candidat, .source-carte, .apercu-llm, .comparaison {
@@ -189,7 +189,7 @@ th, td { text-align: left; padding: 8px; border-bottom: 1px solid var(--filet); 
   color: var(--encre-douce);
 }
 .avant-apres { background: var(--carte); border-radius: 8px; padding: 8px; }
-.pistes { padding-left: 1.2rem; }
+.pistes { padding-inline-start: 1.2rem; }
 .pistes blockquote { margin: 4px 0 12px; color: var(--encre); }
 .statut:empty { display: none; }
 .statut { margin: 0 0 10px; }

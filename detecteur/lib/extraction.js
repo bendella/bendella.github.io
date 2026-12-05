@@ -3,9 +3,10 @@
  * Le .docx conserve le texte blanc, masqué ou minuscule (comme le script Python).
  * Le PDF passe par PDF.js (Mozilla), embarqué avec la page.
  */
-import { chargerTexte } from "./analyse.js?v=20261205r9";
-import { construire, lireEntete } from "./texte.js?v=20261205r9";
-import { lireZip } from "./zip.js?v=20261205r9";
+import { chargerTexte } from "./analyse.js?v=20261205r10";
+import { construire, lireEntete } from "./texte.js?v=20261205r10";
+import { lireZip } from "./zip.js?v=20261205r10";
+import { t } from "./i18n.js?v=20261205r10";
 
 function decodeXml(s) {
   return String(s ?? "")
@@ -91,7 +92,7 @@ export async function extraireDocx(buffer) {
   // Seuls les XML et les relations servent : les images ne sont pas décompressées.
   const files = await lireZip(buffer, (nom) => /\.(xml|rels)$/i.test(nom));
   const principal = documentPrincipal(files);
-  if (!principal) throw new Error("Ce fichier .docx ne contient pas de document lisible.");
+  if (!principal) throw new Error(t("Ce fichier .docx ne contient pas de document lisible."));
   let texte = "";
   const masques = [];
   for (const nom of [principal, "word/footnotes.xml", "word/endnotes.xml"]) {
@@ -191,10 +192,10 @@ let pdfjsPromise = null;
 
 async function pdfjs() {
   if (!pdfjsPromise) {
-    pdfjsPromise = import("../vendor/pdfjs/pdf.min.js?v=20261205r9").then(() => {
+    pdfjsPromise = import("../vendor/pdfjs/pdf.min.js?v=20261205r10").then(() => {
       const lib = globalThis.pdfjsLib;
-      if (!lib) throw new Error("Lecteur PDF indisponible.");
-      lib.GlobalWorkerOptions.workerSrc = new URL("../vendor/pdfjs/pdf.worker.min.js?v=20261205r9", import.meta.url).href;
+      if (!lib) throw new Error(t("Lecteur PDF indisponible."));
+      lib.GlobalWorkerOptions.workerSrc = new URL("../vendor/pdfjs/pdf.worker.min.js?v=20261205r10", import.meta.url).href;
       return lib;
     });
   }
@@ -208,7 +209,7 @@ export async function extrairePdf(buffer) {
   try {
     doc = await lib.getDocument({ data, isEvalSupported: false, useSystemFonts: true }).promise;
   } catch {
-    throw new Error("Ce PDF n'a pas pu être lu. Collez le texte, ou déposez un .docx ou un .txt.");
+    throw new Error(t("Ce PDF n'a pas pu être lu. Collez le texte, ou déposez un .docx ou un .txt."));
   }
   const pages = [];
   for (let i = 1; i <= doc.numPages; i++) {
@@ -218,7 +219,7 @@ export async function extrairePdf(buffer) {
   }
   const texte = reflowPdf(pages.join("\n\n")).trim();
   if (!texte) {
-    throw new Error("Ce PDF ne contient pas de texte sélectionnable (souvent un scan). Collez le texte, ou déposez un .docx ou un .txt.");
+    throw new Error(t("Ce PDF ne contient pas de texte sélectionnable (souvent un scan). Collez le texte, ou déposez un .docx ou un .txt."));
   }
   return texte;
 }
@@ -251,10 +252,10 @@ export async function ouvrirFichier(nom, buffer) {
     return { nom, type: "local", doc, url: "", titre: "" };
   }
   if (ext === ".doc" || ext === ".odt" || ext === ".rtf") {
-    throw new Error(`Les fichiers ${ext} ne sont pas lus. Dans Word ou LibreOffice : Fichier › Enregistrer sous › Document Word (.docx). Vous pouvez aussi copier-coller le texte.`);
+    throw new Error(t("Les fichiers {ext} ne sont pas lus. Dans Word ou LibreOffice : Fichier › Enregistrer sous › Document Word (.docx). Vous pouvez aussi copier-coller le texte.", { ext }));
   }
   if (![".txt", ".md", ".html", ".htm", ""].includes(ext)) {
-    throw new Error("Format non lu. Utilisez un .txt, un .docx ou un .pdf.");
+    throw new Error(t("Format non lu. Utilisez un .txt, un .docx ou un .pdf."));
   }
   const brut = decoderTexte(buffer);
   if (ext === ".html" || ext === ".htm") {

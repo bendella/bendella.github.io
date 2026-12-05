@@ -8,6 +8,18 @@ Le dépôt s’appelle `bendella.github.io` : c’est un site utilisateur. Le fi
 
 Aucun build n’est nécessaire. Après un push sur cette branche, Pages republie le site tel quel.
 
+## Langues
+
+Le français est la langue de référence. Les versions anglaise, arabe, hindi, chinoise et turque (`/en/`, `/ar/`, `/hi/`, `/zh/`, `/tr/`) sont générées à partir des pages françaises :
+
+```
+node outils/generer-langues.mjs
+```
+
+Les traductions sont dans `traductions/<langue>.json` : `pages` pour les textes des pages HTML, `js` pour les messages de l’outil et du bandeau cookies (publiés dans `assets/i18n/<langue>.js`). Après une modification d’une page française ou d’un message de l’outil, ajoutez la traduction de la nouvelle phrase dans chaque fichier, puis relancez le script. S’il manque une traduction, le script s’arrête et liste les phrases ; `npm test` échoue aussi tant que les pages générées ne sont pas à jour.
+
+L’indice d’IA n’est réglé que pour le français et l’anglais, et les suggestions de réécriture ne repèrent que des tournures françaises : les pages traduites le disent.
+
 ## Recherche web (Vercel)
 
 Le dossier `api/` est une fonction sans serveur. La page l’appelle seulement si on lance « Recherche web automatique ». Sans ce service, l’analyse locale et les liens Google continuent de marcher.

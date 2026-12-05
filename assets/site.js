@@ -3,6 +3,14 @@
   const CLE_COOKIES = "alinea.cookies";
   const CLE_THEME = "detecteur.theme";
 
+  // Pages traduites : /assets/i18n/<langue>.js remplit window.TRADUCTIONS.
+  function T(s) {
+    const d = window.TRADUCTIONS || {};
+    return Object.prototype.hasOwnProperty.call(d, s) ? d[s] : s;
+  }
+  const LANGUE = String(document.documentElement.lang || "fr").slice(0, 2).toLowerCase();
+  const PREFIXE = LANGUE === "fr" ? "" : "/" + LANGUE;
+
   function lire(cle) {
     try { return localStorage.getItem(cle); } catch (e) { return null; }
   }
@@ -68,14 +76,14 @@
     return "";
   }
   function lienPage(nom) {
-    return new URL("/" + String(nom).replace(/^\//, ""), location.origin).pathname;
+    return new URL(PREFIXE + "/" + String(nom).replace(/^\//, ""), location.origin).pathname;
   }
 
   function appliquerMarque() {
     const nom = site().marque || "Alinéa";
     document.querySelectorAll(".js-marque").forEach((el) => { el.textContent = nom; });
     document.querySelectorAll(".js-baseline").forEach((el) => {
-      if (site().baseline) el.textContent = site().baseline;
+      if (site().baseline) el.textContent = T(site().baseline);
     });
     const brut = site().email;
     const email = brut && typeof brut === "object" ? `${brut.nom}@${brut.domaine}` : brut;
@@ -89,7 +97,7 @@
     const cndp = String(site().cndp || "").trim();
     document.querySelectorAll(".js-cndp").forEach((el) => {
       el.hidden = !cndp;
-      el.textContent = cndp ? "Déclaration CNDP n° : " + cndp : "";
+      el.textContent = cndp ? T("Déclaration CNDP n° : ") + cndp : "";
     });
     document.querySelectorAll("title[data-suffix]").forEach((el) => {
       document.title = nom + (el.getAttribute("data-suffix") || "");
@@ -111,7 +119,7 @@
     const btn = document.getElementById("theme");
     if (!btn) return;
     const sombre = mode === "dark";
-    btn.textContent = sombre ? "Thème clair" : "Thème sombre";
+    btn.textContent = sombre ? T("Thème clair") : T("Thème sombre");
     btn.setAttribute("aria-pressed", sombre ? "true" : "false");
   }
   function brancherTheme() {
@@ -134,10 +142,10 @@
   function htmlMaison() {
     const m = pub().maison || {};
     if (m.actif === false) {
-      return `<div class="pub-statique"><p class="pub-etiquette">Publicité</p><p class="pub-texte">Emplacement disponible.</p></div>`;
+      return `<div class="pub-statique"><p class="pub-etiquette">${T("Publicité")}</p><p class="pub-texte">${T("Emplacement disponible.")}</p></div>`;
     }
-    const href = urlSure(m.url);
-    const corps = `<p class="pub-etiquette">Publicité</p><p class="pub-titre">${ech(m.titre || "Publicité")}</p><p class="pub-texte">${ech(m.texte || "")}</p>${href ? `<p class="pub-suite">${ech(m.libelle || "En savoir plus")}</p>` : ""}`;
+    const href = urlSure(m.url && m.url.startsWith("/") ? PREFIXE + m.url : m.url);
+    const corps = `<p class="pub-etiquette">${T("Publicité")}</p><p class="pub-titre">${ech(T(m.titre || "Publicité"))}</p><p class="pub-texte">${ech(T(m.texte || ""))}</p>${href ? `<p class="pub-suite">${ech(T(m.libelle || "En savoir plus"))}</p>` : ""}`;
     if (!href) return `<div class="pub-maison pub-statique">${corps}</div>`;
     const externe = href.startsWith("http");
     const rel = externe ? ' rel="sponsored noopener noreferrer"' : "";
@@ -251,8 +259,8 @@
     const barre = document.createElement("div");
     barre.className = "cookies";
     barre.setAttribute("role", "region");
-    barre.setAttribute("aria-label", "Choix des cookies");
-    barre.innerHTML = `<p><strong>${nom}</strong> peut afficher des annonces Google non personnalisées, seulement si vous acceptez. Le choix est gardé six mois au plus. Refuser laisse l’encart maison, sans script publicitaire. <a href="${ech(lienPage("confidentialite.html"))}">Politique de confidentialité</a>.</p><div class="cookies-actions"><button type="button" data-cookies="refuse">Refuser</button><button type="button" data-cookies="accepte">Accepter</button></div>`;
+    barre.setAttribute("aria-label", T("Choix des cookies"));
+    barre.innerHTML = `<p><strong>${nom}</strong> ${ech(T("peut afficher des annonces Google non personnalisées, seulement si vous acceptez. Le choix est gardé six mois au plus. Refuser laisse l’encart maison, sans script publicitaire."))} <a href="${ech(lienPage("confidentialite.html"))}">${ech(T("Politique de confidentialité"))}</a>.</p><div class="cookies-actions"><button type="button" data-cookies="refuse">${ech(T("Refuser"))}</button><button type="button" data-cookies="accepte">${ech(T("Accepter"))}</button></div>`;
     const entete = document.querySelector(".masthead");
     if (entete) entete.after(barre);
     else document.body.prepend(barre);
@@ -288,7 +296,7 @@
     const regler = (ouvert) => {
       bloc.classList.toggle("menu-ouvert", ouvert);
       bouton.setAttribute("aria-expanded", String(ouvert));
-      bouton.textContent = ouvert ? "Fermer" : "Menu";
+      bouton.textContent = ouvert ? T("Fermer") : T("Menu");
     };
     regler(false);
     bloc.appendChild(bouton);

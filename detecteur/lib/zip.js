@@ -1,5 +1,6 @@
 /** Lecteur ZIP minimal (stockage et deflate) pour les .docx, sans dépendance. */
-import { inflateRawJs } from "./inflate.js?v=20261205r9";
+import { inflateRawJs } from "./inflate.js?v=20261205r10";
+import { t } from "./i18n.js?v=20261205r10";
 
 async function inflateRaw(bytes) {
   // Le décompresseur du navigateur est plus rapide ; s'il manque (anciens
@@ -96,13 +97,13 @@ export async function lireZip(buffer, garder = null) {
       break;
     }
   }
-  if (eocd < 0) throw new Error("Archive ZIP illisible.");
+  if (eocd < 0) throw new Error(t("Archive ZIP illisible."));
   const count = view.getUint16(eocd + 10, true);
   let p = view.getUint32(eocd + 16, true);
   const files = {};
   for (let i = 0; i < count; i++) {
     if (p + 46 > buf.length || view.getUint32(p, true) !== 0x02014b50) {
-      throw new Error("Archive ZIP illisible.");
+      throw new Error(t("Archive ZIP illisible."));
     }
     const method = view.getUint16(p + 10, true);
     const compSize = view.getUint32(p + 20, true);
@@ -122,7 +123,7 @@ export async function lireZip(buffer, garder = null) {
     let data;
     if (method === 0) data = comp;
     else if (method === 8) data = await inflateRaw(comp);
-    else throw new Error("Compression ZIP non prise en charge dans ce fichier.");
+    else throw new Error(t("Compression ZIP non prise en charge dans ce fichier."));
     files[name] = data;
     p += 46 + nameLen + extraLen + commentLen;
   }

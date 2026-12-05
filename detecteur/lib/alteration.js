@@ -3,8 +3,9 @@
  * lettres espacées, texte masqué dans un .docx.
  * Port de `scripts/alteration.py`.
  */
-import { bisectLeft, bisectRight } from "./util.js?v=20261205r9";
-import { ESPACES_SUSPECTS, HOMOGLYPHES, INVISIBLES } from "./texte.js?v=20261205r9";
+import { bisectLeft, bisectRight } from "./util.js?v=20261205r10";
+import { LANGUE, t } from "./i18n.js?v=20261205r10";
+import { ESPACES_SUSPECTS, HOMOGLYPHES, INVISIBLES } from "./texte.js?v=20261205r10";
 
 const LIGATURES = new Set("\uFB00\uFB01\uFB02\uFB03\uFB04\uFB05\uFB06");
 
@@ -71,7 +72,9 @@ function capitaliser(s) {
 
 function nomCar(c) {
   const o = c.codePointAt(0);
-  return NOMS.get(o) || `U+${o.toString(16).toUpperCase().padStart(4, "0")}`;
+  const code = `U+${o.toString(16).toUpperCase().padStart(4, "0")}`;
+  // Les noms des caractères ne sont écrits qu’en français : ailleurs, le code suffit.
+  return (LANGUE === "fr" && NOMS.get(o)) || code;
 }
 
 function lettre(c) {
@@ -94,7 +97,7 @@ export function analyserAlterations(doc, langue) {
       constats.push({
         type: "caractère invisible",
         mot: i,
-        detail: `« ${mot} » contient ${noms.join(", ")}`,
+        detail: t("« {mot} » contient {noms}", { mot, noms: noms.join(", ") }),
       });
     }
     const lettres = chars.filter(lettre);
@@ -108,7 +111,7 @@ export function analyserAlterations(doc, langue) {
         constats.push({
           type: "lettres d'un autre alphabet",
           mot: i,
-          detail: `« ${mot} » (lu comme « ${doc.norms[i]} ») : ${faux.length} lettre(s) ${ecr.join("/")} déguisée(s) en latin`,
+          detail: t("« {mot} » (lu comme « {lu} ») : {n} lettre(s) {ecr} déguisée(s) en latin", { mot, lu: doc.norms[i], n: faux.length, ecr: ecr.join("/") }),
         });
       }
     }
@@ -122,7 +125,7 @@ export function analyserAlterations(doc, langue) {
       constats.push({
         type: "lettres de style Unicode",
         mot: i,
-        detail: `« ${mot} » utilise des lettres pleine chasse ou mathématiques`,
+        detail: t("« {mot} » utilise des lettres pleine chasse ou mathématiques", { mot }),
       });
     }
   });
@@ -139,7 +142,7 @@ export function analyserAlterations(doc, langue) {
         constats.push({
           type: "espace inhabituel",
           mot: i,
-          detail: `${nomCar(m[0])} près de « ${mot} »`,
+          detail: t("{car} près de « {mot} »", { car: nomCar(m[0]), mot }),
         });
       }
     }
@@ -165,7 +168,7 @@ export function analyserAlterations(doc, langue) {
     constats.push({
       type: raison,
       mot: touches.length ? touches[0] : i0,
-      detail: `texte caché « ${doc.texte.slice(c0, c1).slice(0, 60)} »`,
+      detail: t("texte caché « {texte} »", { texte: doc.texte.slice(c0, c1).slice(0, 60) }),
     });
   }
 

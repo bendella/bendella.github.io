@@ -3,7 +3,7 @@
  * Port de `.claude/skills/detection-plagiat-ia/scripts/texte.py`.
  * Les positions sont des index de mots, pour superposer similitudes, IA et altérations.
  */
-import { bisectLeft } from "./util.js?v=20261205r9";
+import { bisectLeft } from "./util.js?v=20261205r10";
 
 const INVIS_CPS = [
   0x00ad, 0x034f, 0x061c, 0x115f, 0x1160, 0x17b4, 0x17b5, 0x180e,
@@ -40,7 +40,7 @@ function classeRegExp(chars) {
   return chars.replace(/[\\\]\-^]/g, "\\$&");
 }
 
-const TOKEN_SOURCE = `[\\p{L}\\p{N}${classeRegExp(String.fromCodePoint(...INVIS_CPS))}]+`;
+const TOKEN_SOURCE = `[\\p{L}\\p{M}\\p{N}${classeRegExp(String.fromCodePoint(...INVIS_CPS))}]+`;
 
 const STOP_FR = new Set(`a à au aux avec ce ces cet cette ceci cela ça dans de des du elle elles en et être eu il ils je la le les leur leurs lui ma mais me même mes moi mon ne nos notre nous on ou où par pas pour qu que qui sa se ses si son sont sur ta te tes toi ton tu un une vos votre vous y est été sont était étaient sera seront fait faire comme plus moins très tout tous toute toutes aussi ainsi donc car or ni cependant entre sans sous vers chez depuis pendant avant après alors peut peuvent doit doivent cette celui celle ceux celles dont lorsque quand leur afin bien encore déjà`.split(/\s+/));
 
