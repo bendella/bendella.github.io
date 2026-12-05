@@ -1,10 +1,10 @@
-import { analyserDocument, chargerTexte } from "./lib/analyse.js?v=20261205r7";
-import { classerPages, RECHERCHE_URL_DEFAUT } from "./lib/web.js?v=20261205r7";
-import { EXEMPLE_DOCUMENT, EXEMPLE_SOURCE, EXEMPLE_SOURCE_NOM } from "./lib/exemple.js?v=20261205r7";
-import { decoderTexte, ouvrirFichier } from "./lib/extraction.js?v=20261205r7";
-import { genererRapport } from "./lib/rapport.js?v=20261205r7";
-import { appliquerSuggestion, suggerer } from "./lib/reecriture.js?v=20261205r7";
-import { indiceFr, listeSuggestions, niveauIndice, panneauAlt, panneauIa, panneauSim, pctFr, libelleCouleur } from "./lib/vue.js?v=20261205r7";
+import { analyserDocument, chargerTexte } from "./lib/analyse.js?v=20261205r8";
+import { classerPages, RECHERCHE_URL_DEFAUT } from "./lib/web.js?v=20261205r8";
+import { EXEMPLE_DOCUMENT, EXEMPLE_SOURCE, EXEMPLE_SOURCE_NOM } from "./lib/exemple.js?v=20261205r8";
+import { decoderTexte, ouvrirFichier } from "./lib/extraction.js?v=20261205r8";
+import { genererRapport } from "./lib/rapport.js?v=20261205r8";
+import { appliquerSuggestion, suggerer } from "./lib/reecriture.js?v=20261205r8";
+import { indiceFr, listeSuggestions, niveauIndice, panneauAlt, panneauIa, panneauSim, pctFr, libelleCouleur } from "./lib/vue.js?v=20261205r8";
 
 const $ = (sel) => document.querySelector(sel);
 const ONGLET_IDS = ["texte", "ia", "sim", "alt", "reecriture", "rapport"];

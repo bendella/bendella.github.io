@@ -26,8 +26,7 @@ window.SITE = {
   // Adresse en deux morceaux : elle n’apparaît pas en clair dans le code,
   // ce qui gêne les robots qui ramassent les adresses pour le spam.
   email: { nom: "contact", domaine: "detecteuriaplagiat.com" },
-  responsable: "Abdeljalil Bendella",
-  lieu: "Oujda, Maroc",
+  // Pas de nom ni de ville : l’éditeur ne souhaite pas les afficher.
   // Remplacez « en cours » par le numéro quand la déclaration F214 est déposée.
   cndp: "en cours",
   url: "https://detecteuriaplagiat.com",
