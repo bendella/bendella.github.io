@@ -2,6 +2,8 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import handler from "../recherche.js";
 import { extraireTexteHtml, fragmentPresent } from "../lib/extraire.js";
+import { extraireTextePdf } from "../lib/pdf.js";
+import { deflateSync } from "node:zlib";
 import { LIMITES, choisirFournisseur, executerRecherche, liensDuckDuckGo, reinitialiserLimite, validerFragments } from "../lib/moteur.js";
 import { origineAutorisee, urlPublique } from "../lib/urls.js";
 
@@ -88,6 +90,104 @@ test("une page sans la phrase n’est pas marquée retenue, même si le moteur l
   assert.equal(meteo.fragmentTrouve, false);
 });
 
+const FRAGMENT_MAINTENANCE = "La maintenance préventive consiste à intervenir sur un équipement avant que celui-ci ne soit défaillant";
+
+test("la phrase de maintenance reste reconnue malgré accents, traits d’union et espaces", () => {
+  const deforme = "La   maintenance preventive consiste a intervenir\nsur un equipement avant que celui-ci ne soit defaillant.";
+  assert.equal(fragmentPresent(FRAGMENT_MAINTENANCE, deforme), true);
+  assert.equal(fragmentPresent(FRAGMENT_MAINTENANCE, "La maintenance préventive est un concept général sans la suite de la phrase."), false);
+});
+
+test("Tavily fournit le texte : pas de lecture directe si la phrase est déjà là, Extract pour le PDF", async () => {
+  reinitialiserLimite();
+  const appels = [];
+  const fetchImpl = async (url, opts = {}) => {
+    const u = String(url);
+    appels.push(u);
+    if (u.includes("api.tavily.com/search")) {
+      return reponseJson({
+        results: [
+          { url: "https://fr.wikipedia.org/wiki/Maintenance", title: "Maintenance", raw_content: `Article.\n${FRAGMENT_MAINTENANCE}\nSuite.` },
+          { url: "https://fr.mainsim.com/blog/maintenance-preventive-et-curative", title: "Blog", raw_content: "La maintenance préventive réduit les pannes, sans reprendre la phrase cherchée." },
+          { url: "http://dspace.univ-tiaret.dz/bitstream/123456789/11990/8/chapitre.pdf", title: "Mémoire", raw_content: null },
+        ],
+      });
+    }
+    if (u.includes("api.tavily.com/extract")) {
+      const body = JSON.parse(opts.body);
+      assert.equal(body.urls.includes("https://fr.wikipedia.org/wiki/Maintenance"), false);
+      return reponseJson({
+        results: [
+          { url: "http://dspace.univ-tiaret.dz/bitstream/123456789/11990/8/chapitre.pdf", raw_content: `Chapitre 1.\n${FRAGMENT_MAINTENANCE}\n` },
+          { url: "https://fr.mainsim.com/blog/maintenance-preventive-et-curative", raw_content: "Toujours pas la phrase exacte dans l’extrait." },
+        ],
+      });
+    }
+    if (u.includes("mainsim")) return reponse("<article><p>Page du blog sans la phrase exacte du fragment.</p></article>", "text/html");
+    throw new Error(`lecture directe inattendue : ${u}`);
+  };
+  const sortie = await executerRecherche({
+    fragments: [FRAGMENT_MAINTENANCE],
+    env: { TAVILY_API_KEY: "test" },
+    fetchImpl,
+    verifierUrl: async () => true,
+    ip: "test-tavily",
+  });
+  assert.equal(sortie.statut, 200);
+  assert.equal(sortie.corps.fournisseur, "tavily");
+  const pages = sortie.corps.resultats[0].pages;
+  const wiki = pages.find((p) => p.url.includes("wikipedia"));
+  const blog = pages.find((p) => p.url.includes("mainsim"));
+  const pdf = pages.find((p) => p.url.includes("dspace"));
+  assert.equal(wiki.fragmentTrouve, true);
+  assert.equal(wiki.origineTexte, "tavily");
+  assert.equal(wiki.erreur, null);
+  assert.equal(pdf.fragmentTrouve, true);
+  assert.equal(pdf.origineTexte, "tavily-extract");
+  assert.equal(blog.fragmentTrouve, false);
+  assert.equal(appels.some((u) => u.includes("wikipedia")), false);
+  assert.equal(appels.some((u) => u.includes("dspace") && !u.includes("tavily")), false);
+});
+
+test("si Tavily n’a pas la phrase, la lecture directe et le PDF de secours comptent", async () => {
+  reinitialiserLimite();
+  const pdf = pdfAvecPhrase(FRAGMENT_MAINTENANCE);
+  const fetchImpl = async (url, opts = {}) => {
+    const u = String(url);
+    if (u.includes("api.tavily.com/search")) {
+      return reponseJson({ results: [{ url: "https://exemple.org/memoire.pdf", title: "Mémoire", raw_content: "" }] });
+    }
+    if (u.includes("api.tavily.com/extract")) return reponseJson({ results: [] });
+    assert.match(u, /memoire\.pdf/);
+    assert.match(opts.headers["User-Agent"], /Chrome/);
+    return reponseOctets(pdf, "application/pdf");
+  };
+  const sortie = await executerRecherche({
+    fragments: [FRAGMENT_MAINTENANCE],
+    env: { TAVILY_API_KEY: "test" },
+    fetchImpl,
+    verifierUrl: async () => true,
+    ip: "test-pdf",
+  });
+  const page = sortie.corps.resultats[0].pages[0];
+  assert.equal(page.fragmentTrouve, true);
+  assert.equal(page.origineTexte, "pdf");
+  assert.match(page.texte, /défaillant/);
+});
+
+test("un PDF FlateDecode rend le texte des chaînes", () => {
+  const phrase = "Bonjour le texte du memoire";
+  const contenu = Buffer.from(`BT (${phrase}) Tj ET`, "latin1");
+  const comp = deflateSync(contenu);
+  const pdf = Buffer.concat([
+    Buffer.from(`%PDF-1.4\n1 0 obj\n<< /Filter /FlateDecode /Length ${comp.length} >>\nstream\n`, "latin1"),
+    comp,
+    Buffer.from("\nendstream\nendobj\n%%EOF", "latin1"),
+  ]);
+  assert.match(extraireTextePdf(pdf), /Bonjour le texte/);
+  assert.equal(extraireTextePdf(Buffer.from("pas un pdf")), "");
+});
+
 test("le handler refuse une origine étrangère et accepte bendella.github.io", async () => {
   reinitialiserLimite();
   const refuse = fauxRes();
@@ -107,6 +207,41 @@ test("le handler refuse une origine étrangère et accepte bendella.github.io", 
     globalThis.fetch = original;
   }
 });
+
+function pdfAvecPhrase(phrase) {
+  let corps = "";
+  for (const c of phrase) {
+    const code = c.codePointAt(0);
+    if (code < 128 && c !== "(" && c !== ")" && c !== "\\") corps += c;
+    else corps += `\\${code.toString(8).padStart(3, "0")}`;
+  }
+  const flux = `BT (${corps}) Tj ET`;
+  return Buffer.from(`%PDF-1.4\n1 0 obj\n<< /Length ${Buffer.byteLength(flux, "latin1")} >>\nstream\n${flux}\nendstream\nendobj\n%%EOF`, "latin1");
+}
+
+function reponseJson(obj) {
+  return {
+    ok: true,
+    status: 200,
+    headers: { get: () => "application/json" },
+    async json() { return obj; },
+    body: null,
+    async arrayBuffer() { return new TextEncoder().encode(JSON.stringify(obj)).buffer; },
+  };
+}
+
+function reponseOctets(buf, type) {
+  const octets = new Uint8Array(buf);
+  return {
+    ok: true,
+    status: 200,
+    headers: { get: (n) => (n.toLowerCase() === "content-type" ? type : null) },
+    body: null,
+    async arrayBuffer() {
+      return octets.buffer.slice(octets.byteOffset, octets.byteOffset + octets.byteLength);
+    },
+  };
+}
 
 function reponse(corps, type) {
   const octets = new TextEncoder().encode(corps);
