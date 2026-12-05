@@ -86,9 +86,10 @@
       });
       document.querySelectorAll(".js-email-lien").forEach((el) => { el.href = "mailto:" + email; });
     }
-    const cndp = site().cndp || "en cours";
+    const cndp = String(site().cndp || "").trim();
     document.querySelectorAll(".js-cndp").forEach((el) => {
-      el.textContent = "Déclaration CNDP n° : " + cndp;
+      el.hidden = !cndp;
+      el.textContent = cndp ? "Déclaration CNDP n° : " + cndp : "";
     });
     document.querySelectorAll("title[data-suffix]").forEach((el) => {
       document.title = nom + (el.getAttribute("data-suffix") || "");
