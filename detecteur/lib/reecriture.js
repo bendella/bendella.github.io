@@ -3,8 +3,8 @@
  * Règles locales, appliquées une par une. Ce n'est pas un outil pour
  * rendre un texte indétectable : les explications parlent de clarté.
  */
-import { documentDepuisTexte, detecterLangue, normaliserMot } from "./texte.js";
-import { mean, pstdev } from "./util.js";
+import { documentDepuisTexte, detecterLangue, normaliserMot } from "./texte.js?v=20261205r2";
+import { mean, pstdev } from "./util.js?v=20261205r2";
 
 const VERBES = new Map([
   ["redige", ["rédige", "rédigent"]],
