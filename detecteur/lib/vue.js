@@ -110,6 +110,8 @@ export function panneauSim(res) {
   ${table}
   ${comps ? `<h3 class="sous-titre">Côte à côte</h3>${comps}` : ""}
   ${candidats ? `<h3 class="sous-titre">Reformulations à juger</h3><p class="meta">Ces paires partagent l’essentiel des mots porteurs de sens, sans être des copies mot à mot. Elles restent hors du taux tant que vous ne les confirmez pas.</p>${candidats}` : ""}
+  ${(res.pistesNonVerifiees || []).length ? `<h3 class="sous-titre">Pages lues, phrase absente</h3><p class="meta">Ces adresses viennent de la recherche, mais la phrase n’y a pas été retrouvée. Elles ne comptent pas dans le taux.</p><ul class="non-verifiees">${res.pistesNonVerifiees.map((p) => `<li>${p.url ? `<a href="${escapeHtml(urlHttp(p.url) || "#")}" target="_blank" rel="noopener noreferrer">${escapeHtml(p.titre || p.url)}</a>` : "page illisible"} <span class="meta">${escapeHtml(p.raison || "")}</span></li>`).join("")}</ul>` : ""}
+  ${res.avertissementWeb ? `<p class="avert">${escapeHtml(res.avertissementWeb)}</p>` : ""}
   <h3 class="sous-titre">Pistes à vérifier sur le web</h3>
   <div class="avert"><strong>Pistes, pas une preuve.</strong> ${escapeHtml(AVERTISSEMENT_PISTES)}</div>
   ${pistes ? `<ol class="pistes">${pistes}</ol>` : `<p class="vide">Pas de fragment assez distinctif dans ce texte.</p>`}`;
