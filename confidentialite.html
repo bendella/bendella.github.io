@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <script src="assets/theme-init.js?v=20261205r7"></script>
   <title data-suffix=" — Confidentialité">Alinéa — Confidentialité</title>
-  <meta name="description" content="Ce que Alinéa garde dans le navigateur, ce qui part si vous lancez une recherche web ou une réécriture, et comment les cookies publicitaires sont refusés par défaut.">
+  <meta name="description" content="Qui est responsable du site, quels cookies publicitaires non personnalisés peuvent être déposés, et comment exercer vos droits auprès de la CNDP.">
   <meta name="google-adsense-account" content="ca-pub-7755631380768066">
   <meta name="robots" content="index,follow">
   <link rel="canonical" href="https://detecteuriaplagiat.com/confidentialite.html">
@@ -46,47 +46,41 @@
   </header>
   <main id="contenu" class="cadre prose" tabindex="-1">
     <p class="surtitre">Politique de confidentialité</p>
-    <h1>Ce qui reste ici, ce qui peut partir</h1>
-    <p class="chapo">Dernière mise à jour&nbsp;: 5 décembre 2026. Cette page décrit le fonctionnement du site, pas une promesse au-delà de ce que le code fait.</p>
+    <h1>Vos données sur ce site</h1>
+    <p class="chapo">Dernière mise à jour&nbsp;: 5 décembre 2026. Texte simple, pour la déclaration simplifiée F214 de la CNDP.</p>
+    <p class="js-cndp">Déclaration CNDP n° : en cours</p>
 
-    <h2>Qui publie</h2>
-    <p>Le site <a href="https://detecteuriaplagiat.com/">detecteuriaplagiat.com</a> est édité par son auteur, joignable à <a class="js-email" href="contact.html">écrire par e-mail</a>. Il n’y a pas de compte utilisateur, pas d’espace personnel, pas de base des textes analysés.</p>
+    <h2>Qui est responsable</h2>
+    <p>Le responsable du traitement est Abdeljalil Bendella, personne physique, à Oujda, Maroc. Pour exercer un droit ou poser une question&nbsp;: <a class="js-email" href="mailto:contact@detecteuriaplagiat.com">contact@detecteuriaplagiat.com</a>.</p>
 
-    <h2>L’analyse reste dans le navigateur</h2>
-    <p>Déposer un fichier, coller un texte, calculer les indices d’écriture automatique, les similitudes avec vos sources, les textes altérés et les suggestions de clarté&nbsp;: tout cela s’exécute dans la page, sur votre appareil. Le document n’est pas envoyé à un serveur de l’outil pour être analysé. Le rapport HTML est fabriqué dans la page et téléchargé chez vous.</p>
-    <p>Les fichiers PDF sont lus avec PDF.js, une bibliothèque embarquée dans la page. Elle ne contacte pas Mozilla au moment de la lecture.</p>
-
-    <h2>Recherche web, si vous la lancez</h2>
-    <p>La case et le bouton «&nbsp;recherche web&nbsp;» sont facultatifs. Quand vous les utilisez, la page envoie au service dont vous avez saisi l’adresse — par défaut <a href="https://bendella-github-io.vercel.app/api/recherche">https://bendella-github-io.vercel.app/api/recherche</a> — jusqu’à quatre fragments distinctifs d’environ dix à quatorze mots, un par requête, en JSON. Le document complet n’est pas téléversé.</p>
-    <p>Ce service, hébergé chez Vercel, peut transmettre chaque fragment à un moteur configuré sur le serveur (Tavily, Serper, Brave, ou à défaut DuckDuckGo) pour trouver des pages, puis en lire le texte afin de vérifier que la phrase y figure. L’adresse IP peut servir à limiter le nombre de requêtes. Une page sans la phrase ne compte pas dans le taux de similitudes.</p>
-    <p>Si le service ne répond pas, l’analyse locale ne change pas.</p>
-
-    <h2>Réécriture par un modèle, si vous la demandez</h2>
-    <p>Les suggestions de style automatiques (formules, rythme, clichés) restent locales. L’appel à un modèle de langage est un autre geste&nbsp;: vous choisissez le service, le modèle et la clé. Le brouillon et la consigne ne partent que lorsque vous cliquez sur «&nbsp;Proposer une réécriture&nbsp;», et ils vont à l’adresse que vous avez écrite, pas à un relais caché.</p>
-    <p>La clé n’est mémorisée sur l’appareil que si vous cochez la case prévue. Sur un ordinateur partagé, effacez-la avant de partir. Une consigne qui demande de rendre le texte indétectable ou de contourner un détecteur n’est pas envoyée.</p>
-
-    <h2>Publicité, cookies, AdSense</h2>
-    <p>Le site peut afficher des annonces Google AdSense, éditeur <code>ca-pub-7755631380768066</code>. Le script <code>adsbygoogle.js</code> n’est ajouté à la page qu’après le bouton «&nbsp;Accepter&nbsp;» du bandeau. «&nbsp;Refuser&nbsp;» ne charge pas ce script et ne dépose pas de cookie publicitaire. À la place, un encart maison s’affiche&nbsp;: c’est un lien choisi par l’éditeur, sans mesure d’audience tierce.</p>
-    <p>Après acceptation, Google peut déposer des cookies pour diffuser, mesurer ou personnaliser des annonces, y compris des annonces automatiques. La liste et le rôle de ces cookies sont décrits par Google&nbsp;: <a href="https://policies.google.com/technologies/ads">technologies publicitaires</a> et <a href="https://policies.google.com/privacy">règles de confidentialité</a>. Google est responsable de ce traitement. Vous pouvez retirer l’accord avec le lien «&nbsp;Cookies&nbsp;» du pied de page&nbsp;: la page se recharge et le script n’est plus injecté.</p>
-    <p>Tant qu’aucune unité publicitaire n’est configurée, ou qu’une annonce ne se remplit pas (compte non actif, site non approuvé, bloqueur), l’encart maison reste visible. Il ne dépose pas de cookie.</p>
-    <p>Le choix est enregistré dans le stockage local du navigateur, clé <code>alinea.cookies</code>, valeur <code>accepte</code> ou <code>refuse</code>. Ce n’est pas un cookie envoyé au serveur du site.</p>
-
-    <h2>Autres données gardées sur l’appareil</h2>
+    <h2>À quoi servent les données</h2>
     <ul>
-      <li><code>detecteur.theme</code> — thème clair ou sombre&nbsp;;</li>
-      <li><code>detecteur.recherche</code> — adresse du service de recherche et case «&nbsp;lancer après l’analyse&nbsp;»&nbsp;;</li>
-      <li><code>detecteur.llm.v1</code> — fournisseur, modèle et clé, seulement si vous avez demandé à les mémoriser.</li>
+      <li>Afficher des annonces Google AdSense non personnalisées, seulement si vous cliquez sur «&nbsp;Accepter&nbsp;».</li>
+      <li>Mémoriser ce choix (accepter ou refuser), au plus six mois, pour ne pas reposer la question à chaque page.</li>
     </ul>
-    <p>Ces entrées ne quittent pas le navigateur, sauf la clé et le brouillon au moment d’un appel que vous lancez. Les effacer se fait dans les données du site, dans les réglages du navigateur, ou avec le bouton «&nbsp;Effacer la clé&nbsp;» pour la clé du modèle.</p>
+    <p>Il n’y a pas de compte, pas de lettre d’information, pas de revente de fichier.</p>
 
-    <h2>Hébergement et journaux</h2>
-    <p>Les pages sont servies par GitHub Pages (GitHub, Inc.). GitHub peut traiter des journaux techniques de connexion, décrits dans <a href="https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement">sa politique de confidentialité</a>. Le service de recherche optionnel est hébergé par Vercel Inc. Le site lui-même ne tient pas de compte des textes ni de tableau de visites.</p>
+    <h2>Les textes restent sur votre appareil</h2>
+    <p>Le texte collé et les fichiers déposés sont lus dans votre navigateur. Nous ne les envoyons pas et nous ne les stockons pas.</p>
+    <p>Exception, si vous la lancez vous-même&nbsp;: la recherche web envoie de courts fragments à une fonction hébergée chez Vercel. Cette fonction interroge l’API de recherche Tavily, puis oublie ces fragments. Elle ne constitue pas de base de textes.</p>
 
-    <h2>Durée</h2>
-    <p>Rien n’est conservé côté outil au-delà de la requête de recherche, traitée le temps de répondre. Sur votre appareil, les clés du stockage local restent jusqu’à ce que vous les effaciez. Les cookies Google suivent les durées indiquées par Google, et seulement après accord.</p>
+    <h2>Qui reçoit quoi</h2>
+    <ul>
+      <li>Google, pour les annonces AdSense, après votre accord.</li>
+      <li>Vercel, qui exécute la recherche web si vous la demandez.</li>
+      <li>Tavily, qui reçoit alors les courts fragments à chercher.</li>
+    </ul>
+    <p>Sans accord, le script Google n’est pas chargé. L’encart «&nbsp;Publicité&nbsp;» qui reste est le nôtre&nbsp;: il ne dépose pas de cookie.</p>
+
+    <h2>Transferts hors du Maroc</h2>
+    <p>Google, Vercel et Tavily ont des serveurs hors du Maroc, notamment aux États-Unis. Les annonces n’y sont demandées qu’après votre accord. Les fragments de recherche n’y partent que si vous lancez cette recherche.</p>
+
+    <h2>Combien de temps</h2>
+    <p>Le choix sur les cookies est gardé six mois au plus, dans ce navigateur. Passé ce délai, la question est reposée. Les cookies que Google peut déposer après un accord suivent les durées décrites par Google (<a href="https://policies.google.com/technologies/ads">technologies publicitaires</a>). Les fragments envoyés à la recherche ne sont pas conservés par nous.</p>
 
     <h2>Vos droits</h2>
-    <p>Vous pouvez accéder aux données présentes sur votre appareil et les effacer vous-même. Pour une question sur ce site, écrivez à <a class="js-email" href="contact.html">écrire par e-mail</a>. Pour les cookies publicitaires, les droits s’exercent aussi auprès de Google. Vous pouvez saisir la <a href="https://www.cndp.ma/">CNDP</a> (Commission nationale de contrôle de la protection des données à caractère personnel), l’autorité marocaine chargée de la loi 09-08. Si vous résidez en France, vous pouvez aussi saisir la <a href="https://www.cnil.fr/">CNIL</a>&nbsp;; ailleurs dans l’Union européenne, l’autorité de protection des données de votre pays.</p>
+    <p>La loi 09-08 vous donne un droit d’accès, de rectification et d’opposition (articles 7 à 9). Écrivez à <a class="js-email" href="mailto:contact@detecteuriaplagiat.com">contact@detecteuriaplagiat.com</a>. Vous pouvez aussi changer d’avis tout de suite avec «&nbsp;Gérer les cookies&nbsp;» en bas de page.</p>
+    <p>Vous pouvez introduire une réclamation auprès de la CNDP, Commission nationale de contrôle de la protection des données à caractère personnel&nbsp;: <a href="https://www.cndp.ma/">www.cndp.ma</a>.</p>
   </main>
   <footer class="pied">
     <div class="cadre">
@@ -105,8 +99,8 @@
           <a href="contact.html">Contact</a>
         </nav>
         <div>
-          <p><a class="js-email" href="contact.html">écrire par e-mail</a></p>
-          <button type="button" class="lien-bouton" data-cookies-ouvrir>Cookies</button>
+          <p><a class="js-email" href="mailto:contact@detecteuriaplagiat.com">contact@detecteuriaplagiat.com</a></p>
+          <button type="button" class="lien-bouton" data-cookies-ouvrir>Gérer les cookies</button>
         </div>
       </div>
       <p class="pied-fin">© <span class="js-marque">Alinéa</span> · Hébergé par GitHub Pages</p>
