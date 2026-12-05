@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Détecteur — similitudes, indices d’IA, réécriture</title>
+  <meta name="description" content="Trois outils dans le navigateur : détection d’écriture automatique, similitudes avec vos sources, réécriture plus naturelle. Le texte ne quitte pas la page.">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect fill='%230c5c56' width='32' height='32' rx='6'/%3E%3Cpath fill='%23f4efe6' d='M8 9h16v2H8zm0 6h12v2H8zm0 6h16v2H8z'/%3E%3C/svg%3E">
+</head>
+<body>
+  <a class="skip" href="#contenu">Aller au contenu</a>
+  <header class="bandeau">
+    <div>
+      <a class="marque" href="../">bendella.github.io</a>
+      <h1>Détecteur</h1>
+      <p class="chapo">Trois outils sur un texte collé ou un fichier&nbsp;: indices d’écriture automatique, similitudes avec vos sources, et réécriture plus naturelle. Le calcul reste dans cette page.</p>
+    </div>
+    <button type="button" class="secondaire" id="theme">Thème sombre</button>
+  </header>
+  <div class="enveloppe">
+    <div id="statut" class="statut" role="status" aria-live="polite"></div>
+    <div id="scores" class="scores" hidden></div>
+    <div class="onglets" role="tablist" aria-label="Outils">
+      <button type="button" role="tab" id="tab-texte" aria-controls="pan-texte" aria-selected="true" tabindex="0">Texte</button>
+      <button type="button" role="tab" id="tab-ia" aria-controls="pan-ia" aria-selected="false" tabindex="-1">Détection IA</button>
+      <button type="button" role="tab" id="tab-sim" aria-controls="pan-sim" aria-selected="false" tabindex="-1">Similitudes</button>
+      <button type="button" role="tab" id="tab-alt" aria-controls="pan-alt" aria-selected="false" tabindex="-1">Textes altérés</button>
+      <button type="button" role="tab" id="tab-reecriture" aria-controls="pan-reecriture" aria-selected="false" tabindex="-1">Réécriture naturelle</button>
+      <button type="button" role="tab" id="tab-rapport" aria-controls="pan-rapport" aria-selected="false" tabindex="-1">Rapport</button>
+    </div>
+    <main id="contenu">
+      <section class="panneau" role="tabpanel" id="pan-texte" aria-labelledby="tab-texte">
+        <p>Déposez un <strong>.txt</strong>, un <strong>.docx</strong> ou un <strong>.pdf</strong> contenant du texte (pas un scan). Vous pouvez aussi coller le passage. Comparez-le à une ou plusieurs sources&nbsp;: un cours, une page, une autre copie.</p>
+        <div class="rangee">
+          <label for="texte">Texte à analyser</label>
+          <span id="compteur" class="meta">0 mot</span>
+        </div>
+        <textarea id="texte" spellcheck="true" placeholder="Collez le texte ici."></textarea>
+        <label class="depot" id="depot" for="fichier">Déposer un fichier ici, ou <span class="lien">parcourir</span> (.txt, .docx, .pdf)</label>
+        <input id="fichier" type="file" accept=".txt,.md,.html,.htm,.docx,.pdf,text/plain,application/pdf">
+        <p id="fichier-info" class="meta"></p>
+        <div class="actions">
+          <button type="button" id="analyser">Analyser</button>
+          <button type="button" class="secondaire" id="exemple">Charger l’exemple</button>
+          <button type="button" class="secondaire" id="effacer">Effacer</button>
+        </div>
+        <h2>Sources de comparaison</h2>
+        <p class="meta">Chaque source est un texte de référence. Sans source, le taux de similitudes reste à zéro&nbsp;; les pistes Google, l’indice d’IA et les altérations fonctionnent quand même.</p>
+        <div id="sources"></div>
+        <button type="button" class="secondaire" id="ajouter-source">Ajouter une source</button>
+      </section>
+
+      <section class="panneau" role="tabpanel" id="pan-ia" aria-labelledby="tab-ia" hidden></section>
+      <section class="panneau" role="tabpanel" id="pan-sim" aria-labelledby="tab-sim" hidden></section>
+      <section class="panneau" role="tabpanel" id="pan-alt" aria-labelledby="tab-alt" hidden></section>
+
+      <section class="panneau" role="tabpanel" id="pan-reecriture" aria-labelledby="tab-reecriture" hidden>
+        <h2>Réécriture naturelle</h2>
+        <p>Pour rendre le texte plus clair et plus concret&nbsp;: formules passe-partout, connecteurs répétés, phrases trop régulières, clichés, tournures administratives. Chaque proposition s’applique une par une. Ce n’est pas un moyen de rendre un texte indétectable, ni de contourner un logiciel de vérification.</p>
+        <p class="avert">Si vous reprenez les mots ou les idées de quelqu’un d’autre, citez la source. Une phrase plus naturelle ne remplace pas une référence.</p>
+        <label for="brouillon">Brouillon</label>
+        <textarea id="brouillon" spellcheck="true"></textarea>
+        <div class="actions">
+          <button type="button" class="secondaire" id="recharger-brouillon">Reprendre le texte analysé</button>
+          <button type="button" class="secondaire" id="actualiser-suggestions">Actualiser les suggestions</button>
+        </div>
+        <div id="suggestions"></div>
+        <details>
+          <summary>Réécrire avec un modèle de langage (facultatif)</summary>
+          <p>La clé reste dans ce navigateur. Le texte n’est envoyé qu’au service dont vous indiquez l’adresse, et seulement quand vous lancez la réécriture. Beaucoup de fournisseurs bloquent l’appel direct depuis une page&nbsp;: un service qui autorise le navigateur (par exemple OpenRouter) ou un relais à vous fonctionnent. Les autres échouent sans que la clé quitte cette page vers un autre destinataire que l’adresse saisie.</p>
+          <label for="llm-fournisseur">Service</label>
+          <select id="llm-fournisseur">
+            <option value="openrouter">OpenRouter (appels souvent acceptés depuis le navigateur)</option>
+            <option value="openai">OpenAI</option>
+            <option value="mistral">Mistral</option>
+            <option value="groq">Groq</option>
+            <option value="autre">Adresse compatible (OpenAI)</option>
+          </select>
+          <label for="llm-base">Adresse de l’API</label>
+          <input id="llm-base" type="url" inputmode="url" autocomplete="off" spellcheck="false" value="https://openrouter.ai/api/v1">
+          <label for="llm-modele">Modèle</label>
+          <input id="llm-modele" type="text" autocomplete="off" value="openai/gpt-4o-mini">
+          <label for="llm-cle">Clé API</label>
+          <input id="llm-cle" type="password" autocomplete="off" spellcheck="false">
+          <label for="llm-memo"><input id="llm-memo" type="checkbox"> Mémoriser la clé sur cet appareil (localStorage). Effacez-la sur un ordinateur partagé.</label>
+          <label for="llm-consigne">Consigne de style (facultatif)</label>
+          <textarea id="llm-consigne" style="min-height:80px" placeholder="Par exemple : plus court, plus concret, garder le vouvoiement."></textarea>
+          <div class="actions">
+            <button type="button" id="llm-lancer">Proposer une réécriture</button>
+            <button type="button" class="secondaire" id="llm-oublier">Effacer la clé</button>
+          </div>
+          <p id="llm-etat" class="meta" role="status"></p>
+          <div id="llm-apercu"></div>
+        </details>
+      </section>
+
+      <section class="panneau" role="tabpanel" id="pan-rapport" aria-labelledby="tab-rapport" hidden>
+        <h2>Rapport</h2>
+        <p>Fichier HTML autonome, à ouvrir plus tard ou à imprimer en PDF depuis le navigateur. Il reprend les scores, le texte annoté, les comparaisons, les altérations et les suggestions de réécriture encore proposées.</p>
+        <div class="actions">
+          <button type="button" id="telecharger">Télécharger le rapport HTML</button>
+          <button type="button" class="secondaire" id="imprimer">Imprimer ou enregistrer en PDF</button>
+        </div>
+        <div id="rapport-corps"></div>
+      </section>
+    </main>
+  </div>
+  <footer class="pied">
+    <p>Méthode inspirée de ce que Compilatio publie sur Magister+ (seuils de similitudes, passages localisés, guillemets retirés du taux, textes altérés). Ce n’est pas Compilatio&nbsp;: pas de base documentaire, pas de modèle d’IA entraîné, pas de recherche web automatique. Les reformulations profondes et les traductions n’apparaissent que si vous fournissez la source, ou sa traduction. Un PDF scanné ne contient pas de texte lisible ici. Le texte en police blanche ne se voit que dans le .docx d’origine.</p>
+    <p>Lecture des PDF&nbsp;: PDF.js, Mozilla, licence Apache 2.0.</p>
+  </footer>
+  <noscript><p class="enveloppe">Cette page a besoin de JavaScript. L’analyse s’exécute dans votre navigateur&nbsp;; il n’y a pas de version sans script.</p></noscript>
+  <iframe id="impression" title="Aperçu d’impression"></iframe>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
