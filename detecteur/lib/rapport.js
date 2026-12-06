@@ -3,10 +3,10 @@
  * Similitudes en surlignage, IA en soulignement, texte altéré en vague,
  * citations en brun — comme la lecture du rapport Compilatio, sans en être un.
  */
-import { lienGoogle } from "./analyse.js?v=20261205r11";
-import { CATEGORIES } from "./reecriture.js?v=20261205r11";
-import { escapeHtml, urlHttp } from "./util.js?v=20261205r11";
-import { LANGUE, nb, t, tn } from "./i18n.js?v=20261205r11";
+import { lienGoogle } from "./analyse.js?v=20261206r12";
+import { CATEGORIES } from "./reecriture.js?v=20261206r12";
+import { escapeHtml, urlHttp } from "./util.js?v=20261206r12";
+import { LANGUE, nb, t, tn } from "./i18n.js?v=20261206r12";
 
 export const AVERTISSEMENT_IA =
   "Indicateur non calibré, pas une preuve. Ce pourcentage repose sur des indices de style (longueur des phrases, formules passe-partout, connecteurs en tête de phrase). Ce n’est pas le modèle entraîné de Compilatio : un texte généré sobrement peut ne rien déclencher, et un texte humain très normé peut être signalé à tort.";
@@ -144,7 +144,7 @@ const CSS_RAPPORT = `
 header{padding:20px 16px;border-bottom:1px solid var(--bord);background:var(--carte)}
 header h1{margin:0;font-family:Georgia,Palatino,serif;font-size:1.45rem}
 header p{margin:6px 0 0;color:var(--doux)}
-nav{display:flex;gap:8px;flex-wrap:wrap;padding:8px 16px;background:var(--carte);border-bottom:1px solid var(--bord);position:sticky;top:0}
+nav{display:flex;gap:8px;flex-wrap:wrap;padding:8px 16px;background:var(--carte);border-bottom:1px solid var(--bord)}
 nav a{color:var(--texte);text-decoration:none;padding:6px 8px}
 main{max-width:980px;margin:0 auto;padding:16px}
 section{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px;margin-bottom:16px}
@@ -222,5 +222,6 @@ export function genererRapport(res, { suggestions = [] } = {}) {
   return `<!doctype html><html lang="${LANGUE}"${dir}><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${t("Rapport")} — ${escapeHtml(res.document)}</title><style>${CSS_RAPPORT}</style></head><body>
 <header><h1>${t("Rapport")} — ${escapeHtml(res.document)}</h1><p>${t("Similitudes, indices d’écriture automatique et textes altérés")} · ${escapeHtml(res.date)}. ${t("Analyse locale, dans le navigateur.")}</p></header>
 <nav><a href="#synthese">${t("Synthèse")}</a><a href="#texte">${t("Texte")}</a><a href="#sources">${t("Sources")}</a><a href="#comparaisons">${t("Comparaisons")}</a><a href="#ia">${t("IA")}</a><a href="#alterations">${t("Altérations")}</a><a href="#pistes">${t("Pistes")}</a></nav>
-<main>${synthese}${points}${sources}${comparaisons}${ia}${alteration}${web}${sugg}</main></body></html>`;
+<main>${synthese}${points}${sources}${comparaisons}${ia}${alteration}${web}${sugg}</main>
+<script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;var c=document.getElementById(a.getAttribute("href").slice(1));if(c){e.preventDefault();c.scrollIntoView({behavior:"smooth",block:"start"});}});</script></body></html>`;
 }
