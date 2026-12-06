@@ -4,9 +4,11 @@ Site statique publié par GitHub Pages, au domaine [detecteuriaplagiat.com](http
 
 ## GitHub Pages
 
-Le dépôt s’appelle `bendella.github.io` : c’est un site utilisateur. Le fichier `CNAME` publie le domaine `detecteuriaplagiat.com` (apex en A vers les adresses GitHub Pages, `www` en CNAME vers `bendella.github.io`). L’adresse `https://bendella.github.io/` reste celle du dépôt. La source déjà en place est la branche par défaut `claude/compilatio-plagiarism-detection-dzrup3`, dossier `/` (déploiement « depuis une branche », pas une action). Un fichier `.nojekyll` évite que Jekyll ne filtre des fichiers.
+Le dépôt s’appelle `bendella.github.io` : c’est un site utilisateur. Le fichier `CNAME` publie le domaine `detecteuriaplagiat.com` (apex en A vers les adresses GitHub Pages, `www` en CNAME vers `bendella.github.io`). L’adresse `https://bendella.github.io/` reste celle du dépôt. La source déjà en place est la branche par défaut `claude/compilatio-plagiarism-detection-dzrup3`, dossier `/` (déploiement « depuis une branche », pas une action).
 
-Aucun build n’est nécessaire. Après un push sur cette branche, Pages republie le site tel quel.
+Jekyll ne sert qu’à ne pas publier les fichiers de travail, listés dans `_config.yml` (`outils/`, `traductions/`, `api/`, `detecteur/test/`, `README.md`, `package.json`, `vercel.json`, `.claude/`). Les pages HTML n’ont pas d’en-tête Jekyll et sont copiées telles quelles. Il ne faut pas ajouter de fichier `.nojekyll` : il désactiverait cette exclusion et rendrait ces fichiers accessibles.
+
+Aucun build local n’est nécessaire pour les pages. Après un push sur cette branche, Pages republie le site.
 
 ## Langues
 

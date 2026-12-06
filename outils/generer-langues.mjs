@@ -8,8 +8,10 @@
  * ce script. Une phrase française sans traduction arrête le script et la liste
  * s'affiche : rien n'est publié à moitié traduit.
  */
+import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
+import { fileURLToPath } from "node:url";
 import { normaliser, parcourir } from "./html-textes.mjs";
 import { clesJs } from "./cles-js.mjs";
 import { LANGUES, PAGES, SITE_URL } from "./pages.mjs";
@@ -38,7 +40,7 @@ function ecrire(chemin, contenu) {
 /** Textes laissés tels quels : noms propres, adresses, extensions de fichier. */
 function aGarder(cle) {
   return /^(<!doctype|https?:\/\/|www\.|[\w.-]+@[\w.-]+$|ca-pub-|assets\/|\.[a-z]+$|ads\.txt$|\(\.txt, \.docx, \.pdf\)$)/i.test(cle)
-    || ["Alinéa", "Abdeljalil Bendella", "OpenAI", "Mistral", "Groq", "CNIL", "CNDP", "Langue"].includes(cle)
+    || ["Alinéa", "OpenAI", "Mistral", "Groq", "CNIL", "CNDP", "Langue"].includes(cle)
     || LANGUES.some((l) => l.nom === cle);
 }
 
@@ -139,11 +141,40 @@ function fichierJs(langue, dicoJs) {
   return `/* Généré par outils/generer-langues.mjs depuis traductions/${langue.code}.json : ne pas modifier à la main. */\nwindow.TRADUCTIONS = ${JSON.stringify(dicoJs, null, 1)};\n`;
 }
 
+const RACINE_CHEMIN = fileURLToPath(RACINE);
+
+function dateDuJour() {
+  return new Date().toISOString().slice(0, 10);
+}
+
+/** Dernier jour où ce fichier a changé. Un fichier modifié et pas encore commité compte pour aujourd’hui. */
+function dateFichier(chemin) {
+  try {
+    const sale = execFileSync("git", ["status", "--porcelain", "--", chemin], { cwd: RACINE_CHEMIN, encoding: "utf8" }).trim();
+    if (sale) return dateDuJour();
+    const date = execFileSync("git", ["log", "-1", "--format=%cs", "--", chemin], { cwd: RACINE_CHEMIN, encoding: "utf8" }).trim();
+    if (/^\d{4}-\d{2}-\d{2}$/.test(date)) return date;
+  } catch {
+    /* dépôt absent : on date du jour */
+  }
+  return dateDuJour();
+}
+
+function plusRecente(a, b) {
+  return a > b ? a : b;
+}
+
+function lastmod(page, code) {
+  const source = dateFichier(page);
+  if (code === "fr") return source;
+  return plusRecente(source, dateFichier(`traductions/${code}.json`));
+}
+
 function plan() {
   const lignes = [];
   for (const page of PAGES) {
     for (const l of LANGUES) {
-      lignes.push(`  <url>\n    <loc>${SITE_URL}${urlLangue(l.code, page)}</loc>\n    <lastmod>2026-12-05</lastmod>`);
+      lignes.push(`  <url>\n    <loc>${SITE_URL}${urlLangue(l.code, page)}</loc>\n    <lastmod>${lastmod(page, l.code)}</lastmod>`);
       for (const autre of LANGUES) {
         lignes.push(`    <xhtml:link rel="alternate" hreflang="${autre.hreflang}" href="${SITE_URL}${urlLangue(autre.code, page)}"/>`);
       }

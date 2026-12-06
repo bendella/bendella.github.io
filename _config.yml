@@ -1,0 +1,21 @@
+# GitHub Pages construit le site avec Jekyll uniquement pour ne pas publier
+# les fichiers de travail. Les pages HTML n'ont pas d'en-tête Jekyll : elles
+# sont copiées telles quelles. Ne pas remettre un fichier .nojekyll, sinon
+# cette liste d'exclusion est ignorée et tout le dépôt redevient public.
+exclude:
+  - README.md
+  - package.json
+  - package-lock.json
+  - vercel.json
+  - outils
+  - traductions
+  - api
+  - detecteur/test
+  - .claude
+include:
+  - CNAME
+  - ads.txt
+  - robots.txt
+  - sitemap.xml
+  - favicon.ico
+  - 404.html
