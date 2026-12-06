@@ -211,26 +211,40 @@ function estPdf(octets, type, url) {
   return octets.length >= 5 && Buffer.from(octets.subarray(0, 5)).toString("latin1") === "%PDF-";
 }
 
+const MAX_REDIRECTIONS = 5;
+
 async function lirePage(lien, fetchImpl, verifier, signal) {
   const page = { url: lien.url, titre: lien.titre || "", texte: "", fragmentTrouve: false, erreur: null, origineTexte: "" };
   try {
-    if (!(await verifier(lien.url))) {
-      page.erreur = "adresse refusée";
-      return page;
-    }
-    const res = await fetchImpl(lien.url, {
-      redirect: "follow",
-      signal,
-      headers: {
-        "User-Agent": UA_PAGE,
-        Accept: "text/html,application/xhtml+xml,application/pdf;q=0.9,*/*;q=0.8",
-        "Accept-Language": "fr,en;q=0.8",
-      },
-    });
-    const finale = res.url || lien.url;
-    if (finale !== lien.url && !(await verifier(finale))) {
-      page.erreur = "adresse refusée";
-      return page;
+    // Chaque redirection est vérifiée avant d'être suivie : aucune requête ne part vers une adresse interne.
+    let finale = lien.url;
+    let res;
+    for (let saut = 0; ; saut++) {
+      if (!(await verifier(finale))) {
+        page.erreur = "adresse refusée";
+        return page;
+      }
+      res = await fetchImpl(finale, {
+        redirect: "manual",
+        signal,
+        headers: {
+          "User-Agent": UA_PAGE,
+          Accept: "text/html,application/xhtml+xml,application/pdf;q=0.9,*/*;q=0.8",
+          "Accept-Language": "fr,en;q=0.8",
+        },
+      });
+      const cible = res.status >= 300 && res.status < 400 ? res.headers.get("location") : null;
+      if (!cible) break;
+      if (saut >= MAX_REDIRECTIONS) {
+        page.erreur = "trop de redirections";
+        return page;
+      }
+      try {
+        finale = new URL(cible, finale).href;
+      } catch {
+        page.erreur = "redirection illisible";
+        return page;
+      }
     }
     if (!res.ok) {
       page.erreur = `page ${res.status}`;

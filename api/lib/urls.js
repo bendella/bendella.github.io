@@ -13,7 +13,19 @@ function ipv4Prive(host) {
 
 function ipv6Prive(host) {
   const h = host.toLowerCase();
-  return h === "::1" || h === "::" || h.startsWith("fc") || h.startsWith("fd") || h.startsWith("fe80");
+  // Adresse IPv4 écrite en IPv6 (::ffff:127.0.0.1 ou ::ffff:7f00:1) : on juge l'IPv4 qu'elle cache.
+  const mappee = /^(?:0*:)*:?ffff:(.+)$/.exec(h) || /^::(\d+\.\d+\.\d+\.\d+)$/.exec(h);
+  if (mappee) {
+    const reste = mappee[1];
+    if (isIP(reste) === 4) return ipv4Prive(reste);
+    const m = /^([0-9a-f]{1,4}):([0-9a-f]{1,4})$/.exec(reste);
+    if (m) {
+      const a = parseInt(m[1], 16), b = parseInt(m[2], 16);
+      return ipv4Prive(`${a >> 8}.${a & 255}.${b >> 8}.${b & 255}`);
+    }
+    return true;
+  }
+  return h === "::1" || h === "::" || h.startsWith("fc") || h.startsWith("fd") || /^fe[89ab]/.test(h) || h.startsWith("ff");
 }
 
 /** Adresse http(s) publique, sans identifiants ni cible locale. */
@@ -41,11 +53,11 @@ export async function urlPubliqueResolue(valeur) {
   if (isIP(host)) return true;
   try {
     const adresses = await lookup(host, { all: true });
-    if (!adresses.length) return true;
+    if (!adresses.length) return false;
     return adresses.every((a) => urlPublique(`http://${a.address}/`));
   } catch {
-    // Un DNS indisponible ne doit pas empêcher la lecture : fetch refera la résolution.
-    return true;
+    // Sans réponse du DNS, on ne sait pas où mène l'adresse : on refuse.
+    return false;
   }
 }
 
