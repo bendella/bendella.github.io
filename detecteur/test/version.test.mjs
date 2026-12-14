@@ -64,6 +64,7 @@ test("scripts et modules du site partagent une seule version de cache", () => {
     "confidentialite.html",
     "contact.html",
     "mentions-legales.html",
+    "a-propos.html",
     "detecteur/index.html",
     "guides/index.html",
     "guides/detecteur-ia-gratuit.html",
