@@ -3,6 +3,9 @@ export const PAGES = ["index.html", "detecteur/index.html", "confidentialite.htm
   "guides/index.html", "guides/detecteur-ia-gratuit.html", "guides/verifier-texte-chatgpt.html", "guides/rapport-de-similitude.html",
   "guides/caracteres-caches.html", "guides/citer-ses-sources.html", "guides/ameliorer-le-style.html"];
 
+/** Pages en français seulement, ajoutées au sitemap sans versions traduites. */
+export const PAGES_FR_SEULEMENT = ["a-propos.html"];
+
 export const SITE_URL = "https://detecteuriaplagiat.com";
 
 export const LANGUES = [

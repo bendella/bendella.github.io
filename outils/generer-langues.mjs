@@ -14,7 +14,7 @@ import { dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { normaliser, parcourir } from "./html-textes.mjs";
 import { clesJs } from "./cles-js.mjs";
-import { LANGUES, PAGES, SITE_URL } from "./pages.mjs";
+import { LANGUES, PAGES, PAGES_FR_SEULEMENT, SITE_URL } from "./pages.mjs";
 
 const RACINE = new URL("../", import.meta.url);
 const verifier = process.argv.includes("--verifier");
@@ -180,6 +180,10 @@ function plan() {
       }
       lignes.push(`    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE_URL}${urlLangue("fr", page)}"/>\n  </url>`);
     }
+  }
+  // Pages publiées en français seulement (pas de version traduite).
+  for (const page of PAGES_FR_SEULEMENT) {
+    lignes.push(`  <url>\n    <loc>${SITE_URL}${cheminPublic(page)}</loc>\n    <lastmod>${dateFichier(page)}</lastmod>\n  </url>`);
   }
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${lignes.join("\n")}\n</urlset>\n`;
 }
