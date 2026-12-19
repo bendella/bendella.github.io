@@ -79,6 +79,6 @@ Ou `npm test`.
 Les pages (accueil, outil, confidentialité, mentions légales, contact) sont du HTML statique. Le nom affiché, l’encart maison et les annonces se règlent dans `assets/config.js`.
 
 - Identifiant éditeur AdSense : `publicite.adsense.client` (déjà renseigné). Le même numéro est dans `ads.txt` et dans la balise `<meta name="google-adsense-account">` de chaque page.
-- Annonces automatiques : `publicite.adsense.auto`. Le script `adsbygoogle.js` n’est ajouté qu’après « Accepter » sur le bandeau cookies.
+- Le script `adsbygoogle.js` est dans le `<head>` de chaque page publique, sans condition. Le consentement européen passe par le message CMP natif de Google AdSense. Le bandeau maison informe seulement et ne bloque pas ce script.
 - Unités manuelles : coller les numéros dans `publicite.adsense.emplacements.accueil` et `.outil`. Tant qu’ils sont vides, ou qu’une annonce ne se remplit pas, l’encart `publicite.maison` s’affiche.
 - Changer le nom du site : le champ `marque`.

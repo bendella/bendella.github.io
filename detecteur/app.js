@@ -1,11 +1,11 @@
-import { analyserDocument, chargerTexte } from "./lib/analyse.js?v=20261206r12";
-import { classerPages, RECHERCHE_URL_DEFAUT } from "./lib/web.js?v=20261206r12";
-import { EXEMPLE_DOCUMENT, EXEMPLE_SOURCE, EXEMPLE_SOURCE_NOM } from "./lib/exemple.js?v=20261206r12";
-import { decoderTexte, ouvrirFichier } from "./lib/extraction.js?v=20261206r12";
-import { genererRapport } from "./lib/rapport.js?v=20261206r12";
-import { appliquerSuggestion, suggerer } from "./lib/reecriture.js?v=20261206r12";
-import { nb, t, tn } from "./lib/i18n.js?v=20261206r12";
-import { indiceFr, listeSuggestions, niveauIndice, panneauAlt, panneauIa, panneauSim, pctFr, libelleCouleur } from "./lib/vue.js?v=20261206r12";
+import { analyserDocument, chargerTexte } from "./lib/analyse.js?v=20261219r1";
+import { classerPages, RECHERCHE_URL_DEFAUT } from "./lib/web.js?v=20261219r1";
+import { EXEMPLE_DOCUMENT, EXEMPLE_SOURCE, EXEMPLE_SOURCE_NOM } from "./lib/exemple.js?v=20261219r1";
+import { decoderTexte, ouvrirFichier } from "./lib/extraction.js?v=20261219r1";
+import { genererRapport } from "./lib/rapport.js?v=20261219r1";
+import { appliquerSuggestion, suggerer } from "./lib/reecriture.js?v=20261219r1";
+import { nb, t, tn } from "./lib/i18n.js?v=20261219r1";
+import { indiceFr, listeSuggestions, niveauIndice, panneauAlt, panneauIa, panneauSim, pctFr, libelleCouleur } from "./lib/vue.js?v=20261219r1";
 
 const $ = (sel) => document.querySelector(sel);
 const ONGLET_IDS = ["texte", "ia", "sim", "alt", "reecriture", "rapport"];
@@ -21,7 +21,7 @@ const CLE_THEME = "detecteur.theme";
 const CONSIGNE = t(`Tu aides un auteur à rendre son texte plus clair, plus concret et plus naturel.
 Conserve le sens, les faits, les chiffres, les noms propres et les citations.
 Ne retire pas une source citée. Si une idée vient d'autrui, garde la mention de la source.
-N'essaie pas de rendre le texte indétectable ni de contourner un logiciel anti-plagiat ou un détecteur d'écriture automatique.
+N'essaie pas de masquer un emprunt ni de présenter un texte copié comme un texte original.
 Évite les formules creuses, les connecteurs mécaniques et les phrases toutes de la même longueur.
 Préfère des verbes concrets. Réponds uniquement par le texte réécrit, sans préambule.`);
 const REFUS_CONSIGNE = /(ind[ée]tectable|undetectable|bypass|contourn\w*\s+(compilatio|turnitin|le d[ée]tecteur|la d[ée]tection)|[ée]chapper\s+[àa]\s+(compilatio|turnitin|la d[ée]tection))/i;
@@ -450,7 +450,7 @@ async function lancerLlm() {
   const consigne = $("#llm-consigne").value;
   const etatLlm = $("#llm-etat");
   if (REFUS_CONSIGNE.test(consigne)) {
-    etatLlm.textContent = t("Cette consigne demande de contourner un détecteur. La réécriture sert à clarifier le style et à citer ses sources, pas à masquer un emprunt.");
+    etatLlm.textContent = t("Cette consigne demande de masquer un emprunt. La réécriture sert à clarifier le style et à citer ses sources, pas à faire passer un texte copié pour original.");
     return;
   }
   const base = urlApi($("#llm-base").value.trim());

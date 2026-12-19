@@ -1,10 +1,10 @@
 /**
  * Suggestions de réécriture pour clarifier le style.
  * Règles locales, appliquées une par une. Ce n'est pas un outil pour
- * rendre un texte indétectable : les explications parlent de clarté.
+ * masquer un emprunt : les explications parlent de clarté.
  */
-import { documentDepuisTexte, detecterLangue, normaliserMot } from "./texte.js?v=20261206r12";
-import { mean, pstdev } from "./util.js?v=20261206r12";
+import { documentDepuisTexte, detecterLangue, normaliserMot } from "./texte.js?v=20261219r1";
+import { mean, pstdev } from "./util.js?v=20261219r1";
 
 const VERBES = new Map([
   ["redige", ["rédige", "rédigent"]],

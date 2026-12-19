@@ -3,10 +3,10 @@
  * Similitudes en surlignage, IA en soulignement, texte altéré en vague,
  * citations en brun — comme la lecture du rapport Compilatio, sans en être un.
  */
-import { lienGoogle } from "./analyse.js?v=20261206r12";
-import { CATEGORIES } from "./reecriture.js?v=20261206r12";
-import { escapeHtml, urlHttp } from "./util.js?v=20261206r12";
-import { LANGUE, nb, t, tn } from "./i18n.js?v=20261206r12";
+import { lienGoogle } from "./analyse.js?v=20261219r1";
+import { CATEGORIES } from "./reecriture.js?v=20261219r1";
+import { escapeHtml, urlHttp } from "./util.js?v=20261219r1";
+import { LANGUE, nb, t, tn } from "./i18n.js?v=20261219r1";
 
 export const AVERTISSEMENT_IA =
   "Indicateur non calibré, pas une preuve. Ce pourcentage repose sur des indices de style (longueur des phrases, formules passe-partout, connecteurs en tête de phrase). Ce n’est pas le modèle entraîné de Compilatio : un texte généré sobrement peut ne rien déclencher, et un texte humain très normé peut être signalé à tort.";
@@ -18,7 +18,7 @@ export const NOTE_CITATION =
   "Si vous reprenez les mots ou les idées de quelqu’un d’autre, citez la source. Rendre un passage plus clair ne dispense pas de le référencer.";
 
 export const NOTE_RECRITURE =
-  "Ces propositions aident à écrire plus clairement et plus naturellement. Elles ne servent pas à rendre un texte indétectable, ni à contourner un logiciel de vérification.";
+  "Ces propositions aident à écrire plus clairement et plus naturellement. Elles servent à la clarté, pas à masquer un emprunt.";
 
 const PALETTE = ["#ffd166", "#8ecae6", "#b5e48c", "#ffadad", "#cdb4db", "#f4a261", "#90e0ef", "#e9c46a", "#a3c4f3", "#ffc6ff"];
 
