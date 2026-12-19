@@ -1,30 +1,15 @@
-import { analyserDocument, chargerTexte } from "./lib/analyse.js?v=20261219r1";
-import { classerPages, RECHERCHE_URL_DEFAUT } from "./lib/web.js?v=20261219r1";
-import { EXEMPLE_DOCUMENT, EXEMPLE_SOURCE, EXEMPLE_SOURCE_NOM } from "./lib/exemple.js?v=20261219r1";
-import { decoderTexte, ouvrirFichier } from "./lib/extraction.js?v=20261219r1";
-import { genererRapport } from "./lib/rapport.js?v=20261219r1";
-import { appliquerSuggestion, suggerer } from "./lib/reecriture.js?v=20261219r1";
-import { nb, t, tn } from "./lib/i18n.js?v=20261219r1";
-import { indiceFr, listeSuggestions, niveauIndice, panneauAlt, panneauIa, panneauSim, pctFr, libelleCouleur } from "./lib/vue.js?v=20261219r1";
+import { analyserDocument, chargerTexte } from "./lib/analyse.js?v=20261219r2";
+import { classerPages, RECHERCHE_URL_DEFAUT } from "./lib/web.js?v=20261219r2";
+import { EXEMPLE_DOCUMENT, EXEMPLE_SOURCE, EXEMPLE_SOURCE_NOM } from "./lib/exemple.js?v=20261219r2";
+import { decoderTexte, ouvrirFichier } from "./lib/extraction.js?v=20261219r2";
+import { genererRapport } from "./lib/rapport.js?v=20261219r2";
+import { appliquerSuggestion, suggerer } from "./lib/reecriture.js?v=20261219r2";
+import { nb, t, tn } from "./lib/i18n.js?v=20261219r2";
+import { indiceFr, listeSuggestions, niveauIndice, panneauAlt, panneauIa, panneauSim, pctFr, libelleCouleur } from "./lib/vue.js?v=20261219r2";
 
 const $ = (sel) => document.querySelector(sel);
 const ONGLET_IDS = ["texte", "ia", "sim", "alt", "reecriture", "rapport"];
-const FOURNISSEURS = {
-  openrouter: { base: "https://openrouter.ai/api/v1", modele: "openai/gpt-4o-mini" },
-  openai: { base: "https://api.openai.com/v1", modele: "gpt-4o-mini" },
-  mistral: { base: "https://api.mistral.ai/v1", modele: "mistral-small-latest" },
-  groq: { base: "https://api.groq.com/openai/v1", modele: "llama-3.3-70b-versatile" },
-  autre: { base: "", modele: "" },
-};
-const CLE_LLM = "detecteur.llm.v1";
 const CLE_THEME = "detecteur.theme";
-const CONSIGNE = t(`Tu aides un auteur à rendre son texte plus clair, plus concret et plus naturel.
-Conserve le sens, les faits, les chiffres, les noms propres et les citations.
-Ne retire pas une source citée. Si une idée vient d'autrui, garde la mention de la source.
-N'essaie pas de masquer un emprunt ni de présenter un texte copié comme un texte original.
-Évite les formules creuses, les connecteurs mécaniques et les phrases toutes de la même longueur.
-Préfère des verbes concrets. Réponds uniquement par le texte réécrit, sans préambule.`);
-const REFUS_CONSIGNE = /(ind[ée]tectable|undetectable|bypass|contourn\w*\s+(compilatio|turnitin|le d[ée]tecteur|la d[ée]tection)|[ée]chapper\s+[àa]\s+(compilatio|turnitin|la d[ée]tection))/i;
 
 const etat = {
   nom: "texte.txt",
@@ -36,7 +21,6 @@ const etat = {
   brouillonSale: false,
   ignores: new Set(),
   bloc: null,
-  llmTexte: "",
   sourcesWeb: [],
   pistesNonVerifiees: [],
   avertissementWeb: "",
@@ -192,14 +176,7 @@ function lancerAnalyse() {
 }
 
 function urlRecherche() {
-  const valeur = $("#recherche-url").value.trim();
-  try {
-    const u = new URL(valeur);
-    if (u.protocol === "https:" || u.hostname === "localhost" || u.hostname === "127.0.0.1") return u.href;
-  } catch {
-    /* adresse vide ou mal formée */
-  }
-  return "";
+  return RECHERCHE_URL_DEFAUT;
 }
 
 async function rechercheWeb() {
@@ -391,114 +368,6 @@ function basculerTheme() {
   theme(sombre ? "dark" : "light");
 }
 
-function pageAvancee() {
-  return new URLSearchParams(location.search).get("avance") === "1";
-}
-
-function monterLlm() {
-  const adresse = document.getElementById("recherche-adresse");
-  if (adresse) adresse.hidden = !pageAvancee();
-  if (!pageAvancee()) return false;
-  const gabarit = document.getElementById("llm-gabarit");
-  const pan = document.getElementById("pan-reecriture");
-  if (!gabarit || !pan) return false;
-  if (!document.getElementById("llm-fournisseur")) pan.appendChild(gabarit.content.cloneNode(true));
-  return Boolean(document.getElementById("llm-fournisseur"));
-}
-
-function chargerCleLocale() {
-  try {
-    const garde = JSON.parse(localStorage.getItem(CLE_LLM) || "null");
-    if (!garde) return;
-    if (garde.fournisseur) $("#llm-fournisseur").value = garde.fournisseur;
-    if (garde.base) $("#llm-base").value = garde.base;
-    if (garde.modele) $("#llm-modele").value = garde.modele;
-    if (garde.cle) {
-      $("#llm-cle").value = garde.cle;
-      $("#llm-memo").checked = true;
-      $("#llm-etat").textContent = t("Une clé est déjà mémorisée sur cet appareil.");
-    }
-  } catch {
-    localStorage.removeItem(CLE_LLM);
-  }
-}
-
-function memoriserCle() {
-  if (!$("#llm-memo").checked) {
-    localStorage.removeItem(CLE_LLM);
-    return;
-  }
-  localStorage.setItem(CLE_LLM, JSON.stringify({
-    fournisseur: $("#llm-fournisseur").value,
-    base: $("#llm-base").value.trim(),
-    modele: $("#llm-modele").value.trim(),
-    cle: $("#llm-cle").value,
-  }));
-}
-
-function urlApi(valeur) {
-  try {
-    const x = new URL(valeur);
-    if (x.protocol === "https:" || x.hostname === "localhost" || x.hostname === "127.0.0.1") return x.href.replace(/\/$/, "");
-  } catch {
-    /* adresse vide ou mal formée */
-  }
-  return "";
-}
-
-async function lancerLlm() {
-  const consigne = $("#llm-consigne").value;
-  const etatLlm = $("#llm-etat");
-  if (REFUS_CONSIGNE.test(consigne)) {
-    etatLlm.textContent = t("Cette consigne demande de masquer un emprunt. La réécriture sert à clarifier le style et à citer ses sources, pas à faire passer un texte copié pour original.");
-    return;
-  }
-  const base = urlApi($("#llm-base").value.trim());
-  const cle = $("#llm-cle").value.trim();
-  const modele = $("#llm-modele").value.trim();
-  const texte = $("#brouillon").value.trim();
-  if (!base || !cle || !modele || !texte) {
-    etatLlm.textContent = t("Il manque l’adresse https, le modèle, la clé ou le brouillon.");
-    return;
-  }
-  memoriserCle();
-  etatLlm.textContent = t("Envoi du brouillon au service indiqué…");
-  $("#llm-lancer").disabled = true;
-  try {
-    const reponse = await fetch(`${base}/chat/completions`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", Authorization: `Bearer ${cle}` },
-      body: JSON.stringify({
-        model: modele,
-        temperature: 0.7,
-        messages: [
-          { role: "system", content: CONSIGNE },
-          { role: "user", content: consigne.trim() ? `${consigne.trim()}\n\n${texte}` : texte },
-        ],
-      }),
-      signal: AbortSignal.timeout(90000),
-    });
-    const data = await reponse.json().catch(() => ({}));
-    if (!reponse.ok) throw new Error(data.error?.message || t("Le service a répondu {code}.", { code: reponse.status }));
-    let sortie = data.choices?.[0]?.message?.content || "";
-    const cloture = /^```[a-z]*\n([\s\S]*?)\n```$/i.exec(sortie.trim());
-    if (cloture) sortie = cloture[1];
-    sortie = sortie.trim();
-    if (!sortie) throw new Error(t("Le service n’a pas renvoyé de texte."));
-    etat.llmTexte = sortie;
-    $("#llm-apercu").innerHTML = `<div class="apercu-llm"><h3>${t("Proposition du modèle")}</h3><p></p><div class="choix"><button type="button" data-action="adopter-llm">${t("Remplacer le brouillon")}</button></div></div>`;
-    $("#llm-apercu p").textContent = sortie;
-    etatLlm.textContent = t("Proposition reçue. Elle ne remplace le brouillon que si vous l’acceptez.");
-  } catch (err) {
-    const nom = err?.name || "";
-    etatLlm.textContent = nom === "TypeError" || nom === "TimeoutError" || nom === "AbortError"
-      ? t("L’appel n’a pas abouti. Le navigateur bloque souvent la requête (CORS), ou le délai est dépassé. Essayez un service qui accepte les pages web, ou un relais compatible que vous contrôlez.")
-      : (err.message || t("Échec de l’appel."));
-  } finally {
-    $("#llm-lancer").disabled = false;
-  }
-}
-
 function poserThemeInitial() {
   const garde = localStorage.getItem(CLE_THEME);
   if (garde) theme(garde);
@@ -576,25 +445,6 @@ $("#imprimer").addEventListener("click", () => {
   frame.srcdoc = rapportHtml();
   frame.onload = () => frame.contentWindow?.print();
 });
-const llmActif = monterLlm();
-if (llmActif) {
-  $("#llm-fournisseur").addEventListener("change", () => {
-    const f = FOURNISSEURS[$("#llm-fournisseur").value];
-    if (!f || $("#llm-fournisseur").value === "autre") return;
-    $("#llm-base").value = f.base;
-    $("#llm-modele").value = f.modele;
-  });
-  $("#llm-lancer").addEventListener("click", lancerLlm);
-  $("#llm-oublier").addEventListener("click", () => {
-    $("#llm-cle").value = "";
-    $("#llm-memo").checked = false;
-    localStorage.removeItem(CLE_LLM);
-    $("#llm-etat").textContent = t("Clé effacée de cet appareil.");
-  });
-  $("#llm-memo").addEventListener("change", memoriserCle);
-  chargerCleLocale();
-}
-
 const onglets = $(".onglets");
 onglets.addEventListener("click", (ev) => {
   const tab = ev.target.closest("[role=tab]");
@@ -645,12 +495,6 @@ document.body.addEventListener("click", (ev) => {
     const s = etat.bloc?.suggestions.find((x) => x.id === btn.dataset.id);
     if (s) etat.ignores.add(cleSuggestion(s));
     rafraichirSuggestions();
-  } else if (action === "adopter-llm" && etat.llmTexte) {
-    $("#brouillon").value = etat.llmTexte;
-    etat.brouillonSale = true;
-    etat.ignores.clear();
-    rafraichirSuggestions();
-    dire(t("Brouillon remplacé par la proposition du modèle."));
   }
 });
 
@@ -719,32 +563,19 @@ depot.addEventListener("drop", (ev) => {
 });
 
 function chargerRechercheLocale() {
-  const zone = $("#recherche-url");
-  zone.value = RECHERCHE_URL_DEFAUT;
   try {
     const garde = JSON.parse(localStorage.getItem("detecteur.recherche") || "null");
     if (!garde) return;
-    if (pageAvancee() && garde.url) zone.value = garde.url;
     $("#recherche-auto").checked = Boolean(garde.auto);
   } catch {
     localStorage.removeItem("detecteur.recherche");
   }
 }
 function memoriserRecherche() {
-  let url = RECHERCHE_URL_DEFAUT;
-  try {
-    const garde = JSON.parse(localStorage.getItem("detecteur.recherche") || "null");
-    if (garde?.url) url = garde.url;
-  } catch {
-    /* garde illisible : on repart de l’adresse par défaut */
-  }
-  if (pageAvancee()) url = $("#recherche-url").value.trim() || RECHERCHE_URL_DEFAUT;
   localStorage.setItem("detecteur.recherche", JSON.stringify({
-    url,
     auto: $("#recherche-auto").checked,
   }));
 }
-$("#recherche-url").addEventListener("change", memoriserRecherche);
 $("#recherche-auto").addEventListener("change", memoriserRecherche);
 
 poserThemeInitial();

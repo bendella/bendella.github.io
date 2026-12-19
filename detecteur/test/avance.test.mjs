@@ -1,37 +1,40 @@
 /**
- * Le public ne voit ni la clé d’API ni l’adresse du service de recherche.
- * Les deux ne sont montés que si l’URL contient ?avance=1.
+ * Le site public n’expose ni clé d’API, ni modèle, ni adresse de service
+ * à saisir. La recherche web garde son bouton et sa case, sans champ d’adresse.
  */
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync, statSync } from "node:fs";
+import { join } from "node:path";
 import test from "node:test";
 
+const RACINE = new URL("../../", import.meta.url);
 const page = readFileSync(new URL("../index.html", import.meta.url), "utf8");
 const app = readFileSync(new URL("../app.js", import.meta.url), "utf8");
 
-function horsGabarit(html) {
-  const debut = html.indexOf('<template id="llm-gabarit">');
-  const fin = html.indexOf("</template>", debut);
-  assert.ok(debut > 0 && fin > debut);
-  return html.slice(0, debut) + html.slice(fin + "</template>".length);
+function fichiersPublies(dir, acc = []) {
+  for (const nom of readdirSync(dir)) {
+    if (nom === ".git" || nom === "node_modules" || nom === "vendor" || nom === "test" || nom === "outils" || nom === "traductions" || nom === "api" || nom === ".claude") continue;
+    const chemin = join(dir, nom);
+    if (statSync(chemin).isDirectory()) fichiersPublies(chemin, acc);
+    else if (/\.(html|js|css)$/.test(nom)) acc.push(chemin);
+  }
+  return acc;
 }
 
-test("la clé d’API n’est pas dans la page affichée", () => {
-  const visible = horsGabarit(page);
-  assert.match(page, /<template id="llm-gabarit">/);
-  assert.match(page.slice(page.indexOf("llm-gabarit")), /Clé API/);
-  assert.doesNotMatch(visible, /Clé API/);
-  assert.doesNotMatch(visible, /Réécrire avec un modèle/);
-  assert.doesNotMatch(visible, /llm-cle/);
-});
-
-test("l’adresse du service est masquée sans ?avance=1", () => {
-  assert.match(page, /<div id="recherche-adresse" hidden>/);
+test("aucun bloc de modèle de langage dans la page de l’outil", () => {
+  assert.doesNotMatch(page, /llm-gabarit|llm-cle|Clé API|OpenRouter|gpt-4o-mini|openrouter/);
+  assert.doesNotMatch(app, /llm-gabarit|OpenRouter|gpt-4o-mini|openrouter|avance/);
   assert.match(page, /id="recherche-auto"/);
   assert.match(page, /id="recherche-lancer"/);
-  assert.match(app, /get\("avance"\) === "1"/);
-  assert.match(app, /recherche-adresse/);
+  assert.doesNotMatch(page, /recherche-adresse|recherche-url|Adresse du service/);
   assert.match(app, /RECHERCHE_URL_DEFAUT/);
+});
+
+test("les fichiers publiés ne citent ni OpenRouter ni gpt-4o-mini", () => {
+  for (const fichier of fichiersPublies(new URL(".", RACINE).pathname)) {
+    const texte = readFileSync(fichier, "utf8");
+    assert.doesNotMatch(texte, /OpenRouter|openrouter|gpt-4o-mini|llm-gabarit/, fichier);
+  }
 });
 
 test("les pages publiques ne montrent pas l’URL du service ni une clé à saisir", () => {

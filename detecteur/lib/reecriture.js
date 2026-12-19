@@ -3,8 +3,8 @@
  * Règles locales, appliquées une par une. Ce n'est pas un outil pour
  * masquer un emprunt : les explications parlent de clarté.
  */
-import { documentDepuisTexte, detecterLangue, normaliserMot } from "./texte.js?v=20261219r1";
-import { mean, pstdev } from "./util.js?v=20261219r1";
+import { documentDepuisTexte, detecterLangue, normaliserMot } from "./texte.js?v=20261219r2";
+import { mean, pstdev } from "./util.js?v=20261219r2";
 
 const VERBES = new Map([
   ["redige", ["rédige", "rédigent"]],

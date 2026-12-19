@@ -25,12 +25,31 @@ function fichiers(dir, acc = []) {
 
 test("ni le nom ni la ville de l'éditeur dans les pages publiées", () => {
   const racine = new URL(".", RACINE).pathname;
-  const ignores = ["/traductions/", "/outils/", "/.git/"];
+  const ignores = ["/traductions/", "/outils/", "/.git/", "/api/", "/detecteur/test/", "/README.md"];
   for (const fichier of fichiers(racine)) {
-    if (ignores.some((p) => fichier.includes(p))) continue;
+    if (ignores.some((p) => fichier.includes(p) || fichier.endsWith("/README.md"))) continue;
     const texte = readFileSync(fichier, "utf8");
     assert.doesNotMatch(texte, /Abdeljalil|Oujda/, fichier);
+    const sansCompte = texte
+      .replaceAll("bendella2004@gmail.com", "")
+      .replaceAll("bendella2004", "")
+      .replaceAll("bendella.github.io", "")
+      .replaceAll("bendella-github-io", "");
+    assert.doesNotMatch(sansCompte, /Bendella/i, fichier);
   }
+});
+
+test("seuls le français et l’anglais restent publiés", () => {
+  for (const code of ["ar", "hi", "zh", "tr"]) {
+    assert.equal(existsSync(new URL(`${code}/`, RACINE)), false, code);
+    assert.equal(existsSync(new URL(`assets/i18n/${code}.js`, RACINE)), false, code);
+  }
+  const plan = lire("sitemap.xml");
+  assert.doesNotMatch(plan, /\/(ar|hi|zh|tr)\//);
+  assert.match(plan, /https:\/\/detecteuriaplagiat\.com\/a-propos\.html/);
+  assert.match(plan, /https:\/\/detecteuriaplagiat\.com\/en\/a-propos\.html/);
+  assert.equal(existsSync(new URL("en/a-propos.html", RACINE)), true);
+  assert.equal(existsSync(new URL("detecteur/guides/index.html", RACINE)), true);
 });
 
 test("Jekyll exclut les fichiers de travail et publie le site", () => {
