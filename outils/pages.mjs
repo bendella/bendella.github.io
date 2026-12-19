@@ -2,7 +2,8 @@
 export const PAGES = ["index.html", "detecteur/index.html", "confidentialite.html", "mentions-legales.html", "contact.html",
   "a-propos.html",
   "guides/index.html", "guides/detecteur-ia-gratuit.html", "guides/verifier-texte-chatgpt.html", "guides/rapport-de-similitude.html",
-  "guides/caracteres-caches.html", "guides/citer-ses-sources.html", "guides/ameliorer-le-style.html"];
+  "guides/caracteres-caches.html", "guides/citer-ses-sources.html", "guides/ameliorer-le-style.html",
+  "guides/test-detecteur-ia-25-textes.html"];
 
 /** Langues retirées du site. Le générateur efface leurs pages et leurs scripts. */
 export const LANGUES_RETIREES = ["ar", "hi", "zh", "tr"];

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <script src="/assets/theme-init.js?v=20261219r2"></script>
+  <script src="/assets/theme-init.js?v=20261219r3"></script>
   <title data-suffix=" — Hidden characters and white text: spotting an altered document">Alinéa — Hidden characters and white text: spotting an altered document</title>
   <meta name="description" content="Hidden characters, disguised letters and white text in a .docx: what the detector spots, why a PDF often loses them, and how to read the signal.">
   <meta name="google-adsense-account" content="ca-pub-7755631380768066">
@@ -25,7 +25,7 @@
   <meta name="theme-color" content="#141210" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon.ico" sizes="any">
-  <link rel="stylesheet" href="/assets/site.css?v=20261219r2">
+  <link rel="stylesheet" href="/assets/site.css?v=20261219r3">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -34,7 +34,7 @@
     "description": "Hidden characters, disguised letters and white text in a .docx: what the detector spots, why a PDF often loses them, and how to read the signal.",
     "inLanguage": "en",
     "datePublished": "2026-12-05",
-    "dateModified": "2026-12-06",
+    "dateModified": "2026-12-19",
     "mainEntityOfPage": "https://detecteuriaplagiat.com/en/guides/caracteres-caches.html",
     "author": {
       "@type": "Organization",
@@ -53,6 +53,39 @@
   <link rel="alternate" hreflang="en" href="https://detecteuriaplagiat.com/en/guides/caracteres-caches.html">
   <link rel="alternate" hreflang="x-default" href="https://detecteuriaplagiat.com/guides/caracteres-caches.html">
   <!--/langues-tete-->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Why can a text look normal and still be flagged?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Because some letters from another alphabet look like Latin letters, and invisible characters cannot be seen when reading." }
+      },
+      {
+        "@type": "Question",
+        "name": "Can white text be seen in a PDF?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Not always. Text in a white font is spotted in the original .docx. A PDF or a pasted copy may no longer carry that formatting." }
+      },
+      {
+        "@type": "Question",
+        "name": "Does an invisible character prove an intent to deceive?",
+        "acceptedAnswer": { "@type": "Answer", "text": "No. It shows that the text was altered. The passage and the context still have to be read. The signal is not a sanction." }
+      },
+      {
+        "@type": "Question",
+        "name": "Do these characters change the AI score?",
+        "acceptedAnswer": { "@type": "Answer", "text": "They are two separate readings. A hidden character is counted under altered texts. It does not, by itself, become a sign of automated writing." }
+      },
+      {
+        "@type": "Question",
+        "name": "What if the report flags a disguised letter?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Open the passage, compare it with the original file, and do not conclude from the signal alone. If the file was copied over, the alteration may come from that copy." }
+      }
+    ]
+  }
+  </script>
 </head>
 <body class="page-texte">
   <a class="skip" href="#contenu">Skip to content</a>
@@ -81,7 +114,7 @@
   <main id="contenu" class="cadre prose" tabindex="-1">
     <p class="surtitre"><a href="/en/guides/">Guides</a></p>
     <h1>Hidden characters and white text in a document</h1>
-    <p class="article-meta">5 December 2026</p>
+    <p class="article-meta">19 December 2026</p>
 
     <p>A document can contain words the eye does not read. Letters from another alphabet imitate Latin ones. Invisible characters slip between words. Text in a white font sits on a white background. The aim is sometimes to lengthen an assignment, to make copy-paste fail, or to hide a source. Sometimes it is only a conversion accident, a copy-paste from a web page, or poorly cleaned formatting.</p>
     <p>The Alinéa page keeps these cases apart from similarities and apart from the style indicator. They are properties of the file, not questions of writing. This guide says what is searched for, in which format it can be seen, and why a single character is not enough to conclude.</p>
@@ -106,6 +139,28 @@
     <p>Open the .docx in the word processor. Show the formatting marks. Select everything and see whether part of the text changes colour or appears. Look for odd symbols by changing the font. Copy a paragraph into a plain-text editor: invisible characters sometimes become visible there, or the word breaks.</p>
     <p>Then drop the same file into the tool, not an already “cleaned” copy if you want to see the original state. The report lists the types of alteration. Cross-check with the <a href="/en/guides/detecteur-ia-gratuit.html">general way the page works</a>: a file can be both altered and very regular, or altered and copied. These are different lines of the report.</p>
     <p>Cleaning a document to make it readable is legitimate: removing a stray letter, removing a white block pasted by mistake. Hiding a source behind these tricks is not, and rewriting the style around it does not make it disappear. If words come from elsewhere, the next step is to <a href="/en/guides/citer-ses-sources.html">cite them</a>, not to make them harder to see.</p>
+
+    <h2>Questions</h2>
+    <details class="question">
+      <summary>Why can a text look normal and still be flagged?</summary>
+      <p>Because some letters from another alphabet look like Latin letters, and invisible characters cannot be seen when reading.</p>
+    </details>
+    <details class="question">
+      <summary>Can white text be seen in a PDF?</summary>
+      <p>Not always. Text in a white font is spotted in the original .docx. A PDF or a pasted copy may no longer carry that formatting.</p>
+    </details>
+    <details class="question">
+      <summary>Does an invisible character prove an intent to deceive?</summary>
+      <p>No. It shows that the text was altered. The passage and the context still have to be read. The signal is not a sanction.</p>
+    </details>
+    <details class="question">
+      <summary>Do these characters change the AI score?</summary>
+      <p>They are two separate readings. A hidden character is counted under altered texts. It does not, by itself, become a sign of automated writing.</p>
+    </details>
+    <details class="question">
+      <summary>What if the report flags a disguised letter?</summary>
+      <p>Open the passage, compare it with the original file, and do not conclude from the signal alone. If the file was copied over, the alteration may come from that copy.</p>
+    </details>
 
     <aside class="cta-article">
       <h2>Give the text to the page</h2>
@@ -146,8 +201,8 @@
       <p class="pied-fin">© <span class="js-marque">Alinéa</span> · Hosted by GitHub Pages</p>
     </div>
   </footer>
-  <script src="/assets/i18n/en.js?v=20261219r2"></script>
-  <script src="/assets/config.js?v=20261219r2"></script>
-  <script src="/assets/site.js?v=20261219r2"></script>
+  <script src="/assets/i18n/en.js?v=20261219r3"></script>
+  <script src="/assets/config.js?v=20261219r3"></script>
+  <script src="/assets/site.js?v=20261219r3"></script>
 </body>
 </html>

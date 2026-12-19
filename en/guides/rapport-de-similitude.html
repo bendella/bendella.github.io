@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <script src="/assets/theme-init.js?v=20261219r2"></script>
+  <script src="/assets/theme-init.js?v=20261219r3"></script>
   <title data-suffix=" — Similarity score: how to read the report without treating it as a verdict">Alinéa — Similarity score: how to read the report without treating it as a verdict</title>
   <meta name="description" content="A similarity score is not a plagiarism verdict. What the percentage measures, what quotations remove, and how to read a similarity report.">
   <meta name="google-adsense-account" content="ca-pub-7755631380768066">
@@ -25,7 +25,7 @@
   <meta name="theme-color" content="#141210" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon.ico" sizes="any">
-  <link rel="stylesheet" href="/assets/site.css?v=20261219r2">
+  <link rel="stylesheet" href="/assets/site.css?v=20261219r3">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -34,7 +34,7 @@
     "description": "A similarity score is not a plagiarism verdict. What the percentage measures, what quotations remove, and how to read a similarity report.",
     "inLanguage": "en",
     "datePublished": "2026-12-05",
-    "dateModified": "2026-12-06",
+    "dateModified": "2026-12-19",
     "mainEntityOfPage": "https://detecteuriaplagiat.com/en/guides/rapport-de-similitude.html",
     "author": {
       "@type": "Organization",
@@ -53,6 +53,39 @@
   <link rel="alternate" hreflang="en" href="https://detecteuriaplagiat.com/en/guides/rapport-de-similitude.html">
   <link rel="alternate" hreflang="x-default" href="https://detecteuriaplagiat.com/guides/rapport-de-similitude.html">
   <!--/langues-tete-->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Is a similarity rate a plagiarism rate?",
+        "acceptedAnswer": { "@type": "Answer", "text": "No. It measures words shared with the sources provided. A quotation, a common expression or a technical passage can raise the rate without there being plagiarism." }
+      },
+      {
+        "@type": "Question",
+        "name": "Why does a quotation in quotation marks not count in the rate?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Because the borrowing is visible. It is removed from the rate. The source still has to be named next to the quotation marks." }
+      },
+      {
+        "@type": "Question",
+        "name": "What happens if I add no source?",
+        "acceptedAnswer": { "@type": "Answer", "text": "The similarity rate stays at zero. That zero does not say the text is original. It says the page had nothing to compare." }
+      },
+      {
+        "@type": "Question",
+        "name": "Does the web search read the whole internet?",
+        "acceptedAnswer": { "@type": "Answer", "text": "No. It looks for a few fragments on a few pages, and it keeps an address only if the sentence is found there." }
+      },
+      {
+        "@type": "Question",
+        "name": "Is the bibliography counted in the rate?",
+        "acceptedAnswer": { "@type": "Answer", "text": "The page can exclude it when it recognises a final references section. A bibliography mixed into the text may not be recognised." }
+      }
+    ]
+  }
+  </script>
 </head>
 <body class="page-texte">
   <a class="skip" href="#contenu">Skip to content</a>
@@ -81,7 +114,7 @@
   <main id="contenu" class="cadre prose" tabindex="-1">
     <p class="surtitre"><a href="/en/guides/">Guides</a></p>
     <h1>Understanding a similarity report</h1>
-    <p class="article-meta">5 December 2026</p>
+    <p class="article-meta">19 December 2026</p>
 
     <p>A similarity report shows a percentage and coloured passages. It is often read as a verdict: above a threshold it would be plagiarism, below it would be original. This reading is too short. The percentage says what share of the text matches word sequences in the sources compared. It does not say whether the author deceived anyone, whether they cited correctly, or whether an important idea comes from elsewhere without being copied word for word.</p>
     <p>This guide describes the report as the Alinéa page builds it. The reading colours follow thresholds that Compilatio publishes for similarities: green below 10%, orange from 10 to 24%, red from 25%. Using them here helps you find your way. It does not make this page a Compilatio report.</p>
@@ -109,6 +142,28 @@
     <h2>After the report</h2>
     <p>If sentences are copied, the next step is not to “make them invisible”. It is to cite, to shorten the quotation, or to genuinely rewrite your own reasoning while naming the source of the idea. The guide <a href="/en/guides/citer-ses-sources.html">citing your sources properly</a> covers the ordinary steps. The <a href="/en/guides/caracteres-caches.html">hidden characters</a> are another subject: a rate can be skewed by letters you cannot see, or by white text that lengthens the document.</p>
     <p>Keep the report as a map, not as a sanction. It shows where to look. The person assessing the work decides what this map means.</p>
+
+    <h2>Questions</h2>
+    <details class="question">
+      <summary>Is a similarity rate a plagiarism rate?</summary>
+      <p>No. It measures words shared with the sources provided. A quotation, a common expression or a technical passage can raise the rate without there being plagiarism.</p>
+    </details>
+    <details class="question">
+      <summary>Why does a quotation in quotation marks not count in the rate?</summary>
+      <p>Because the borrowing is visible. It is removed from the rate. The source still has to be named next to the quotation marks.</p>
+    </details>
+    <details class="question">
+      <summary>What happens if I add no source?</summary>
+      <p>The similarity rate stays at zero. That zero does not say the text is original. It says the page had nothing to compare.</p>
+    </details>
+    <details class="question">
+      <summary>Does the web search read the whole internet?</summary>
+      <p>No. It looks for a few fragments on a few pages, and it keeps an address only if the sentence is found there.</p>
+    </details>
+    <details class="question">
+      <summary>Is the bibliography counted in the rate?</summary>
+      <p>The page can exclude it when it recognises a final references section. A bibliography mixed into the text may not be recognised.</p>
+    </details>
 
     <aside class="cta-article">
       <h2>Give the text to the page</h2>
@@ -149,8 +204,8 @@
       <p class="pied-fin">© <span class="js-marque">Alinéa</span> · Hosted by GitHub Pages</p>
     </div>
   </footer>
-  <script src="/assets/i18n/en.js?v=20261219r2"></script>
-  <script src="/assets/config.js?v=20261219r2"></script>
-  <script src="/assets/site.js?v=20261219r2"></script>
+  <script src="/assets/i18n/en.js?v=20261219r3"></script>
+  <script src="/assets/config.js?v=20261219r3"></script>
+  <script src="/assets/site.js?v=20261219r3"></script>
 </body>
 </html>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <script src="/assets/theme-init.js?v=20261219r2"></script>
+  <script src="/assets/theme-init.js?v=20261219r3"></script>
   <title data-suffix=" — Analyze a text: AI, plagiarism and similarities">Alinéa — Analyze a text: AI, plagiarism and similarities</title>
   <meta name="description" content="Paste a text or drop a .docx or PDF. Free AI and plagiarism detector: automated-writing indicator, similarities, hidden characters, no sign-up.">
   <meta name="google-adsense-account" content="ca-pub-7755631380768066">
@@ -29,8 +29,8 @@
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="/assets/apple-touch.png">
-  <link rel="stylesheet" href="/assets/site.css?v=20261219r2">
-  <link rel="stylesheet" href="/detecteur/styles.css?v=20261219r2">
+  <link rel="stylesheet" href="/assets/site.css?v=20261219r3">
+  <link rel="stylesheet" href="/detecteur/styles.css?v=20261219r3">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -157,6 +157,83 @@
       <div class="pub" data-pub="outil" data-nosnippet></div>
     </aside>
   </div>
+  <section class="cadre prose lecture-outil" aria-labelledby="titre-lecture">
+    <p class="surtitre">Reading the result</p>
+    <h2 id="titre-lecture">What the four readings look at</h2>
+    <p>The page does not give a verdict. It places four readings on the same text, and it keeps them separate. Automated writing looks at style: sentence length, stock phrases, connectors at the start of a sentence. Similarities compare the text with the sources you add. Altered texts look for letters from another alphabet, invisible characters, or white text in a .docx. Rewriting offers clearer sentences, one by one. An overall score exists, but it is not the sum of the other three: the same word is counted only once.</p>
+    <p>The AI indicator is not a model trained on papers. Below 50 words, it is not calculated. With fewer than three passages, the page shows an indicator between 0 and 1, without a percentage, because a single flagged passage would make 100%. A passage whose internal score is between 0.40 and 0.55 is shown as a grey area and does not enter the percentage until you confirm it. These thresholds belong to this page. They are not those of Compilatio or Turnitin.</p>
+
+    <h2>Why an AI score is not proof</h2>
+    <p>A percentage says what share of the analysed words belongs to passages with a very regular style, according to the rules of this page. It does not say who wrote the text. It does not say which software was used. It does not say that cheating took place. A highly formal human text may be flagged. A generated text later rewritten soberly may trigger nothing. A school, administrative or legal decision cannot rest on this figure alone.</p>
+    <p>The useful reading starts with the passage, not with the colour. Open what is underlined. Ask whether the person could have written the sentence that way, and whether a source is missing. If you added no source, the similarity rate stays at zero even when the text repeats a course. That zero does not mean the text is original. It means the page had nothing to compare.</p>
+
+    <h2>Three examples, with the engine scores</h2>
+    <p>These three texts come from the in-house study of 25 texts. The figures are those of the local engine, with no source added.</p>
+    <p><strong>A field-trip paper, a human text.</strong> Text H1 has 156 analysed words. It scores 0% for automated writing, an average indicator of 0.1, and no flagged passage out of 3. It mentions a coach time, a ruler that was too short, and a doubt about the cause of a gap. The 0% does not prove the text is human. It only says that the marks counted by the page do not pile up there.</p>
+    <p><strong>A text with a very smooth style.</strong> Text A1 has 146 words. It scores 100%, an average indicator of 0.78, and 3 flagged passages out of 3. It repeats phrases such as “it is important to note” and connectors at the start of a sentence. This text was written to concentrate those marks. The 100% shows that the engine recognises them. It does not show that every model answer would score 100%.</p>
+    <p><strong>A human note with a few stock phrases.</strong> Text X6 has 121 words. It scores 40.5%, an average indicator of 0.43, and 1 flagged passage out of 3. The passage that begins with “It is important to note that” carries the signal. The rest of the note talks about a room with no free socket and a forgotten table of costs. Sticking 40.5% on the whole note would be too broad a reading. The passage is read; the figure does not decide.</p>
+    <p>The detail of the 25 texts, including texts too short for a percentage, is in the <a href="/en/guides/test-detecteur-ia-25-textes.html">study of 25 texts</a>.</p>
+    <p>These three examples are not a sample of real papers. They only show how to read a figure next to the passage. H1 is at 0% and that does not classify the author. A1 is at 100% because the text was written to repeat the marks the page counts. X6 is at 40.5% because only one passage out of three was flagged. In all three cases, the next step is the same: open the passage, look at the sources, and do not turn the percentage into a decision. If you have to explain the result to someone else, show the underlined passage and say what the page did not compare. A figure alone, without that reading, is not enough.</p>
+    <p>Similarities follow the same caution. Add the sources you actually had in front of you: the course, the page, the other paper. A quotation in quotation marks is removed from the rate, but it still has to be named. A web search, if you start it, keeps an address only when the sentence is found there. A link without the sentence remains a lead, not a counted source. Altered texts, for their part, do not talk about style: they talk about the file. A letter from another alphabet or an invisible character is checked in the original document, especially for a .docx.</p>
+
+    <h2>Empty text, long text, small screen</h2>
+    <p>If you start the analysis with no text, the page says so and calculates nothing. A very long text is analysed in the browser: the calculation may take longer, and the page stays usable. On a phone, the tabs scroll sideways. The result is read under the open tab. None of this sends the text to the site.</p>
+
+    <h2>Questions</h2>
+    <details class="question">
+      <summary>Does the AI percentage prove that a model wrote the text?</summary>
+      <p>No. It is a style indicator. It proves neither the origin nor a fault. It is used to choose the passages to read.</p>
+    </details>
+    <details class="question">
+      <summary>Why does my short text have no percentage?</summary>
+      <p>Below 50 words, the indicator is not calculated. With fewer than three passages, the page shows an average indicator, without a percentage.</p>
+    </details>
+    <details class="question">
+      <summary>Is an empty text analysed?</summary>
+      <p>No. The page asks you to paste a text or drop a file before starting the analysis.</p>
+    </details>
+    <details class="question">
+      <summary>Does the text go to a server?</summary>
+      <p>Not for the local analysis. The web search, only if you start it, sends short fragments to a separate service. The detail is in the privacy policy.</p>
+    </details>
+    <details class="question">
+      <summary>Can rewriting lower the score in order to hide a borrowing?</summary>
+      <p>No. Rewriting is for clarifying the style. A source still has to be cited. An instruction that asks to hide a borrowing is refused.</p>
+    </details>
+  </section>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Does the AI percentage prove that a model wrote the text?",
+        "acceptedAnswer": { "@type": "Answer", "text": "No. It is a style indicator. It proves neither the origin nor a fault. It is used to choose the passages to read." }
+      },
+      {
+        "@type": "Question",
+        "name": "Why does my short text have no percentage?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Below 50 words, the indicator is not calculated. With fewer than three passages, the page shows an average indicator, without a percentage." }
+      },
+      {
+        "@type": "Question",
+        "name": "Is an empty text analysed?",
+        "acceptedAnswer": { "@type": "Answer", "text": "No. The page asks you to paste a text or drop a file before starting the analysis." }
+      },
+      {
+        "@type": "Question",
+        "name": "Does the text go to a server?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Not for the local analysis. The web search, only if you start it, sends short fragments to a separate service. The detail is in the privacy policy." }
+      },
+      {
+        "@type": "Question",
+        "name": "Can rewriting lower the score in order to hide a borrowing?",
+        "acceptedAnswer": { "@type": "Answer", "text": "No. Rewriting is for clarifying the style. A source still has to be cited. An instruction that asks to hide a borrowing is refused." }
+      }
+    ]
+  }
+  </script>
   <footer class="pied">
     <div class="cadre">
       <div class="note-methode">
@@ -190,9 +267,9 @@
   </footer>
   <noscript><p class="cadre">This page needs JavaScript. The analysis runs in your browser; there is no version without scripts.</p></noscript>
   <iframe id="impression" title="Print preview"></iframe>
-  <script src="/assets/i18n/en.js?v=20261219r2"></script>
-  <script src="/assets/config.js?v=20261219r2"></script>
-  <script src="/assets/site.js?v=20261219r2"></script>
+  <script src="/assets/i18n/en.js?v=20261219r3"></script>
+  <script src="/assets/config.js?v=20261219r3"></script>
+  <script src="/assets/site.js?v=20261219r3"></script>
   <script>
     (function () {
       var demarre = false;
@@ -224,6 +301,6 @@
       });
     })();
   </script>
-  <script type="module" src="/detecteur/app.js?v=20261219r2"></script>
+  <script type="module" src="/detecteur/app.js?v=20261219r3"></script>
 </body>
 </html>

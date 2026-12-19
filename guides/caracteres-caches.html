@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <script src="../assets/theme-init.js?v=20261219r2"></script>
+  <script src="../assets/theme-init.js?v=20261219r3"></script>
   <title data-suffix=" — Caractères cachés et texte blanc : repérer un document altéré">Alinéa — Caractères cachés et texte blanc : repérer un document altéré</title>
   <meta name="description" content="Caractères cachés, lettres déguisées et texte blanc dans un .docx : ce que le détecteur repère, pourquoi le PDF les perd souvent, et comment lire le signal.">
   <meta name="google-adsense-account" content="ca-pub-7755631380768066">
@@ -25,7 +25,7 @@
   <meta name="theme-color" content="#141210" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon.ico" sizes="any">
-  <link rel="stylesheet" href="../assets/site.css?v=20261219r2">
+  <link rel="stylesheet" href="../assets/site.css?v=20261219r3">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -34,7 +34,7 @@
     "description": "Caractères cachés, lettres déguisées et texte blanc dans un .docx : ce que le détecteur repère, pourquoi le PDF les perd souvent, et comment lire le signal.",
     "inLanguage": "fr",
     "datePublished": "2026-12-05",
-    "dateModified": "2026-12-06",
+    "dateModified": "2026-12-19",
     "mainEntityOfPage": "https://detecteuriaplagiat.com/guides/caracteres-caches.html",
     "author": {
       "@type": "Organization",
@@ -53,6 +53,39 @@
   <link rel="alternate" hreflang="en" href="https://detecteuriaplagiat.com/en/guides/caracteres-caches.html">
   <link rel="alternate" hreflang="x-default" href="https://detecteuriaplagiat.com/guides/caracteres-caches.html">
   <!--/langues-tete-->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Pourquoi un texte peut-il paraître normal et être signalé ?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Parce que certaines lettres d’un autre alphabet ressemblent aux lettres latines, et que des caractères invisibles ne se voient pas à la lecture." }
+      },
+      {
+        "@type": "Question",
+        "name": "Le texte blanc se voit-il dans un PDF ?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Pas toujours. Le texte en police blanche se repère dans le .docx d’origine. Un PDF ou une copie collée peut ne plus porter cette mise en forme." }
+      },
+      {
+        "@type": "Question",
+        "name": "Un caractère invisible prouve-t-il une intention de tromper ?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Non. Il montre une altération du texte. Il faut encore lire le passage et le contexte. Le signal n’est pas une sanction." }
+      },
+      {
+        "@type": "Question",
+        "name": "Ces caractères changent-ils le score d’IA ?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Ce sont deux lectures séparées. Un caractère caché est compté dans les textes altérés. Il ne devient pas, à lui seul, un indice d’écriture automatique." }
+      },
+      {
+        "@type": "Question",
+        "name": "Que faire si le rapport signale une lettre déguisée ?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Ouvrir le passage, comparer avec le fichier d’origine, et ne pas conclure sur le seul signal. Si le fichier a été recopié, l’altération peut venir de cette recopie." }
+      }
+    ]
+  }
+  </script>
 </head>
 <body class="page-texte">
   <a class="skip" href="#contenu">Aller au contenu</a>
@@ -81,7 +114,7 @@
   <main id="contenu" class="cadre prose" tabindex="-1">
     <p class="surtitre"><a href="./">Guides</a></p>
     <h1>Caractères cachés et texte blanc dans un document</h1>
-    <p class="article-meta">5 décembre 2026</p>
+    <p class="article-meta">19 décembre 2026</p>
 
     <p>Un document peut contenir des mots que l’œil ne lit pas. Des lettres d’un autre alphabet imitent le latin. Des caractères invisibles se glissent entre les mots. Du texte en police blanche se pose sur un fond blanc. Le but, parfois, est d’allonger un devoir, de faire échouer un copier-coller, ou de cacher une source. Parfois ce n’est qu’un accident de conversion, un copier-coller depuis une page web, ou une mise en forme mal nettoyée.</p>
     <p>La page Alinéa range ces cas à part des similitudes et à part de l’indice de style. Ce sont des propriétés du fichier, pas des questions de rédaction. Ce guide dit ce qui est cherché, dans quel format on peut le voir, et pourquoi un seul caractère ne suffit pas à conclure.</p>
@@ -106,6 +139,28 @@
     <p>Ouvrez le .docx dans le traitement de texte. Affichez les marques de mise en forme. Sélectionnez tout et regardez si une partie du texte change de couleur ou apparaît. Cherchez les symboles bizarres en changeant la police. Copiez un paragraphe dans un éditeur brut&nbsp;: les caractères invisibles y deviennent parfois visibles, ou le mot se casse.</p>
     <p>Déposez ensuite le même fichier dans l’outil, pas une copie déjà «&nbsp;nettoyée&nbsp;» si vous voulez voir l’état d’origine. Le rapport liste les types d’altération. Croisez avec le <a href="detecteur-ia-gratuit.html">fonctionnement général de la page</a>&nbsp;: un fichier peut être à la fois altéré et très régulier, ou altéré et copié. Ce sont des lignes différentes du rapport.</p>
     <p>Nettoyer un document pour le rendre lisible est légitime&nbsp;: enlever une lettre parasite, retirer un bloc blanc collé par erreur. Dissimuler une source derrière ces procédés ne l’est pas, et réécrire le style autour ne la fait pas disparaître. Si des mots viennent d’ailleurs, le geste suivant est de <a href="citer-ses-sources.html">les citer</a>, pas de les rendre plus durs à voir.</p>
+
+    <h2>Questions</h2>
+    <details class="question">
+      <summary>Pourquoi un texte peut-il paraître normal et être signalé ?</summary>
+      <p>Parce que certaines lettres d’un autre alphabet ressemblent aux lettres latines, et que des caractères invisibles ne se voient pas à la lecture.</p>
+    </details>
+    <details class="question">
+      <summary>Le texte blanc se voit-il dans un PDF ?</summary>
+      <p>Pas toujours. Le texte en police blanche se repère dans le .docx d’origine. Un PDF ou une copie collée peut ne plus porter cette mise en forme.</p>
+    </details>
+    <details class="question">
+      <summary>Un caractère invisible prouve-t-il une intention de tromper ?</summary>
+      <p>Non. Il montre une altération du texte. Il faut encore lire le passage et le contexte. Le signal n’est pas une sanction.</p>
+    </details>
+    <details class="question">
+      <summary>Ces caractères changent-ils le score d’IA ?</summary>
+      <p>Ce sont deux lectures séparées. Un caractère caché est compté dans les textes altérés. Il ne devient pas, à lui seul, un indice d’écriture automatique.</p>
+    </details>
+    <details class="question">
+      <summary>Que faire si le rapport signale une lettre déguisée ?</summary>
+      <p>Ouvrir le passage, comparer avec le fichier d’origine, et ne pas conclure sur le seul signal. Si le fichier a été recopié, l’altération peut venir de cette recopie.</p>
+    </details>
 
     <aside class="cta-article">
       <h2>Passer le texte à la page</h2>
@@ -146,7 +201,7 @@
       <p class="pied-fin">© <span class="js-marque">Alinéa</span> · Hébergé par GitHub Pages</p>
     </div>
   </footer>
-  <script src="../assets/config.js?v=20261219r2"></script>
-  <script src="../assets/site.js?v=20261219r2"></script>
+  <script src="../assets/config.js?v=20261219r3"></script>
+  <script src="../assets/site.js?v=20261219r3"></script>
 </body>
 </html>
