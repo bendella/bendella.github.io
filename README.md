@@ -12,13 +12,13 @@ Aucun build local n’est nécessaire pour les pages. Après un push sur cette b
 
 ## Langues
 
-Le français est la langue de référence. Les versions anglaise, arabe, hindi, chinoise et turque (`/en/`, `/ar/`, `/hi/`, `/zh/`, `/tr/`) sont générées à partir des pages françaises :
+Le français est la langue de référence. La version anglaise (`/en/`) est générée à partir des pages françaises. Les anciennes versions arabe, hindi, chinoise et turque ne sont plus publiées : GitHub Pages répond 404 pour ces adresses, car il ne sait pas renvoyer 410. Si le même dépôt est servi par Vercel, `vercel.json` répond 410 pour `/ar`, `/hi`, `/zh`, `/tr` et leurs sous-chemins.
 
 ```
 node outils/generer-langues.mjs
 ```
 
-Les traductions sont dans `traductions/<langue>.json` : `pages` pour les textes des pages HTML, `js` pour les messages de l’outil et du bandeau cookies (publiés dans `assets/i18n/<langue>.js`). Après une modification d’une page française ou d’un message de l’outil, ajoutez la traduction de la nouvelle phrase dans chaque fichier, puis relancez le script. S’il manque une traduction, le script s’arrête et liste les phrases ; `npm test` échoue aussi tant que les pages générées ne sont pas à jour.
+Les traductions sont dans `traductions/en.json` : `pages` pour les textes des pages HTML, `js` pour les messages de l’outil et du bandeau d’information (publiés dans `assets/i18n/en.js`). Après une modification d’une page française ou d’un message de l’outil, ajoutez la traduction de la nouvelle phrase, puis relancez le script. S’il manque une traduction, le script s’arrête et liste les phrases ; `npm test` échoue aussi tant que les pages générées ne sont pas à jour.
 
 L’indice d’IA n’est réglé que pour le français et l’anglais, et les suggestions de réécriture ne repèrent que des tournures françaises : les pages traduites le disent.
 
@@ -56,7 +56,7 @@ Aucun `npm install` : le backend n’a pas de dépendance. Fichiers à déposer 
 3. **Root Directory** : `./` (la racine du dépôt, pour que `api/recherche.js` soit détecté).
 4. **Build Command** : laisser vide.
 5. **Output Directory** : laisser vide.
-6. **Project Name** : `bendella-github-io`, pour que l’adresse corresponde à celle déjà proposée dans la page : `https://bendella-github-io.vercel.app/api/recherche`. Un autre nom fonctionne : il suffit de coller l’adresse réelle dans le champ « Adresse du service ».
+6. **Project Name** : `bendella-github-io`, pour que l’adresse corresponde à celle déjà utilisée par la page : `https://bendella-github-io.vercel.app/api/recherche`. Un autre nom fonctionne : il faut alors changer l’adresse par défaut dans `detecteur/lib/web.js`.
 7. **Environment Variables** (Production, et Preview si vous voulez) :
    - `TAVILY_API_KEY` — facultatif, utilisé en premier
    - `SERPER_API_KEY` — facultatif
@@ -64,7 +64,7 @@ Aucun `npm install` : le backend n’a pas de dépendance. Fichiers à déposer 
    - N’en mettre aucune laisse le secours DuckDuckGo.
 8. Deploy. L’endpoint est `https://<projet>.vercel.app/api/recherche` (POST JSON `{ "fragments": ["…"] }`).
 
-La page mémorise l’adresse et la case « Lancer cette recherche après l’analyse » dans le navigateur uniquement.
+La page mémorise seulement la case « Lancer cette recherche après l’analyse », dans le navigateur. L’adresse du service n’est pas affichée.
 
 ## Tests
 

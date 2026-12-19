@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <script src="/assets/theme-init.js?v=20261219r1"></script>
+  <script src="/assets/theme-init.js?v=20261219r2"></script>
   <title data-suffix=" — Analyze a text: AI, plagiarism and similarities">Alinéa — Analyze a text: AI, plagiarism and similarities</title>
   <meta name="description" content="Paste a text or drop a .docx or PDF. Free AI and plagiarism detector: automated-writing indicator, similarities, hidden characters, no sign-up.">
   <meta name="google-adsense-account" content="ca-pub-7755631380768066">
@@ -29,8 +29,8 @@
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="/assets/apple-touch.png">
-  <link rel="stylesheet" href="/assets/site.css?v=20261219r1">
-  <link rel="stylesheet" href="/detecteur/styles.css?v=20261219r1">
+  <link rel="stylesheet" href="/assets/site.css?v=20261219r2">
+  <link rel="stylesheet" href="/detecteur/styles.css?v=20261219r2">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -50,17 +50,13 @@
   <!--langues-tete-->
   <link rel="alternate" hreflang="fr" href="https://detecteuriaplagiat.com/detecteur/">
   <link rel="alternate" hreflang="en" href="https://detecteuriaplagiat.com/en/detecteur/">
-  <link rel="alternate" hreflang="ar" href="https://detecteuriaplagiat.com/ar/detecteur/">
-  <link rel="alternate" hreflang="hi" href="https://detecteuriaplagiat.com/hi/detecteur/">
-  <link rel="alternate" hreflang="zh-Hans" href="https://detecteuriaplagiat.com/zh/detecteur/">
-  <link rel="alternate" hreflang="tr" href="https://detecteuriaplagiat.com/tr/detecteur/">
   <link rel="alternate" hreflang="x-default" href="https://detecteuriaplagiat.com/detecteur/">
   <!--/langues-tete-->
 </head>
 <body class="page-outil" data-theme-app="1">
   <a class="skip" href="#contenu">Skip to content</a>
   <!--langues-barre-->
-  <div class="barre-langues"><nav class="cadre" aria-label="Language"><a href="/detecteur/" hreflang="fr" lang="fr">Français</a><a href="/en/detecteur/" hreflang="en" lang="en" aria-current="true">English</a><a href="/ar/detecteur/" hreflang="ar" lang="ar">العربية</a><a href="/hi/detecteur/" hreflang="hi" lang="hi">हिन्दी</a><a href="/zh/detecteur/" hreflang="zh-Hans" lang="zh-Hans">中文</a><a href="/tr/detecteur/" hreflang="tr" lang="tr">Türkçe</a></nav></div>
+  <div class="barre-langues"><nav class="cadre" aria-label="Language"><a href="/detecteur/" hreflang="fr" lang="fr">Français</a><a href="/en/detecteur/" hreflang="en" lang="en" aria-current="true">English</a></nav></div>
   <!--/langues-barre-->
   <header class="masthead">
     <div class="cadre masthead-int">
@@ -72,7 +68,7 @@
         <a href="/en/">Home</a>
         <a href="/en/detecteur/" aria-current="page">The tool</a>
         <a href="/en/guides/">Guides</a>
-        <a href="/a-propos.html">About</a>
+        <a href="/en/a-propos.html">About</a>
         <a href="/en/confidentialite.html">Privacy</a>
         <a href="/en/contact.html">Contact</a>
       </nav>
@@ -122,10 +118,6 @@
             <summary>Automatic web search</summary>
             <p>A small, separate service looks up the distinctive fragments and reads the text of the pages. A page only counts in the rate if the sentence really appears in it. Without this service, or if it does not answer, the local analysis and the Google links remain intact.</p>
             <label for="recherche-auto"><input id="recherche-auto" type="checkbox"> Run this search after the analysis</label>
-            <div id="recherche-adresse" hidden>
-              <label for="recherche-url">Service address</label>
-              <input id="recherche-url" type="url" inputmode="url" autocomplete="off" spellcheck="false">
-            </div>
             <div class="actions">
               <button type="button" id="recherche-lancer">Search the web</button>
             </div>
@@ -148,35 +140,6 @@
             <button type="button" class="secondaire" id="actualiser-suggestions">Refresh suggestions</button>
           </div>
           <div id="suggestions"></div>
-          <template id="llm-gabarit">
-            <section id="llm-bloc">
-              <h2>Rewrite with a language model</h2>
-              <p>The key stays in this browser. The text is only sent to the service whose address you give, and only when you start the rewrite. Many providers block direct calls from a web page: a service that allows browsers (for example OpenRouter) or a relay of your own will work. Others fail, without the key leaving this page for any recipient other than the address entered.</p>
-              <label for="llm-fournisseur">Service</label>
-              <select id="llm-fournisseur">
-                <option value="openrouter">OpenRouter (calls often accepted from the browser)</option>
-                <option value="openai">OpenAI</option>
-                <option value="mistral">Mistral</option>
-                <option value="groq">Groq</option>
-                <option value="autre">Compatible address (OpenAI)</option>
-              </select>
-              <label for="llm-base">API address</label>
-              <input id="llm-base" type="url" inputmode="url" autocomplete="off" spellcheck="false" value="https://openrouter.ai/api/v1">
-              <label for="llm-modele">Model</label>
-              <input id="llm-modele" type="text" autocomplete="off" value="openai/gpt-4o-mini">
-              <label for="llm-cle">API key</label>
-              <input id="llm-cle" type="password" autocomplete="off" spellcheck="false">
-              <label for="llm-memo"><input id="llm-memo" type="checkbox"> Remember the key on this device (localStorage). Clear it on a shared computer.</label>
-              <label for="llm-consigne">Style instruction (optional)</label>
-              <textarea id="llm-consigne" placeholder="For example: shorter, more concrete, keep a formal tone."></textarea>
-              <div class="actions">
-                <button type="button" id="llm-lancer">Suggest a rewrite</button>
-                <button type="button" class="secondaire" id="llm-oublier">Clear the key</button>
-              </div>
-              <p id="llm-etat" class="meta" role="status"></p>
-              <div id="llm-apercu"></div>
-            </section>
-          </template>
         </section>
 
         <section class="panneau" role="tabpanel" id="pan-rapport" aria-labelledby="tab-rapport" hidden>
@@ -214,12 +177,12 @@
           <a href="/en/guides/">Guides</a>
           <a href="/en/confidentialite.html">Privacy</a>
           <a href="/en/mentions-legales.html">Legal notice</a>
-          <a href="/a-propos.html">About</a>
+          <a href="/en/a-propos.html">About</a>
           <a href="/en/contact.html">Contact</a>
         </nav>
         <div>
-          <p><a class="js-email" href="mailto:contact@detecteuriaplagiat.com">contact@detecteuriaplagiat.com</a></p>
-          <button type="button" class="lien-bouton" data-cookies-ouvrir>Manage cookies</button>
+          <p><a class="js-email" href="mailto:bendella2004@gmail.com">bendella2004@gmail.com</a></p>
+          <button type="button" class="lien-bouton" data-cookies-ouvrir>Cookie information</button>
         </div>
       </div>
       <p class="pied-fin">© <span class="js-marque">Alinéa</span> · Hosted by GitHub Pages</p>
@@ -227,9 +190,9 @@
   </footer>
   <noscript><p class="cadre">This page needs JavaScript. The analysis runs in your browser; there is no version without scripts.</p></noscript>
   <iframe id="impression" title="Print preview"></iframe>
-  <script src="/assets/i18n/en.js?v=20261219r1"></script>
-  <script src="/assets/config.js?v=20261219r1"></script>
-  <script src="/assets/site.js?v=20261219r1"></script>
+  <script src="/assets/i18n/en.js?v=20261219r2"></script>
+  <script src="/assets/config.js?v=20261219r2"></script>
+  <script src="/assets/site.js?v=20261219r2"></script>
   <script>
     (function () {
       var demarre = false;
@@ -261,6 +224,6 @@
       });
     })();
   </script>
-  <script type="module" src="/detecteur/app.js?v=20261219r1"></script>
+  <script type="module" src="/detecteur/app.js?v=20261219r2"></script>
 </body>
 </html>

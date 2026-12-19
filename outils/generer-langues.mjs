@@ -1,7 +1,7 @@
 /**
  * Génère les versions traduites du site à partir des pages françaises.
  *
- *   node outils/generer-langues.mjs            écrit les pages /en/, /ar/…
+ *   node outils/generer-langues.mjs            écrit les pages /en/
  *   node outils/generer-langues.mjs --verifier  échoue si un fichier n'est pas à jour
  *
  * Les pages françaises restent la référence : on les modifie, puis on relance
@@ -9,12 +9,12 @@
  * s'affiche : rien n'est publié à moitié traduit.
  */
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { normaliser, parcourir } from "./html-textes.mjs";
 import { clesJs } from "./cles-js.mjs";
-import { LANGUES, PAGES, PAGES_FR_SEULEMENT, SITE_URL } from "./pages.mjs";
+import { LANGUES, LANGUES_RETIREES, PAGES, SITE_URL } from "./pages.mjs";
 
 const RACINE = new URL("../", import.meta.url);
 const verifier = process.argv.includes("--verifier");
@@ -181,11 +181,21 @@ function plan() {
       lignes.push(`    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE_URL}${urlLangue("fr", page)}"/>\n  </url>`);
     }
   }
-  // Pages publiées en français seulement (pas de version traduite).
-  for (const page of PAGES_FR_SEULEMENT) {
-    lignes.push(`  <url>\n    <loc>${SITE_URL}${cheminPublic(page)}</loc>\n    <lastmod>${dateFichier(page)}</lastmod>\n  </url>`);
-  }
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${lignes.join("\n")}\n</urlset>\n`;
+}
+
+function retirerLangues() {
+  for (const code of LANGUES_RETIREES) {
+    const dossier = new URL(`${code}/`, RACINE);
+    const script = new URL(`assets/i18n/${code}.js`, RACINE);
+    if (verifier) {
+      if (existsSync(dossier)) ecarts.push(`${code}/`);
+      if (existsSync(script)) ecarts.push(`assets/i18n/${code}.js`);
+      continue;
+    }
+    rmSync(dossier, { recursive: true, force: true });
+    rmSync(script, { force: true });
+  }
 }
 
 for (const page of PAGES) ecrire(page, poserBlocs(lire(page), page, "fr"));
@@ -202,6 +212,7 @@ for (const langue of LANGUES.filter((l) => l.code !== "fr")) {
   for (const page of PAGES) ecrire(`${langue.code}/${page}`, traduirePage(page, langue, normalise, dicoJs));
   ecrire(`assets/i18n/${langue.code}.js`, fichierJs(langue, dicoJs));
 }
+retirerLangues();
 ecrire("sitemap.xml", plan());
 
 if (manquants.size) {

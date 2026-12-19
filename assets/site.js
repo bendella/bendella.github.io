@@ -265,7 +265,7 @@
     const barre = document.createElement("div");
     barre.className = "cookies";
     barre.setAttribute("role", "region");
-    barre.setAttribute("aria-label", T("Choix des cookies"));
+    barre.setAttribute("aria-label", T("Information sur les cookies"));
     barre.innerHTML = `<p><strong>${nom}</strong> ${ech(T("affiche des annonces Google. Dans l’Espace économique européen, au Royaume-Uni et en Suisse, Google affiche son propre message de consentement. L’outil reste utilisable."))} <a href="${ech(lienPage("confidentialite.html"))}">${ech(T("Politique de confidentialité"))}</a>.</p><div class="cookies-actions"><button type="button" data-cookies="ferme">${ech(T("Fermer"))}</button></div>`;
     const entete = document.querySelector(".masthead");
     if (entete) entete.after(barre);

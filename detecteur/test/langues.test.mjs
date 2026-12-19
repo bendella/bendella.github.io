@@ -1,7 +1,7 @@
 /**
- * Les pages traduites (/en/, /ar/, /hi/, /zh/, /tr/) sont générées depuis les
- * pages françaises. Ce test échoue si une phrase française n'a pas de
- * traduction, ou si les pages générées ne sont plus à jour.
+ * Les pages anglaises (/en/) sont générées depuis les pages françaises.
+ * Ce test échoue si une phrase française n'a pas de traduction, si les
+ * pages générées ne sont plus à jour, ou si une langue retirée est encore là.
  */
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";

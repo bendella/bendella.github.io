@@ -3,5 +3,11 @@
     "api/recherche.js": {
       "maxDuration": 10
     }
-  }
+  },
+  "routes": [
+    {
+      "src": "^/(ar|hi|zh|tr)(/.*)?$",
+      "status": 410
+    }
+  ]
 }

@@ -27,7 +27,7 @@ window.SITE = {
   baseline: "Lire un texte de près",
   // Adresse en deux morceaux : elle n’apparaît pas en clair dans le code,
   // ce qui gêne les robots qui ramassent les adresses pour le spam.
-  email: { nom: "contact", domaine: "detecteuriaplagiat.com" },
+  email: { nom: "bendella2004", domaine: "gmail.com" },
   // Pas de nom ni de ville : l’éditeur ne souhaite pas les afficher.
   // Numéro de déclaration CNDP : à remplir seulement quand la déclaration est
   // déposée. Vide, aucune mention n’est affichée (ne rien annoncer de faux).

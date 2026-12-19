@@ -247,5 +247,6 @@ window.TRADUCTIONS = {
  "Le programme n’a pas démarré. Rechargez la page.": "The program did not start. Reload the page.",
  "L’outil n’a pas démarré dans ce navigateur. Rechargez la page ; si rien ne change, mettez le navigateur à jour ou essayez Chrome ou Firefox.": "The tool did not start in this browser. Reload the page; if nothing changes, update the browser or try Chrome or Firefox.",
  "le module principal ne s’est pas exécuté": "the main module did not run",
- "En savoir plus": "Learn more"
+ "En savoir plus": "Learn more",
+ "Information sur les cookies": "Cookie information"
 };
