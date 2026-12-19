@@ -52,7 +52,7 @@
     if (!brut) return "";
     let obj;
     try { obj = JSON.parse(brut); } catch (e) { obj = null; }
-    if (!obj || (obj.choix !== "accepte" && obj.choix !== "refuse") || typeof obj.exp !== "number" || obj.exp <= Date.now()) {
+    if (!obj || obj.choix !== "ferme" || typeof obj.exp !== "number" || obj.exp <= Date.now()) {
       oublierConsentement();
       return "";
     }
@@ -169,20 +169,26 @@
     if (statique) statique.hidden = false;
   }
 
+  function scriptAdsense() {
+    return document.querySelector('script[src*="pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"]');
+  }
+
   function doitChargerScript() {
-    if (consentement() !== "accepte" || !clientPret()) return false;
-    if (pub().adsense?.auto) return true;
-    return document.querySelector("[data-pub][data-essai='1']") != null;
+    return clientPret();
   }
 
   function chargerScript() {
     if (!doitChargerScript()) return Promise.resolve(false);
-    annoncesNonPersonnalisees();
-    const deja = document.querySelector("script[data-adsense-auto]");
+    const deja = scriptAdsense();
     if (deja) {
       return new Promise((resolve) => {
-        if (deja.dataset.charge === "1") resolve(true);
-        else deja.addEventListener("load", () => resolve(true), { once: true });
+        if (deja.dataset.charge === "1" || window.adsbygoogle) {
+          deja.dataset.charge = "1";
+          resolve(true);
+          return;
+        }
+        deja.addEventListener("load", () => { deja.dataset.charge = "1"; resolve(true); }, { once: true });
+        deja.addEventListener("error", () => resolve(false), { once: true });
       });
     }
     return new Promise((resolve) => {
@@ -200,7 +206,7 @@
   function essayerAnnonce(el) {
     const nom = el.dataset.pub || "";
     const slot = slotPret(pub().adsense?.emplacements?.[nom]);
-    if (!slot || consentement() !== "accepte" || !clientPret()) return;
+    if (!slot || !clientPret()) return;
     if (el.dataset.essai === "1") return;
     annoncesNonPersonnalisees();
     el.dataset.essai = "1";
@@ -246,7 +252,7 @@
       cadre(el);
       essayerAnnonce(el);
     });
-    if (consentement() === "accepte") chargerScript();
+    chargerScript();
   }
 
   function fermerBandeau() {
@@ -260,7 +266,7 @@
     barre.className = "cookies";
     barre.setAttribute("role", "region");
     barre.setAttribute("aria-label", T("Choix des cookies"));
-    barre.innerHTML = `<p><strong>${nom}</strong> ${ech(T("peut afficher des annonces Google non personnalisées, seulement si vous acceptez. Le choix est gardé six mois au plus. Refuser laisse l’encart maison, sans script publicitaire."))} <a href="${ech(lienPage("confidentialite.html"))}">${ech(T("Politique de confidentialité"))}</a>.</p><div class="cookies-actions"><button type="button" data-cookies="refuse">${ech(T("Refuser"))}</button><button type="button" data-cookies="accepte">${ech(T("Accepter"))}</button></div>`;
+    barre.innerHTML = `<p><strong>${nom}</strong> ${ech(T("affiche des annonces Google. Dans l’Espace économique européen, au Royaume-Uni et en Suisse, Google affiche son propre message de consentement. L’outil reste utilisable."))} <a href="${ech(lienPage("confidentialite.html"))}">${ech(T("Politique de confidentialité"))}</a>.</p><div class="cookies-actions"><button type="button" data-cookies="ferme">${ech(T("Fermer"))}</button></div>`;
     const entete = document.querySelector(".masthead");
     if (entete) entete.after(barre);
     else document.body.prepend(barre);
@@ -272,15 +278,9 @@
     });
   }
   function choisir(valeur) {
-    if (valeur !== "accepte" && valeur !== "refuse") return;
-    const avant = consentement();
-    ecrireConsentement(valeur);
-    if (avant && avant !== valeur) {
-      location.reload();
-      return;
-    }
+    if (valeur !== "ferme") return;
+    ecrireConsentement("ferme");
     fermerBandeau();
-    if (valeur === "accepte") monterPublicite();
   }
 
   // Sur téléphone, les liens du menu se replient derrière un bouton « Menu ».

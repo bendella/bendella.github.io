@@ -10,7 +10,9 @@
  *   L'identifiant éditeur est déjà dans `publicite.adsense.client`.
  *   Il est aussi dans ads.txt et dans <meta name="google-adsense-account">
  *   (balise fixe, lue par Google sans JavaScript).
- *   `auto: true` charge adsbygoogle.js après le bouton « Accepter » du bandeau.
+ *   adsbygoogle.js est dans le <head> de chaque page publique, sans condition.
+ *   Le consentement européen passe par le message CMP natif de Google AdSense.
+ *   `auto: true` laisse les annonces automatiques s’appuyer sur ce script.
  *   Collez les numéros d'unités manuelles dans `emplacements` quand elles
  *   existent. Une chaîne vide laisse l'encart maison (ou un cadre « Publicité »
  *   si `maison.actif` est false). Si une unité ne se remplit pas — compte
