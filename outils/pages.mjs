@@ -5,6 +5,18 @@ export const PAGES = ["index.html", "detecteur/index.html", "confidentialite.htm
   "guides/caracteres-caches.html", "guides/citer-ses-sources.html", "guides/ameliorer-le-style.html",
   "guides/test-detecteur-ia-25-textes.html"];
 
+/** Guides publiés en français seulement. Pas de version anglaise, pas de hreflang vers /en/. */
+export const PAGES_FR = [
+  "guides/score-detection-ia-interpretation.html",
+  "guides/faux-positifs-detection-ia.html",
+  "guides/etudiant-accuse-ia-a-tort.html",
+  "guides/plagiat-similitude-ia-differences.html",
+  "guides/paraphrase-honnete-sans-plagiat.html",
+  "guides/declarer-usage-ia-memoire.html",
+  "guides/guide-enseignants-evaluation-ia.html",
+  "guides/tournures-lourdes-francais.html",
+];
+
 /** Langues retirées du site. Le générateur efface leurs pages et leurs scripts. */
 export const LANGUES_RETIREES = ["ar", "hi", "zh", "tr"];
 
