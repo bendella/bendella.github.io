@@ -14,7 +14,7 @@ import { dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { normaliser, parcourir } from "./html-textes.mjs";
 import { clesJs } from "./cles-js.mjs";
-import { LANGUES, LANGUES_RETIREES, PAGES, SITE_URL } from "./pages.mjs";
+import { LANGUES, LANGUES_RETIREES, PAGES, PAGES_FR, SITE_URL } from "./pages.mjs";
 
 const RACINE = new URL("../", import.meta.url);
 const verifier = process.argv.includes("--verifier");
@@ -54,13 +54,21 @@ function urlLangue(code, page) {
   return prefixe + cheminPublic(page);
 }
 
+function pageFrSeulement(page) {
+  return PAGES_FR.includes(page);
+}
+
 function blocTete(page) {
-  const liens = LANGUES.map((l) => `<link rel="alternate" hreflang="${l.hreflang}" href="${SITE_URL}${urlLangue(l.code, page)}">`);
+  const langues = pageFrSeulement(page) ? LANGUES.filter((l) => l.code === "fr") : LANGUES;
+  const liens = langues.map((l) => `<link rel="alternate" hreflang="${l.hreflang}" href="${SITE_URL}${urlLangue(l.code, page)}">`);
   liens.push(`<link rel="alternate" hreflang="x-default" href="${SITE_URL}${urlLangue("fr", page)}">`);
   return `<!--langues-tete-->\n  ${liens.join("\n  ")}\n  <!--/langues-tete-->`;
 }
 
 function blocBarre(page, actuelle) {
+  if (pageFrSeulement(page)) {
+    return `<!--langues-barre-->\n  <div class="barre-langues"><nav class="cadre" aria-label="Langue"><a href="${urlLangue("fr", page)}" hreflang="fr" lang="fr" aria-current="true">Français</a><a href="/en/guides/" hreflang="en" lang="en">English guides</a></nav></div>\n  <!--/langues-barre-->`;
+  }
   const liens = LANGUES.map((l) => {
     const courant = l.code === actuelle ? ' aria-current="true"' : "";
     return `<a href="${urlLangue(l.code, page)}" hreflang="${l.hreflang}" lang="${l.hreflang}"${courant}>${l.nom}</a>`;
@@ -87,6 +95,7 @@ function poserBlocs(html, page, code) {
 }
 
 const PAGES_PUBLIQUES = new Set(PAGES.map(cheminPublic).concat(PAGES.map((p) => "/" + p)));
+const PAGES_FR_PUBLIQUES = new Set(PAGES_FR.map(cheminPublic).concat(PAGES_FR.map((p) => "/" + p)));
 
 /** Rend une adresse relative absolue (depuis la racine) et l'envoie vers la bonne langue. */
 function adresse(valeur, page, code) {
@@ -96,6 +105,8 @@ function adresse(valeur, page, code) {
   let chemin = u.pathname;
   if (PAGES_PUBLIQUES.has(chemin)) {
     chemin = `/${code}${chemin.replace(/index\.html$/, "")}`;
+  } else if (PAGES_FR_PUBLIQUES.has(chemin)) {
+    chemin = cheminPublic(chemin.replace(/^\//, ""));
   }
   return chemin + u.search + u.hash;
 }
@@ -181,6 +192,11 @@ function plan() {
       lignes.push(`    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE_URL}${urlLangue("fr", page)}"/>\n  </url>`);
     }
   }
+  for (const page of PAGES_FR) {
+    lignes.push(`  <url>\n    <loc>${SITE_URL}${cheminPublic(page)}</loc>\n    <lastmod>${dateFichier(page)}</lastmod>`);
+    lignes.push(`    <xhtml:link rel="alternate" hreflang="fr" href="${SITE_URL}${cheminPublic(page)}"/>`);
+    lignes.push(`    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE_URL}${cheminPublic(page)}"/>\n  </url>`);
+  }
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${lignes.join("\n")}\n</urlset>\n`;
 }
 
@@ -199,6 +215,7 @@ function retirerLangues() {
 }
 
 for (const page of PAGES) ecrire(page, poserBlocs(lire(page), page, "fr"));
+for (const page of PAGES_FR) ecrire(page, poserBlocs(lire(page), page, "fr"));
 
 for (const langue of LANGUES.filter((l) => l.code !== "fr")) {
   const { pages: dico = {}, js: dicoJs = {} } = JSON.parse(lire(`traductions/${langue.code}.json`));

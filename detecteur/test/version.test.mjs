@@ -74,6 +74,14 @@ test("scripts et modules du site partagent une seule version de cache", () => {
     "guides/citer-ses-sources.html",
     "guides/ameliorer-le-style.html",
     "guides/test-detecteur-ia-25-textes.html",
+    "guides/score-detection-ia-interpretation.html",
+    "guides/faux-positifs-detection-ia.html",
+    "guides/etudiant-accuse-ia-a-tort.html",
+    "guides/plagiat-similitude-ia-differences.html",
+    "guides/paraphrase-honnete-sans-plagiat.html",
+    "guides/declarer-usage-ia-memoire.html",
+    "guides/guide-enseignants-evaluation-ia.html",
+    "guides/tournures-lourdes-francais.html",
   ]) {
     for (const url of urlsHtml(lire(new URL(page, SITE)))) refs.push(url);
   }
