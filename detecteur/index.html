@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <script src="../assets/theme-init.js?v=20261219r2"></script>
+  <script src="../assets/theme-init.js?v=20261219r3"></script>
   <title data-suffix=" — Analyser un texte : IA, plagiat et similitudes">Alinéa — Analyser un texte : IA, plagiat et similitudes</title>
   <meta name="description" content="Collez un texte ou déposez un .docx ou un PDF. Détecteur d’IA et de plagiat gratuit : indice d’écriture automatique, similitudes, caractères cachés, sans inscription.">
   <meta name="google-adsense-account" content="ca-pub-7755631380768066">
@@ -29,8 +29,8 @@
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="../assets/apple-touch.png">
-  <link rel="stylesheet" href="../assets/site.css?v=20261219r2">
-  <link rel="stylesheet" href="styles.css?v=20261219r2">
+  <link rel="stylesheet" href="../assets/site.css?v=20261219r3">
+  <link rel="stylesheet" href="styles.css?v=20261219r3">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -157,6 +157,83 @@
       <div class="pub" data-pub="outil" data-nosnippet></div>
     </aside>
   </div>
+  <section class="cadre prose lecture-outil" aria-labelledby="titre-lecture">
+    <p class="surtitre">Lire le résultat</p>
+    <h2 id="titre-lecture">Ce que les quatre lectures regardent</h2>
+    <p>La page ne rend pas un verdict. Elle pose quatre lectures sur le même texte, et elle les laisse séparées. L’écriture automatique regarde le style&nbsp;: longueur des phrases, formules passe-partout, connecteurs en tête de phrase. Les similitudes comparent le texte aux sources que vous déposez. Les textes altérés cherchent des lettres d’un autre alphabet, des caractères invisibles, ou du texte blanc dans un .docx. La réécriture propose des phrases plus claires, une par une. Un score global existe, mais il n’est pas la somme des trois autres&nbsp;: un même mot n’est compté qu’une fois.</p>
+    <p>L’indice d’IA n’est pas un modèle entraîné sur des copies. En dessous de 50 mots, il n’est pas calculé. Avec moins de trois passages, la page montre un indice entre 0 et 1, sans pourcentage, parce qu’un seul passage signalé ferait 100&nbsp;%. Un passage dont le score interne est entre 0,40 et 0,55 est montré en zone grise et n’entre pas dans le pourcentage tant que vous ne le confirmez pas. Ces seuils appartiennent à cette page. Ils ne sont pas ceux de Compilatio ni de Turnitin.</p>
+
+    <h2>Pourquoi un score d’IA n’est pas une preuve</h2>
+    <p>Un pourcentage dit quelle part des mots analysés appartient à des passages au style très régulier, selon les règles de cette page. Il ne dit pas qui a écrit le texte. Il ne dit pas quel logiciel aurait servi. Il ne dit pas qu’il y a eu triche. Un texte humain très normé peut être signalé. Un texte généré puis réécrit sobrement peut ne rien déclencher. Une décision scolaire, administrative ou juridique ne peut pas reposer sur ce seul chiffre.</p>
+    <p>La lecture utile commence par le passage, pas par la couleur. Ouvrez ce qui est souligné. Demandez-vous si la phrase pourrait avoir été écrite ainsi par la personne, et si une source manque. Si vous n’avez pas déposé de source, le taux de similitudes reste à zéro même quand le texte reprend un cours. Ce zéro ne veut pas dire que le texte est original. Il veut dire que la page n’avait rien à comparer.</p>
+
+    <h2>Trois exemples, avec les scores du moteur</h2>
+    <p>Ces trois textes viennent de l’étude maison sur 25 textes. Les chiffres sont ceux du moteur local, sans source ajoutée.</p>
+    <p><strong>Un devoir de terrain, texte humain.</strong> Le texte H1 compte 156 mots analysés. Il obtient 0&nbsp;% d’écriture automatique, un indice moyen de 0,1, et aucun passage signalé sur 3. On y lit une heure de car, une règle trop courte, et un doute sur la cause d’un écart. Le 0&nbsp;% ne prouve pas que le texte est humain. Il dit seulement que les marques comptées par la page ne s’y accumulent pas.</p>
+    <p><strong>Un texte au style très lisse.</strong> Le texte A1 compte 146 mots. Il obtient 100&nbsp;%, un indice moyen de 0,78, et 3 passages signalés sur 3. Il répète des formules comme «&nbsp;il est important de noter&nbsp;» et des connecteurs en tête de phrase. Ce texte a été écrit pour concentrer ces marques. Le 100&nbsp;% montre que le moteur les reconnaît. Il ne montre pas que toute réponse d’un modèle serait à 100&nbsp;%.</p>
+    <p><strong>Une note humaine avec quelques formules.</strong> Le texte X6 compte 121 mots. Il obtient 40,5&nbsp;%, un indice moyen de 0,43, et 1 passage signalé sur 3. Le passage qui commence par «&nbsp;Il est important de noter que&nbsp;» porte le signal. Le reste de la note parle d’une salle sans prise et d’un tableau oublié. Coller 40,5&nbsp;% sur toute la note serait une lecture trop large. Le passage se lit, le chiffre ne tranche pas.</p>
+    <p>Le détail des 25 textes, y compris les textes trop courts pour un pourcentage, est dans l’<a href="../guides/test-detecteur-ia-25-textes.html">étude sur 25 textes</a>.</p>
+    <p>Ces trois exemples ne sont pas un échantillon de copies réelles. Ils montrent seulement comment lire un chiffre à côté du passage. H1 est à 0&nbsp;% et cela ne classe pas l’auteur. A1 est à 100&nbsp;% parce que le texte a été écrit pour répéter les marques que la page compte. X6 est à 40,5&nbsp;% parce qu’un seul passage sur trois a été signalé. Dans les trois cas, la suite est la même&nbsp;: ouvrir le passage, regarder les sources, et ne pas transformer le pourcentage en décision. Si vous devez expliquer le résultat à quelqu’un d’autre, montrez le passage souligné et dites ce que la page n’a pas comparé. Un chiffre isolé, sans cette lecture, ne suffit pas.</p>
+    <p>Les similitudes suivent la même prudence. Déposez les sources que vous avez vraiment eues sous les yeux&nbsp;: le cours, la page, l’autre copie. Une citation entre guillemets est retirée du taux, mais elle doit encore être nommée. Une recherche web, si vous la lancez, ne retient une adresse que lorsque la phrase y est retrouvée. Un lien sans la phrase reste une piste, pas une source comptée. Les textes altérés, eux, ne parlent pas du style&nbsp;: ils parlent du fichier. Une lettre d’un autre alphabet ou un caractère invisible se vérifie dans le document d’origine, surtout pour un .docx.</p>
+
+    <h2>Texte vide, texte long, petit écran</h2>
+    <p>Si vous lancez l’analyse sans texte, la page le dit et ne calcule rien. Un texte très long est analysé dans le navigateur&nbsp;: le calcul peut prendre plus de temps, et la page reste utilisable. Sur un téléphone, les onglets défilent sur le côté. Le résultat se lit sous l’onglet ouvert. Rien de tout cela n’envoie le texte au site.</p>
+
+    <h2>Questions</h2>
+    <details class="question">
+      <summary>Le pourcentage d’IA prouve-t-il qu’un modèle a écrit le texte&nbsp;?</summary>
+      <p>Non. C’est un indice de style. Il ne prouve ni l’origine, ni une faute. Il sert à choisir les passages à lire.</p>
+    </details>
+    <details class="question">
+      <summary>Pourquoi mon texte court n’a-t-il pas de pourcentage&nbsp;?</summary>
+      <p>En dessous de 50 mots, l’indice n’est pas calculé. Avec moins de trois passages, la page affiche un indice moyen, sans pourcentage.</p>
+    </details>
+    <details class="question">
+      <summary>Un texte vide est-il analysé&nbsp;?</summary>
+      <p>Non. La page demande de coller un texte ou de déposer un fichier avant de lancer l’analyse.</p>
+    </details>
+    <details class="question">
+      <summary>Le texte part-il sur un serveur&nbsp;?</summary>
+      <p>Non pour l’analyse locale. La recherche web, seulement si vous la lancez, envoie de courts fragments à un service séparé. Le détail est dans la politique de confidentialité.</p>
+    </details>
+    <details class="question">
+      <summary>La réécriture peut-elle faire baisser le score pour cacher un emprunt&nbsp;?</summary>
+      <p>Non. La réécriture sert à clarifier le style. Une source reste à citer. Une consigne qui demande de masquer un emprunt est refusée.</p>
+    </details>
+  </section>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Le pourcentage d’IA prouve-t-il qu’un modèle a écrit le texte ?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Non. C’est un indice de style. Il ne prouve ni l’origine, ni une faute. Il sert à choisir les passages à lire." }
+      },
+      {
+        "@type": "Question",
+        "name": "Pourquoi mon texte court n’a-t-il pas de pourcentage ?",
+        "acceptedAnswer": { "@type": "Answer", "text": "En dessous de 50 mots, l’indice n’est pas calculé. Avec moins de trois passages, la page affiche un indice moyen, sans pourcentage." }
+      },
+      {
+        "@type": "Question",
+        "name": "Un texte vide est-il analysé ?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Non. La page demande de coller un texte ou de déposer un fichier avant de lancer l’analyse." }
+      },
+      {
+        "@type": "Question",
+        "name": "Le texte part-il sur un serveur ?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Non pour l’analyse locale. La recherche web, seulement si vous la lancez, envoie de courts fragments à un service séparé. Le détail est dans la politique de confidentialité." }
+      },
+      {
+        "@type": "Question",
+        "name": "La réécriture peut-elle faire baisser le score pour cacher un emprunt ?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Non. La réécriture sert à clarifier le style. Une source reste à citer. Une consigne qui demande de masquer un emprunt est refusée." }
+      }
+    ]
+  }
+  </script>
   <footer class="pied">
     <div class="cadre">
       <div class="note-methode">
@@ -190,8 +267,8 @@
   </footer>
   <noscript><p class="cadre">Cette page a besoin de JavaScript. L’analyse s’exécute dans votre navigateur&nbsp;; il n’y a pas de version sans script.</p></noscript>
   <iframe id="impression" title="Aperçu d’impression"></iframe>
-  <script src="../assets/config.js?v=20261219r2"></script>
-  <script src="../assets/site.js?v=20261219r2"></script>
+  <script src="../assets/config.js?v=20261219r3"></script>
+  <script src="../assets/site.js?v=20261219r3"></script>
   <script>
     (function () {
       var demarre = false;
@@ -223,6 +300,6 @@
       });
     })();
   </script>
-  <script type="module" src="app.js?v=20261219r2"></script>
+  <script type="module" src="app.js?v=20261219r3"></script>
 </body>
 </html>

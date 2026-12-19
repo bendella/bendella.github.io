@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <script src="/assets/theme-init.js?v=20261219r2"></script>
+  <script src="/assets/theme-init.js?v=20261219r3"></script>
   <title data-suffix=" — Checking whether a text was written by ChatGPT">Alinéa — Checking whether a text was written by ChatGPT</title>
   <meta name="description" content="What a style indicator can show, and what it cannot say: neither the name of the model, nor proof, with false positives and texts that are too short.">
   <meta name="google-adsense-account" content="ca-pub-7755631380768066">
@@ -25,7 +25,7 @@
   <meta name="theme-color" content="#141210" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon.ico" sizes="any">
-  <link rel="stylesheet" href="/assets/site.css?v=20261219r2">
+  <link rel="stylesheet" href="/assets/site.css?v=20261219r3">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -34,7 +34,7 @@
     "description": "What a style indicator can show, and what it cannot say: neither the name of the model, nor proof, with false positives and texts that are too short.",
     "inLanguage": "en",
     "datePublished": "2026-12-05",
-    "dateModified": "2026-12-06",
+    "dateModified": "2026-12-19",
     "mainEntityOfPage": "https://detecteuriaplagiat.com/en/guides/verifier-texte-chatgpt.html",
     "author": {
       "@type": "Organization",
@@ -53,6 +53,39 @@
   <link rel="alternate" hreflang="en" href="https://detecteuriaplagiat.com/en/guides/verifier-texte-chatgpt.html">
   <link rel="alternate" hreflang="x-default" href="https://detecteuriaplagiat.com/guides/verifier-texte-chatgpt.html">
   <!--/langues-tete-->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Does a high score prove that ChatGPT wrote the text?",
+        "acceptedAnswer": { "@type": "Answer", "text": "No. The score looks at style habits. It does not name the software, and it does not prove that a model wrote the passage." }
+      },
+      {
+        "@type": "Question",
+        "name": "Why can a human text be flagged?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Because a very academic, administrative or very smooth text can pile up sentences of similar length and stock phrases." }
+      },
+      {
+        "@type": "Question",
+        "name": "What should I do with a passage in the grey area?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Read it. Until you confirm it, it does not enter the percentage." }
+      },
+      {
+        "@type": "Question",
+        "name": "Does a text under 50 words get a percentage?",
+        "acceptedAnswer": { "@type": "Answer", "text": "No. Below 50 words, the indicator is not calculated. With fewer than three passages, the page shows an average indicator, without a percentage." }
+      },
+      {
+        "@type": "Question",
+        "name": "Where can I see real scores on trial texts?",
+        "acceptedAnswer": { "@type": "Answer", "text": "In the in-house study of 25 texts. It publishes the figures returned by the local engine, without adjusting them." }
+      }
+    ]
+  }
+  </script>
 </head>
 <body class="page-texte">
   <a class="skip" href="#contenu">Skip to content</a>
@@ -81,7 +114,7 @@
   <main id="contenu" class="cadre prose" tabindex="-1">
     <p class="surtitre"><a href="/en/guides/">Guides</a></p>
     <h1>How to check whether a text was written by ChatGPT</h1>
-    <p class="article-meta">5 December 2026</p>
+    <p class="article-meta">19 December 2026</p>
 
     <p>The question comes up often: was this paragraph written by ChatGPT? We would like a yes or no answer. No public page can give it reliably, and this one cannot either. A style indicator says something about the form of the text. It does not say which product produced it, nor even whether it was produced by a model.</p>
     <p>ChatGPT, Claude, Gemini, a smaller model, a human text edited in a word processor, a mix of both: the file you paste does not carry that label. This guide explains what can be looked at, where errors are common, and how the Alinéa page presents its own indicator so as not to turn a doubt into an accusation.</p>
@@ -109,6 +142,28 @@
     <h2>A way to check without accusing too fast</h2>
     <p>First read the text as a reader, before any score. Note what is personal, dated, local, or on the contrary entirely general. Then drop the passage into the tool, with the sources if you have them. Look at the passages one by one, not just the percentage. Set the grey zone aside until you have a reason to confirm it. If the text is short, treat the average indicator as a weak signal.</p>
     <p>Leave room for uncertainty. Saying “this passage has the style of a very smooth text” is often defensible. Saying “this was written by ChatGPT” almost never is, on the basis of a single indicator. This page’s <a href="/en/guides/detecteur-ia-gratuit.html">free detector</a> is made for the first sentence, not for the second.</p>
+
+    <h2>Questions</h2>
+    <details class="question">
+      <summary>Does a high score prove that ChatGPT wrote the text?</summary>
+      <p>No. The score looks at style habits. It does not name the software, and it does not prove that a model wrote the passage.</p>
+    </details>
+    <details class="question">
+      <summary>Why can a human text be flagged?</summary>
+      <p>Because a very academic, administrative or very smooth text can pile up sentences of similar length and stock phrases.</p>
+    </details>
+    <details class="question">
+      <summary>What should I do with a passage in the grey area?</summary>
+      <p>Read it. Until you confirm it, it does not enter the percentage.</p>
+    </details>
+    <details class="question">
+      <summary>Does a text under 50 words get a percentage?</summary>
+      <p>No. Below 50 words, the indicator is not calculated. With fewer than three passages, the page shows an average indicator, without a percentage.</p>
+    </details>
+    <details class="question">
+      <summary>Where can I see real scores on trial texts?</summary>
+      <p>In the in-house study of 25 texts. It publishes the figures returned by the local engine, without adjusting them.</p>
+    </details>
 
     <aside class="cta-article">
       <h2>Give the text to the page</h2>
@@ -149,8 +204,8 @@
       <p class="pied-fin">© <span class="js-marque">Alinéa</span> · Hosted by GitHub Pages</p>
     </div>
   </footer>
-  <script src="/assets/i18n/en.js?v=20261219r2"></script>
-  <script src="/assets/config.js?v=20261219r2"></script>
-  <script src="/assets/site.js?v=20261219r2"></script>
+  <script src="/assets/i18n/en.js?v=20261219r3"></script>
+  <script src="/assets/config.js?v=20261219r3"></script>
+  <script src="/assets/site.js?v=20261219r3"></script>
 </body>
 </html>

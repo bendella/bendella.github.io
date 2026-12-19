@@ -610,6 +610,11 @@ a.pub-maison:hover .pub-titre { text-decoration: underline; text-underline-offse
 }
 section[id], .question { scroll-margin-top: 84px; }
 
+.tableau-defile { overflow-x: auto; margin: 1rem 0 1.4rem; }
+.tableau-etude { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+.tableau-etude caption { text-align: left; color: var(--encre-douce); margin-bottom: 0.4rem; }
+.tableau-etude th, .tableau-etude td { border-bottom: 1px solid var(--filet); padding: 0.4rem 0.5rem; text-align: left; vertical-align: top; }
+.lecture-outil { padding-bottom: 36px; }
 .prose { padding: 28px 0 48px; max-width: 72ch; }
 .prose h1 { margin-bottom: 12px; }
 .liste-guides { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--filet); }

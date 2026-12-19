@@ -73,6 +73,7 @@ test("scripts et modules du site partagent une seule version de cache", () => {
     "guides/caracteres-caches.html",
     "guides/citer-ses-sources.html",
     "guides/ameliorer-le-style.html",
+    "guides/test-detecteur-ia-25-textes.html",
   ]) {
     for (const url of urlsHtml(lire(new URL(page, SITE)))) refs.push(url);
   }
@@ -84,5 +85,5 @@ test("scripts et modules du site partagent une seule version de cache", () => {
     versions.add(m[1]);
   }
   assert.equal(versions.size, 1);
-  assert.equal([...versions][0], "20261219r2");
+  assert.equal([...versions][0], "20261219r3");
 });

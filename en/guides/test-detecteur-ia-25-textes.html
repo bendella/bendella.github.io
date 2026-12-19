@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="/assets/theme-init.js?v=20261219r3"></script>
+  <title data-suffix=" — In-house test of the AI detector on 25 texts">Alinéa — In-house test of the AI detector on 25 texts</title>
+  <meta name="description" content="Twenty-five French texts run through Alinéa’s local engine. Real scores, texts that are too short, a false positive, and the limits of the style indicator.">
+  <meta name="google-adsense-account" content="ca-pub-7755631380768066">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7755631380768066" crossorigin="anonymous"></script>
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://detecteuriaplagiat.com/en/guides/test-detecteur-ia-25-textes.html">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="Alinéa">
+  <meta property="og:title" content="Alinéa — In-house test of the AI detector on 25 texts" data-suffix=" — In-house test of the AI detector on 25 texts">
+  <meta property="og:description" content="Twenty-five French texts run through Alinéa’s local engine. Real scores, texts that are too short, a false positive, and the limits of the style indicator.">
+  <meta property="og:url" content="https://detecteuriaplagiat.com/en/guides/test-detecteur-ia-25-textes.html">
+  <meta property="og:image" content="https://detecteuriaplagiat.com/assets/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Alinéa — In-house test of the AI detector on 25 texts" data-suffix=" — In-house test of the AI detector on 25 texts">
+  <meta name="twitter:description" content="Twenty-five French texts run through Alinéa’s local engine. Real scores, texts that are too short, a false positive, and the limits of the style indicator.">
+  <meta name="twitter:image" content="https://detecteuriaplagiat.com/assets/og.png">
+  <meta name="theme-color" content="#f3efe6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#141210" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="stylesheet" href="/assets/site.css?v=20261219r3">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "In-house test of the AI detector on 25 texts",
+    "description": "Twenty-five French texts run through Alinéa’s local engine. Real scores, texts that are too short, a false positive, and the limits of the style indicator.",
+    "inLanguage": "en",
+    "datePublished": "2026-12-19",
+    "dateModified": "2026-12-19",
+    "mainEntityOfPage": "https://detecteuriaplagiat.com/en/guides/test-detecteur-ia-25-textes.html",
+    "author": {
+      "@type": "Organization",
+      "name": "Alinéa",
+      "url": "https://detecteuriaplagiat.com/en/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Alinéa",
+      "url": "https://detecteuriaplagiat.com/en/"
+    }
+  }
+  </script>
+  <!--langues-tete-->
+  <link rel="alternate" hreflang="fr" href="https://detecteuriaplagiat.com/guides/test-detecteur-ia-25-textes.html">
+  <link rel="alternate" hreflang="en" href="https://detecteuriaplagiat.com/en/guides/test-detecteur-ia-25-textes.html">
+  <link rel="alternate" hreflang="x-default" href="https://detecteuriaplagiat.com/guides/test-detecteur-ia-25-textes.html">
+  <!--/langues-tete-->
+</head>
+<body class="page-texte">
+  <a class="skip" href="#contenu">Skip to content</a>
+  <!--langues-barre-->
+  <div class="barre-langues"><nav class="cadre" aria-label="Language"><a href="/guides/test-detecteur-ia-25-textes.html" hreflang="fr" lang="fr">Français</a><a href="/en/guides/test-detecteur-ia-25-textes.html" hreflang="en" lang="en" aria-current="true">English</a></nav></div>
+  <!--/langues-barre-->
+  <header class="masthead">
+    <div class="cadre masthead-int">
+      <a class="logo" href="/en/">
+        <img src="/assets/logo.svg" width="36" height="36" alt="">
+        <span class="logo-nom js-marque">Alinéa</span>
+      </a>
+      <nav aria-label="Navigation">
+        <a href="/en/">Home</a>
+        <a href="/en/detecteur/">The tool</a>
+        <a href="/en/guides/">Guides</a>
+        <a href="/en/a-propos.html">About</a>
+        <a href="/en/confidentialite.html">Privacy</a>
+      </nav>
+      <div class="masthead-actions">
+        <button type="button" class="secondaire" id="theme" aria-pressed="false">Dark theme</button>
+        <a class="bouton" href="/en/detecteur/">Analyze a text</a>
+      </div>
+    </div>
+  </header>
+  <main id="contenu" class="cadre prose" tabindex="-1">
+    <p class="surtitre"><a href="/en/guides/">Guides</a></p>
+    <h1>In-house test of the AI detector on 25 texts</h1>
+    <p class="article-meta">19 December 2026</p>
+
+    <p>This study runs 25 French texts through Alinéa’s local engine, the one the tool page runs in the browser. No percentage below was estimated by hand. Each score comes from that run, with no source added and no web search. The similarity rate therefore stays at zero: the study looks at the automated-writing indicator and, for one text, at invisible characters.</p>
+    <p>The texts were written for this test. They do not come from a corpus of student papers, nor from a real output of a chat service. The eight “synthetic style” texts deliberately reuse habits that the engine counts: stock phrases, connectors at the start of a sentence, regular rhythm. A high score on these texts shows that the engine recognises those habits. It does not show that every model answer would get the same figure.</p>
+
+    <h2>Method</h2>
+    <p>The engine splits the text into passages. Below 50 words, it does not calculate an indicator. If it gets fewer than three passages, it shows an average indicator between 0 and 1, without a percentage, because a single flagged passage would push the rate to 100%. From three passages on, the percentage is the share of words belonging to passages classed as rather generated. A passage enters that class when its internal score reaches 0.55. Between 0.40 and 0.55, it is in the grey area and does not enter the percentage.</p>
+    <p>The 25 texts are split as follows: 8 texts written as ordinary human texts, 8 texts in a synthetic style, and 9 edge cases. The edge cases include a smooth draft later revised, a legal letter, a bullet list, short texts, a text with zero-width characters, a human note that borrows a few phrases, and a paper with a quotation.</p>
+    <p>The script that runs the calculation again is a working file of the repository. It is not published with the site. The texts themselves are summarised here by their title and their result. Running the calculation again on the same texts must give the same figures: the engine draws nothing at random.</p>
+
+    <h2>Results</h2>
+    <div class="tableau-defile">
+      <table class="tableau-etude">
+        <caption>Scores returned by the local engine, with no comparison source.</caption>
+        <thead>
+          <tr><th>No.</th><th>Text</th><th>Group</th><th>Words analysed</th><th>AI score</th><th>Average indicator</th><th>Flagged passages</th><th>Altered text</th></tr>
+        </thead>
+        <tbody>
+        <tr><td>H1</td><td>Student paper on a field trip</td><td>Human</td><td>156</td><td>0 %</td><td>0,1</td><td>0 / 3</td><td>0 %</td></tr>
+        <tr><td>H2</td><td>Technical note on a circuit breaker</td><td>Human</td><td>145</td><td>0 %</td><td>0,26</td><td>0 / 3</td><td>0 %</td></tr>
+        <tr><td>H3</td><td>Local news brief</td><td>Human</td><td>115</td><td>indicator 0.38</td><td>0,38</td><td>0 / 2</td><td>0 %</td></tr>
+        <tr><td>H4</td><td>Informal blog post</td><td>Human</td><td>144</td><td>0 %</td><td>0,07</td><td>0 / 3</td><td>0 %</td></tr>
+        <tr><td>H5</td><td>Administrative letter</td><td>Human</td><td>116</td><td>indicator 0.19</td><td>0,19</td><td>0 / 2</td><td>0 %</td></tr>
+        <tr><td>H6</td><td>Short original literary text</td><td>Human</td><td>128</td><td>0 %</td><td>0,22</td><td>0 / 3</td><td>0 %</td></tr>
+        <tr><td>H7</td><td>Lab notebook</td><td>Human</td><td>138</td><td>0 %</td><td>0,12</td><td>0 / 3</td><td>0 %</td></tr>
+        <tr><td>H8</td><td>Notes from an oral interview</td><td>Human</td><td>128</td><td>0 %</td><td>0,3</td><td>0 / 3</td><td>0 %</td></tr>
+        <tr><td>A1</td><td>Text with a regular rhythm and stock phrases</td><td>Synthetic style</td><td>146</td><td>100 %</td><td>0,78</td><td>3 / 3</td><td>0 %</td></tr>
+        <tr><td>A2</td><td>Generic presentation of a tool</td><td>Synthetic style</td><td>133</td><td>100 %</td><td>0,68</td><td>3 / 3</td><td>0 %</td></tr>
+        <tr><td>A3</td><td>Very smooth school text</td><td>Synthetic style</td><td>134</td><td>100 %</td><td>0,76</td><td>3 / 3</td><td>0 %</td></tr>
+        <tr><td>A4</td><td>Generic company note</td><td>Synthetic style</td><td>132</td><td>100 %</td><td>0,78</td><td>3 / 3</td><td>0 %</td></tr>
+        <tr><td>A5</td><td>Text on the environment, repeated phrases</td><td>Synthetic style</td><td>130</td><td>100 %</td><td>0,76</td><td>3 / 3</td><td>0 %</td></tr>
+        <tr><td>A6</td><td>Text on health, connectors at the start</td><td>Synthetic style</td><td>134</td><td>100 %</td><td>0,75</td><td>3 / 3</td><td>0 %</td></tr>
+        <tr><td>A7</td><td>Text on the city, sentences of similar length</td><td>Synthetic style</td><td>135</td><td>100 %</td><td>0,78</td><td>3 / 3</td><td>0 %</td></tr>
+        <tr><td>A8</td><td>Text on reading, same mould</td><td>Synthetic style</td><td>132</td><td>100 %</td><td>0,76</td><td>3 / 3</td><td>0 %</td></tr>
+        <tr><td>X1</td><td>Smooth draft, then revised by hand</td><td>Hybrid</td><td>151</td><td>0 %</td><td>0,25</td><td>0 / 3</td><td>0 %</td></tr>
+        <tr><td>X2</td><td>Highly formal legal French</td><td>Hybrid</td><td>136</td><td>0 %</td><td>0,3</td><td>0 / 3</td><td>0 %</td></tr>
+        <tr><td>X3</td><td>Text made mostly of bullets</td><td>Hybrid</td><td>95</td><td>indicator 0.14</td><td>0,14</td><td>0 / 2</td><td>0 %</td></tr>
+        <tr><td>X4</td><td>Short text, under one hundred words</td><td>Hybrid</td><td>52</td><td>indicator 0.03</td><td>0,03</td><td>0 / 1</td><td>0 %</td></tr>
+        <tr><td>X5</td><td>Text with zero-width characters</td><td>Hybrid</td><td>100</td><td>indicator 0.23</td><td>0,23</td><td>0 / 2</td><td>24 %</td></tr>
+        <tr><td>X6</td><td>Human text with a few stock phrases</td><td>Hybrid</td><td>121</td><td>40,5 %</td><td>0,43</td><td>1 / 3</td><td>0 %</td></tr>
+        <tr><td>X7</td><td>Very short instruction, below the calculation threshold</td><td>Hybrid</td><td>12</td><td>not calculated</td><td>—</td><td>0 / 0</td><td>0 %</td></tr>
+        <tr><td>X8</td><td>Translated text, calqued sentences</td><td>Hybrid</td><td>115</td><td>indicator 0.19</td><td>0,19</td><td>0 / 2</td><td>0 %</td></tr>
+        <tr><td>X9</td><td>Student paper with quotations and opinion</td><td>Hybrid</td><td>148</td><td>0 %</td><td>0,19</td><td>0 / 3</td><td>0 %</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>What the three groups give</h2>
+    <p>Of the 8 human texts, 6 have enough passages for a percentage. Those 6 percentages are all 0%. The other two, the news brief and the administrative letter, have only two passages: the engine shows an indicator of 0.38 and of 0.19, without a percentage. None of these 8 texts has a passage classed as rather generated.</p>
+    <p>Of the 8 texts in a synthetic style, all 8 percentages are 100%. Each text has three passages, and all three are classed as rather generated. The average indicator runs from 0.68 to 0.78. This result is clear, and it is also narrow: these texts were built with the phrases the engine looks for. A model text written more soberly might not produce this table.</p>
+    <p>Of the 9 edge cases, 4 have a percentage. Three are 0%: the revised draft, the legal letter, and the paper with a quotation. The fourth, the human note that borrows a few phrases, is 40.5%, with 1 flagged passage out of 3. The other five have no percentage: four are split into too few passages to reach three, and the 12-word instruction is below the 50-word threshold, so the indicator is not calculated.</p>
+
+    <h2>The false positive in this series</h2>
+    <p>The only non-zero percentage outside the synthetic texts is that of X6, 40.5%. This text was written as a human note. It nevertheless begins with “It is important to note that”, then “Moreover” and “In conclusion”. One passage out of three was classed as rather generated. The other two were not. The percentage does not say that the whole note is generated. It says that one passage concentrates enough of those marks to pass the threshold.</p>
+    <p>This is the useful false positive of this series: a person can write those phrases. The right move is not to take 40.5% as proof. It is to open the flagged passage and read whether it resembles the rest of the note. Here, the rest of the note talks about a room with no socket and a forgotten table of costs. That detail does not clear the flagged passage. It only stops the figure from being stuck on the whole text.</p>
+
+    <h2>Formal French, in this series</h2>
+    <p>The legal letter X2 scored 0%, with an average indicator of 0.3 and no flagged passage. The administrative letter H5 did not even get a percentage: two passages, indicator 0.19. This series therefore does not show a false positive on legal or administrative French. It would be false to write the opposite.</p>
+    <p>The mechanism stays the same. A highly formal text can line up sentences of similar length, impersonal turns and few spoken marks. If those traits pile up in a passage, that passage’s score rises. In X2, they did not rise to the threshold. Another formal text, longer or more repetitive, might behave differently. This study does not measure that, so it does not claim it.</p>
+
+    <h2>What the engine did not treat as an origin</h2>
+    <p>Draft X1 was first written with smooth phrases, then revised with facts: a screwdriver that could not be found, 41 °C, a second measurement at 42 °C. The engine gives it 0%. If one judged the origin of the first draft, this would be a missed text. The engine does not judge origin. It judges the style of the text it is given. A text revised until it loses the marks the engine counts stops being flagged. That is a limit of the indicator, not a permission to hide a source.</p>
+    <p>None of the 8 synthetic texts was missed in this series: all 8 are at 100%. Again, the series is small and constructed. It does not allow a general success rate to be announced.</p>
+
+    <h2>Short texts and invisible characters</h2>
+    <p>X7, 12 words, receives no indicator. X4, 52 words, receives an indicator of 0.03 and no percentage, because it has only one passage. X3, 95 words, and X8, 115 words, also stay under three passages. A short text can therefore be read without a percentage appearing. This is not a display omission. It is the rule that avoids 100% on a single passage.</p>
+    <p>X5 contains two zero-width characters. The engine analysed 100 words and marked 24% of the text as altered, with two findings of an invisible character. The AI indicator of this text remains an indicator of 0.23, without a percentage. The two readings are separate: a hidden character does not, by itself, become a sign of automated writing.</p>
+
+    <h2>What a reader can do with this</h2>
+    <ul>
+      <li>Read the flagged passage before the percentage. In X6, only one passage out of three carries the 40.5%.</li>
+      <li>Do not treat 0% as proof of human writing. X1 is at 0% after revision, and the human texts in this series are also at 0%.</li>
+      <li>Do not treat 100% as proof of origin. The 8 texts at 100% were written to concentrate the marks the engine counts.</li>
+      <li>Be wary of a text too short for a percentage. The absence of a percentage is not a green light.</li>
+      <li>Look at the altered-text reading separately. In X5, the useful signal is the invisible character, not the style indicator.</li>
+    </ul>
+    <p>The tool replaces neither Compilatio, nor Turnitin, nor a person’s reading. A result is checked against the text, the sources and the context. The rewriting offered by the page is for clarifying the style. It is not for lowering an indicator in order to hide a borrowing.</p>
+
+    <h2>Questions</h2>
+    <details class="question">
+      <summary>Are these 25 texts enough to validate the detector?</summary>
+      <p>No. It is an in-house test, on texts written for the study. It shows how the engine behaves on these 25 texts. It does not measure an error rate on real papers.</p>
+    </details>
+    <details class="question">
+      <summary>Why do some texts have no percentage?</summary>
+      <p>Below 50 words, the indicator is not calculated. With fewer than three passages, the page shows an average indicator, without a percentage. That is the case for H3, H5, X3, X4, X5 and X8. X7, with 12 words, has no indicator.</p>
+    </details>
+    <details class="question">
+      <summary>Can a human text go above 0%?</summary>
+      <p>Yes. In this series, note X6, written as a human text with a few stock phrases, scores 40.5%. One passage out of three is flagged.</p>
+    </details>
+    <details class="question">
+      <summary>Was legal French flagged here?</summary>
+      <p>No. The legal letter X2 scores 0%, and the administrative letter H5 has no percentage. This series does not show a false positive on these two texts.</p>
+    </details>
+    <details class="question">
+      <summary>Can the calculation be run again?</summary>
+      <p>Yes. The engine is deterministic. The same texts, with no source added, give the same scores again. The detail of the thresholds is explained in the guide on checking a text.</p>
+    </details>
+
+    <aside class="cta-article">
+      <h2>Run a text through the page</h2>
+      <p>Paste a passage or drop a file. The calculation stays in the browser. Nothing is proof: the report helps you read, not decide.</p>
+      <a class="bouton" href="/en/detecteur/">Open the tool</a>
+    </aside>
+    <nav class="article-liens" aria-label="Other guides">
+      <h2>See also</h2>
+      <ul>
+        <li><a href="/en/guides/verifier-texte-chatgpt.html">Checking whether a text was written by ChatGPT</a></li>
+        <li><a href="/en/guides/detecteur-ia-gratuit.html">Free AI detector, no sign-up</a></li>
+        <li><a href="/en/a-propos.html">About Alinéa</a></li>
+      </ul>
+    </nav>
+  </main>
+  <footer class="pied">
+    <div class="cadre">
+      <div class="pied-grille">
+        <div>
+          <a class="logo" href="/en/">
+            <img src="/assets/logo.svg" width="36" height="36" alt="">
+            <span class="js-marque">Alinéa</span>
+          </a>
+          <p class="js-baseline">Reading a text closely</p>
+        </div>
+        <nav aria-label="Footer">
+          <a href="/en/detecteur/">The tool</a>
+          <a href="/en/guides/">Guides</a>
+          <a href="/en/confidentialite.html">Privacy</a>
+          <a href="/en/a-propos.html">About</a>
+          <a href="/en/contact.html">Contact</a>
+        </nav>
+        <div>
+          <p><a class="js-email" href="mailto:bendella2004@gmail.com">bendella2004@gmail.com</a></p>
+          <button type="button" class="lien-bouton" data-cookies-ouvrir>Cookie information</button>
+        </div>
+      </div>
+      <p class="pied-fin">© <span class="js-marque">Alinéa</span> · Hosted by GitHub Pages</p>
+    </div>
+  </footer>
+  <script src="/assets/i18n/en.js?v=20261219r3"></script>
+  <script src="/assets/config.js?v=20261219r3"></script>
+  <script src="/assets/site.js?v=20261219r3"></script>
+</body>
+</html>

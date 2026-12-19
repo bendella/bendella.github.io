@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <script src="../assets/theme-init.js?v=20261219r2"></script>
+  <script src="../assets/theme-init.js?v=20261219r3"></script>
   <title data-suffix=" — Vérifier si un texte a été écrit par ChatGPT">Alinéa — Vérifier si un texte a été écrit par ChatGPT</title>
   <meta name="description" content="Ce qu’un indice de style peut montrer, et ce qu’il ne peut pas dire : ni le nom du modèle, ni une preuve, avec les faux positifs et les textes trop courts.">
   <meta name="google-adsense-account" content="ca-pub-7755631380768066">
@@ -25,7 +25,7 @@
   <meta name="theme-color" content="#141210" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon.ico" sizes="any">
-  <link rel="stylesheet" href="../assets/site.css?v=20261219r2">
+  <link rel="stylesheet" href="../assets/site.css?v=20261219r3">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -34,7 +34,7 @@
     "description": "Ce qu’un indice de style peut montrer, et ce qu’il ne peut pas dire : ni le nom du modèle, ni une preuve, avec les faux positifs et les textes trop courts.",
     "inLanguage": "fr",
     "datePublished": "2026-12-05",
-    "dateModified": "2026-12-06",
+    "dateModified": "2026-12-19",
     "mainEntityOfPage": "https://detecteuriaplagiat.com/guides/verifier-texte-chatgpt.html",
     "author": {
       "@type": "Organization",
@@ -53,6 +53,39 @@
   <link rel="alternate" hreflang="en" href="https://detecteuriaplagiat.com/en/guides/verifier-texte-chatgpt.html">
   <link rel="alternate" hreflang="x-default" href="https://detecteuriaplagiat.com/guides/verifier-texte-chatgpt.html">
   <!--/langues-tete-->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Un score élevé prouve-t-il que ChatGPT a écrit le texte ?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Non. Le score regarde des habitudes de style. Il ne nomme pas le logiciel, et il ne prouve pas qu’un modèle a écrit le passage." }
+      },
+      {
+        "@type": "Question",
+        "name": "Pourquoi un texte humain peut-il être signalé ?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Parce qu’un texte très scolaire, administratif ou très lisse peut accumuler des phrases de longueur proche et des formules toutes faites." }
+      },
+      {
+        "@type": "Question",
+        "name": "Que faire d’un passage en zone grise ?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Le lire. Tant que vous ne le confirmez pas, il n’entre pas dans le pourcentage." }
+      },
+      {
+        "@type": "Question",
+        "name": "Un texte de moins de 50 mots reçoit-il un pourcentage ?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Non. En dessous de 50 mots, l’indice n’est pas calculé. Avec moins de trois passages, la page montre un indice moyen, sans pourcentage." }
+      },
+      {
+        "@type": "Question",
+        "name": "Où voir des scores réels sur des textes d’essai ?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Dans l’étude maison sur 25 textes. Elle publie les chiffres rendus par le moteur local, sans les arranger." }
+      }
+    ]
+  }
+  </script>
 </head>
 <body class="page-texte">
   <a class="skip" href="#contenu">Aller au contenu</a>
@@ -81,7 +114,7 @@
   <main id="contenu" class="cadre prose" tabindex="-1">
     <p class="surtitre"><a href="./">Guides</a></p>
     <h1>Comment vérifier si un texte a été écrit par ChatGPT</h1>
-    <p class="article-meta">5 décembre 2026</p>
+    <p class="article-meta">19 décembre 2026</p>
 
     <p>La question revient souvent&nbsp;: ce paragraphe a-t-il été écrit par ChatGPT&nbsp;? On aimerait une réponse oui ou non. Aucune page publique ne peut la donner de façon sûre, et celle-ci non plus. Un indice de style dit quelque chose sur la forme du texte. Il ne dit pas quel produit l’a produit, ni même s’il a été produit par un modèle.</p>
     <p>ChatGPT, Claude, Gemini, un modèle plus petit, un texte humain repris dans un éditeur, un mélange des deux&nbsp;: le fichier que vous collez ne porte pas cette étiquette. Ce guide explique ce que l’on peut regarder, où les erreurs sont fréquentes, et comment la page Alinéa présente son propre indice pour ne pas transformer un doute en accusation.</p>
@@ -109,6 +142,28 @@
     <h2>Une façon de vérifier sans accuser trop vite</h2>
     <p>Lisez d’abord le texte comme un lecteur, avant tout score. Repérez ce qui est personnel, daté, local, ou au contraire entièrement général. Déposez ensuite le passage dans l’outil, avec les sources si vous en avez. Regardez les passages un par un, pas le seul pourcentage. Écartez la zone grise tant que vous n’avez pas de raison de la confirmer. Si le texte est court, traitez l’indice moyen comme un signal faible.</p>
     <p>Gardez une place pour l’incertitude. Dire «&nbsp;ce passage a le style d’un texte très lisse&nbsp;» est souvent défendable. Dire «&nbsp;ceci a été écrit par ChatGPT&nbsp;» ne l’est presque jamais à partir d’un seul indice. Le <a href="detecteur-ia-gratuit.html">détecteur gratuit</a> de cette page est fait pour la première phrase, pas pour la seconde.</p>
+
+    <h2>Questions</h2>
+    <details class="question">
+      <summary>Un score élevé prouve-t-il que ChatGPT a écrit le texte ?</summary>
+      <p>Non. Le score regarde des habitudes de style. Il ne nomme pas le logiciel, et il ne prouve pas qu’un modèle a écrit le passage.</p>
+    </details>
+    <details class="question">
+      <summary>Pourquoi un texte humain peut-il être signalé ?</summary>
+      <p>Parce qu’un texte très scolaire, administratif ou très lisse peut accumuler des phrases de longueur proche et des formules toutes faites.</p>
+    </details>
+    <details class="question">
+      <summary>Que faire d’un passage en zone grise ?</summary>
+      <p>Le lire. Tant que vous ne le confirmez pas, il n’entre pas dans le pourcentage.</p>
+    </details>
+    <details class="question">
+      <summary>Un texte de moins de 50 mots reçoit-il un pourcentage ?</summary>
+      <p>Non. En dessous de 50 mots, l’indice n’est pas calculé. Avec moins de trois passages, la page montre un indice moyen, sans pourcentage.</p>
+    </details>
+    <details class="question">
+      <summary>Où voir des scores réels sur des textes d’essai ?</summary>
+      <p>Dans l’étude maison sur 25 textes. Elle publie les chiffres rendus par le moteur local, sans les arranger.</p>
+    </details>
 
     <aside class="cta-article">
       <h2>Passer le texte à la page</h2>
@@ -149,7 +204,7 @@
       <p class="pied-fin">© <span class="js-marque">Alinéa</span> · Hébergé par GitHub Pages</p>
     </div>
   </footer>
-  <script src="../assets/config.js?v=20261219r2"></script>
-  <script src="../assets/site.js?v=20261219r2"></script>
+  <script src="../assets/config.js?v=20261219r3"></script>
+  <script src="../assets/site.js?v=20261219r3"></script>
 </body>
 </html>

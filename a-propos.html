@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <script src="assets/theme-init.js?v=20261219r2"></script>
+  <script src="assets/theme-init.js?v=20261219r3"></script>
   <title data-suffix=" — À propos du détecteur d’IA et de plagiat">Alinéa — À propos du détecteur d’IA et de plagiat</title>
   <meta name="description" content="Alinéa est un détecteur d’IA et de plagiat gratuit dans le navigateur. Qui édite le site, les quatre lectures, leurs limites, les données et le financement.">
   <meta name="google-adsense-account" content="ca-pub-7755631380768066">
@@ -24,7 +24,7 @@
   <meta name="theme-color" content="#141210" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
-  <link rel="stylesheet" href="assets/site.css?v=20261219r2">
+  <link rel="stylesheet" href="assets/site.css?v=20261219r3">
   <!--langues-tete-->
   <link rel="alternate" hreflang="fr" href="https://detecteuriaplagiat.com/a-propos.html">
   <link rel="alternate" hreflang="en" href="https://detecteuriaplagiat.com/en/a-propos.html">
@@ -68,7 +68,7 @@
     <h2>Pourquoi ce site existe</h2>
     <p>Les outils de vérification les plus connus sont souvent réservés aux établissements abonnés. Un étudiant qui relit son mémoire, un enseignant qui cherche à comprendre un rapport, un rédacteur ou un blogueur qui vérifie l’originalité d’un texte n’y ont pas toujours accès.</p>
     <p>J’ai voulu proposer une solution simple et gratuite&nbsp;: coller un texte, le lire sous plusieurs angles, et repartir avec des indices expliqués plutôt qu’avec un verdict. Le site s’adresse donc aux étudiants, aux enseignants, aux rédacteurs et aux blogueurs.</p>
-    <p>Un score seul dit peu de choses&nbsp;: le site propose donc six <a href="guides/">guides</a> qui expliquent comment lire un indice d’écriture automatique, un taux de similitude ou un caractère caché, et comment citer correctement ses sources.</p>
+    <p>Un score seul dit peu de choses&nbsp;: le site propose donc des <a href="guides/">guides</a> qui expliquent comment lire un indice d’écriture automatique, un taux de similitude ou un caractère caché, et comment citer correctement ses sources. L’<a href="guides/test-detecteur-ia-25-textes.html">étude sur 25 textes</a> publie les scores réels du moteur local.</p>
 
     <h2>Ce que fait l’outil</h2>
     <p><a href="detecteur/">L’outil</a> accepte un texte collé ou un fichier .txt, .docx ou PDF contenant déjà du texte. Un document scanné n’est pas lu, car il n’y a pas de reconnaissance de caractères. L’analyse propose quatre lectures du même texte&nbsp;:</p>
@@ -79,6 +79,15 @@
       <li><strong>Réécriture pour la clarté.</strong> Des suggestions de style sont proposées une par une&nbsp;: clichés, tournures abstraites, rythme mécanique. Vous décidez de chaque changement. Cette aide sert à clarifier le style, pas à masquer une source&nbsp;; une consigne de ce genre est refusée.</li>
     </ul>
     <p>À la fin, un rapport HTML autonome reprend les scores, le texte annoté et les comparaisons. Il se télécharge ou s’imprime en PDF.</p>
+
+    <h2>Mission éditoriale</h2>
+    <p>Alinéa existe pour rendre une lecture possible sans compte et sans dépôt du texte. La mission n’est pas de remplacer un logiciel d’établissement. Elle est d’expliquer ce qu’un indice mesure, où il se trompe, et comment citer une source. Les guides, la page de l’outil et l’étude sur 25 textes font partie de cette mission. Un chiffre sans cette lecture serait un mauvais service.</p>
+
+    <h2>Comment l’analyse locale fonctionne</h2>
+    <p>Le texte collé, ou le texte extrait d’un fichier, est découpé dans le navigateur. La page compare ce découpage aux sources que vous ajoutez, relève des marques de style, et cherche des caractères qui ne devraient pas être là. Aucun compte n’est créé. Le texte analysé n’est pas envoyé au site et n’est pas stocké par lui. Fermer l’onglet suffit à quitter cette analyse. La recherche web est une exception volontaire&nbsp;: elle n’envoie que de courts fragments, et seulement si vous la lancez.</p>
+
+    <h2>Charte éthique</h2>
+    <p>La réécriture sert à clarifier le style&nbsp;: verbes plus concrets, rythme moins mécanique, formules moins vides. Elle ne sert jamais à contourner Turnitin, Compilatio, ou un autre outil de détection. Elle ne sert pas à effacer une source. Une consigne qui demande de masquer un emprunt est refusée. Un résultat d’Alinéa ne doit pas servir seul à sanctionner quelqu’un.</p>
 
     <h2>Les limites, dites clairement</h2>
     <p>Un détecteur donne des indices, pas des preuves. Les résultats d’<span class="js-marque">Alinéa</span> sont indicatifs et probabilistes.</p>
@@ -96,6 +105,9 @@
 
     <h2>Comment le site est financé</h2>
     <p>Le site est gratuit et le restera. Il est financé par la publicité, notamment Google AdSense. Tant que les annonces ne s’affichent pas, un encart maison occupe leur place. Utiliser l’outil ne dépend jamais de ce choix. La publicité n’a aucune influence sur les résultats de l’analyse.</p>
+
+    <h2>Erreurs et corrections</h2>
+    <p>Si un guide dit quelque chose de faux, si un score publié ne correspond plus au moteur, ou si la page se comporte mal, écrivez à <a class="js-email" href="mailto:bendella2004@gmail.com">bendella2004@gmail.com</a>. Indiquez la page et ce qui ne va pas. Une correction éditoriale est faite sur la page elle-même, avec une date de mise à jour quand le texte change. Un faux positif peut être décrit sans envoyer tout le devoir. La page <a href="contact.html">Contact</a> dit ce qu’une réponse peut couvrir, et ce qu’elle ne couvre pas.</p>
 
     <h2>Me contacter</h2>
     <p>Une erreur dans un résultat, une question sur l’outil, une remarque sur un guide ou sur la publicité&nbsp;: écrivez-moi. La page <a href="contact.html">Contact</a> indique l’adresse e-mail de l’éditeur, <a class="js-email" href="mailto:bendella2004@gmail.com">bendella2004@gmail.com</a>. Il n’y a pas de formulaire, et la réponse peut prendre quelques jours.</p>
@@ -126,7 +138,7 @@
       <p class="pied-fin">© <span class="js-marque">Alinéa</span> · Hébergé par GitHub Pages</p>
     </div>
   </footer>
-  <script src="assets/config.js?v=20261219r2"></script>
-  <script src="assets/site.js?v=20261219r2"></script>
+  <script src="assets/config.js?v=20261219r3"></script>
+  <script src="assets/site.js?v=20261219r3"></script>
 </body>
 </html>
