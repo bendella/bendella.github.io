@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <script src="/assets/theme-init.js?v=20261219r3"></script>
+  <script src="/assets/theme-init.js?v=20261220r1"></script>
   <title data-suffix=" — About the AI and plagiarism detector">Alinéa — About the AI and plagiarism detector</title>
   <meta name="description" content="Alinéa is a free AI and plagiarism detector that runs in the browser. Who publishes the site, the four readings, their limits, the data and the funding.">
   <meta name="google-adsense-account" content="ca-pub-7755631380768066">
@@ -24,7 +24,7 @@
   <meta name="theme-color" content="#141210" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
-  <link rel="stylesheet" href="/assets/site.css?v=20261219r3">
+  <link rel="stylesheet" href="/assets/site.css?v=20261220r1">
   <!--langues-tete-->
   <link rel="alternate" hreflang="fr" href="https://detecteuriaplagiat.com/a-propos.html">
   <link rel="alternate" hreflang="en" href="https://detecteuriaplagiat.com/en/a-propos.html">
@@ -83,8 +83,9 @@
     <h2>Editorial mission</h2>
     <p>Alinéa exists to make a reading possible without an account and without uploading the text. The mission is not to replace an institution’s software. It is to explain what an indicator measures, where it is wrong, and how to cite a source. The guides, the tool page and the study of 25 texts are part of that mission. A figure without that reading would be a poor service.</p>
 
-    <h2>How the local analysis works</h2>
-    <p>Pasted text, or text extracted from a file, is split in the browser. The page compares that split with the sources you add, notes style marks, and looks for characters that should not be there. No account is created. The analysed text is not sent to the site and is not stored by it. Closing the tab is enough to leave that analysis. The web search is a deliberate exception: it sends only short fragments, and only if you start it.</p>
+    <h2>What runs in the browser, and what contacts the server</h2>
+    <p>In the browser, without sending the text: the automatic-writing index, the comparison with sources you add, the search for hidden characters, and the style suggestions. Pasted text, or text extracted from a file, is split on your device. No account is created. Closing the tab is enough to leave this analysis.</p>
+    <p>The server is contacted only if you start the web search yourself. It then sends short fragments to <code>/api/recherche</code>. The whole document is not uploaded. If you do not start this search, the local analysis continues on its own. Editorial pages are simply read: they do not send your text.</p>
 
     <h2>Ethical charter</h2>
     <p>Rewriting is for clarifying the style: more concrete verbs, a less mechanical rhythm, less empty phrases. It is never used to bypass Turnitin, Compilatio, or another detection tool. It is not used to erase a source. An instruction that asks to hide a borrowing is refused. An Alinéa result must not be used alone to sanction someone.</p>
@@ -101,7 +102,7 @@
 
     <h2>Data and privacy</h2>
     <p>Pasted text and uploaded files are read in your browser: the site neither sends nor stores them. There is no account to create, no newsletter and no sale of data.</p>
-    <p>Two exceptions exist, and they depend on you. The web search, if you start it, sends short fragments to a separate service. The Google AdSense script is present on the pages. In Europe, Google shows its consent message. If no ad fills, the box shown is our own. The detail, retention periods and your rights are described in the <a href="/en/confidentialite.html">privacy policy</a>.</p>
+    <p>The web search is the only exception that sends fragments, and only if you start it. The Google AdSense script is present on the pages: that is not a sending of your text. In Europe, Google shows its consent message. If no ad fills, the slot shown is an in-house slot. The detail, retention periods and your rights are described in the <a href="/en/confidentialite.html">privacy policy</a>.</p>
 
     <h2>How the site is funded</h2>
     <p>The site is free and will stay free. It is funded by advertising, including Google AdSense. As long as ads are not shown, our own box takes their place. Using the tool never depends on that choice. Advertising has no influence on the analysis results.</p>
@@ -138,8 +139,8 @@
       <p class="pied-fin">© <span class="js-marque">Alinéa</span> · Hosted by GitHub Pages</p>
     </div>
   </footer>
-  <script src="/assets/i18n/en.js?v=20261219r3"></script>
-  <script src="/assets/config.js?v=20261219r3"></script>
-  <script src="/assets/site.js?v=20261219r3"></script>
+  <script src="/assets/i18n/en.js?v=20261220r1"></script>
+  <script src="/assets/config.js?v=20261220r1"></script>
+  <script src="/assets/site.js?v=20261220r1"></script>
 </body>
 </html>

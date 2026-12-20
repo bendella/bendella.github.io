@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <script src="/assets/theme-init.js?v=20261219r3"></script>
+  <script src="/assets/theme-init.js?v=20261220r1"></script>
   <title data-suffix=" — In-house test of the AI detector on 25 texts">Alinéa — In-house test of the AI detector on 25 texts</title>
   <meta name="description" content="Twenty-five French texts run through Alinéa’s local engine. Real scores, texts that are too short, a false positive, and the limits of the style indicator.">
   <meta name="google-adsense-account" content="ca-pub-7755631380768066">
@@ -25,7 +25,7 @@
   <meta name="theme-color" content="#141210" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon.ico" sizes="any">
-  <link rel="stylesheet" href="/assets/site.css?v=20261219r3">
+  <link rel="stylesheet" href="/assets/site.css?v=20261220r1">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -46,6 +46,39 @@
       "name": "Alinéa",
       "url": "https://detecteuriaplagiat.com/en/"
     }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Are these 25 texts enough to validate the detector?",
+        "acceptedAnswer": { "@type": "Answer", "text": "No. It is an in-house test, on texts written for the study. It shows how the engine behaves on these 25 texts. It does not measure an error rate on real papers." }
+      },
+      {
+        "@type": "Question",
+        "name": "Why do some texts have no percentage?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Below 50 words, the indicator is not calculated. With fewer than three passages, the page shows an average indicator, without a percentage. That is the case for H3, H5, X3, X4, X5 and X8. X7, with 12 words, has no indicator." }
+      },
+      {
+        "@type": "Question",
+        "name": "Can a human text go above 0%?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. In this series, note X6, written as a human text with a few stock phrases, scores 40.5%. One passage out of three is flagged." }
+      },
+      {
+        "@type": "Question",
+        "name": "Was legal French flagged here?",
+        "acceptedAnswer": { "@type": "Answer", "text": "No. The legal letter X2 scores 0%, and the administrative letter H5 has no percentage. This series does not show a false positive on these two texts." }
+      },
+      {
+        "@type": "Question",
+        "name": "Can the calculation be run again?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. The engine is deterministic. The same texts, with no source added, give the same scores again. The detail of the thresholds is explained in the guide on checking a text." }
+      }
+    ]
   }
   </script>
   <!--langues-tete-->
@@ -220,8 +253,8 @@
       <p class="pied-fin">© <span class="js-marque">Alinéa</span> · Hosted by GitHub Pages</p>
     </div>
   </footer>
-  <script src="/assets/i18n/en.js?v=20261219r3"></script>
-  <script src="/assets/config.js?v=20261219r3"></script>
-  <script src="/assets/site.js?v=20261219r3"></script>
+  <script src="/assets/i18n/en.js?v=20261220r1"></script>
+  <script src="/assets/config.js?v=20261220r1"></script>
+  <script src="/assets/site.js?v=20261220r1"></script>
 </body>
 </html>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <script src="assets/theme-init.js?v=20261219r3"></script>
+  <script src="assets/theme-init.js?v=20261220r1"></script>
   <title data-suffix=" — À propos du détecteur d’IA et de plagiat">Alinéa — À propos du détecteur d’IA et de plagiat</title>
   <meta name="description" content="Alinéa est un détecteur d’IA et de plagiat gratuit dans le navigateur. Qui édite le site, les quatre lectures, leurs limites, les données et le financement.">
   <meta name="google-adsense-account" content="ca-pub-7755631380768066">
@@ -24,7 +24,7 @@
   <meta name="theme-color" content="#141210" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
-  <link rel="stylesheet" href="assets/site.css?v=20261219r3">
+  <link rel="stylesheet" href="assets/site.css?v=20261220r1">
   <!--langues-tete-->
   <link rel="alternate" hreflang="fr" href="https://detecteuriaplagiat.com/a-propos.html">
   <link rel="alternate" hreflang="en" href="https://detecteuriaplagiat.com/en/a-propos.html">
@@ -83,8 +83,9 @@
     <h2>Mission éditoriale</h2>
     <p>Alinéa existe pour rendre une lecture possible sans compte et sans dépôt du texte. La mission n’est pas de remplacer un logiciel d’établissement. Elle est d’expliquer ce qu’un indice mesure, où il se trompe, et comment citer une source. Les guides, la page de l’outil et l’étude sur 25 textes font partie de cette mission. Un chiffre sans cette lecture serait un mauvais service.</p>
 
-    <h2>Comment l’analyse locale fonctionne</h2>
-    <p>Le texte collé, ou le texte extrait d’un fichier, est découpé dans le navigateur. La page compare ce découpage aux sources que vous ajoutez, relève des marques de style, et cherche des caractères qui ne devraient pas être là. Aucun compte n’est créé. Le texte analysé n’est pas envoyé au site et n’est pas stocké par lui. Fermer l’onglet suffit à quitter cette analyse. La recherche web est une exception volontaire&nbsp;: elle n’envoie que de courts fragments, et seulement si vous la lancez.</p>
+    <h2>Ce qui tourne dans le navigateur, et ce qui contacte le serveur</h2>
+    <p>Dans le navigateur, sans envoi du texte&nbsp;: l’indice d’écriture automatique, la comparaison avec les sources que vous ajoutez, la recherche de caractères cachés, et les suggestions de style. Le texte collé ou extrait d’un fichier est découpé sur votre appareil. Aucun compte n’est créé. Fermer l’onglet suffit à quitter cette analyse.</p>
+    <p>Le serveur n’est contacté que si vous lancez vous-même la recherche web. Elle envoie alors de courts fragments à <code>/api/recherche</code>. Le document entier n’est pas téléversé. Si vous ne lancez pas cette recherche, l’analyse locale continue seule. Les pages éditoriales, elles, sont simplement lues&nbsp;: elles n’envoient pas votre texte.</p>
 
     <h2>Charte éthique</h2>
     <p>La réécriture sert à clarifier le style&nbsp;: verbes plus concrets, rythme moins mécanique, formules moins vides. Elle ne sert jamais à contourner Turnitin, Compilatio, ou un autre outil de détection. Elle ne sert pas à effacer une source. Une consigne qui demande de masquer un emprunt est refusée. Un résultat d’Alinéa ne doit pas servir seul à sanctionner quelqu’un.</p>
@@ -101,7 +102,7 @@
 
     <h2>Données et confidentialité</h2>
     <p>Le texte collé et les fichiers déposés sont lus dans votre navigateur&nbsp;: ils ne sont ni envoyés ni stockés par le site. Il n’y a pas de compte à créer, pas de lettre d’information et pas de revente de données.</p>
-    <p>Deux exceptions existent, et elles dépendent de vous. La recherche web, si vous la lancez, envoie de courts fragments à un service séparé. Le script Google AdSense est présent sur les pages. En Europe, Google affiche son message de consentement. Si aucune annonce ne se remplit, l’encart affiché est un encart maison. Le détail, les durées de conservation et vos droits sont décrits dans la <a href="confidentialite.html">politique de confidentialité</a>.</p>
+    <p>La recherche web est la seule exception qui envoie des fragments, et seulement si vous la lancez. Le script Google AdSense est présent sur les pages&nbsp;: ce n’est pas un envoi de votre texte. En Europe, Google affiche son message de consentement. Si aucune annonce ne se remplit, l’encart affiché est un encart maison. Le détail, les durées de conservation et vos droits sont décrits dans la <a href="confidentialite.html">politique de confidentialité</a>.</p>
 
     <h2>Comment le site est financé</h2>
     <p>Le site est gratuit et le restera. Il est financé par la publicité, notamment Google AdSense. Tant que les annonces ne s’affichent pas, un encart maison occupe leur place. Utiliser l’outil ne dépend jamais de ce choix. La publicité n’a aucune influence sur les résultats de l’analyse.</p>
@@ -138,7 +139,7 @@
       <p class="pied-fin">© <span class="js-marque">Alinéa</span> · Hébergé par GitHub Pages</p>
     </div>
   </footer>
-  <script src="assets/config.js?v=20261219r3"></script>
-  <script src="assets/site.js?v=20261219r3"></script>
+  <script src="assets/config.js?v=20261220r1"></script>
+  <script src="assets/site.js?v=20261220r1"></script>
 </body>
 </html>

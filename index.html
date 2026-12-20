@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <script src="assets/theme-init.js?v=20261219r3"></script>
+  <script src="assets/theme-init.js?v=20261220r1"></script>
   <title data-suffix=" — Détecteur d’IA et de plagiat, outil gratuit dans le navigateur">Alinéa — Détecteur d’IA et de plagiat, outil gratuit dans le navigateur</title>
   <meta name="description" content="Détecteur d’IA et de plagiat Alinéa : indices d’écriture automatique, similitudes et caractères cachés. Gratuit, sans compte, l’analyse reste dans votre navigateur.">
   <meta name="google-adsense-account" content="ca-pub-7755631380768066">
@@ -31,7 +31,7 @@
   <link rel="apple-touch-icon" href="assets/apple-touch.png">
   <link rel="preload" href="assets/fonts/fraunces-600.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/figtree-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/site.css?v=20261219r3">
+  <link rel="stylesheet" href="assets/site.css?v=20261220r1">
   <link rel="prefetch" href="detecteur/">
   <script type="application/ld+json">
   {
@@ -146,71 +146,94 @@
   </header>
   <main id="contenu" tabindex="-1">
     <div class="cadre">
-      <section class="hero">
+      <section class="hero hero-compact">
         <div class="hero-texte">
           <h1>Détecteur d’IA et de plagiat gratuit</h1>
-          <p class="hero-affiche">Quatre lectures sur le <em>même</em> texte.</p>
-          <p class="lede">Indices d’écriture automatique, similitudes avec vos sources, caractères déguisés, et une réécriture pour la clarté. Le calcul reste sur votre machine.</p>
+          <p class="hero-affiche">Lire un texte, <em>puis</em> conclure.</p>
+          <p class="lede">Un outil local, et des guides pour lire un score sans le prendre pour une preuve.</p>
           <div class="hero-actions">
-            <a class="bouton" href="detecteur/">Ouvrir l’outil</a>
-            <a class="bouton secondaire" href="#demarche">Comment la page travaille</a>
+            <a class="bouton" href="detecteur/">Analyser un texte</a>
           </div>
-          <ul class="faits">
-            <li>En français</li>
-            <li>Sans compte</li>
-            <li>Rapport imprimable</li>
-          </ul>
         </div>
-        <div>
-          <div class="hero-visuel">
-            <div class="feuille" aria-hidden="true">
-              <div class="feuille-barre"><span>Copie</span><span>exemple</span></div>
-              <div class="ligne"></div>
-              <div class="ligne courte"></div>
-              <div class="ligne marque"></div>
-              <div class="ligne moy"></div>
-              <div class="ligne violet"></div>
-              <div class="ligne"></div>
-              <div class="ligne vague"></div>
-              <div class="ligne courte"></div>
-              <p class="feuille-legende">Surlignage, soulignement, vague&nbsp;: trois familles de signes, à lire ensemble.</p>
-            </div>
-            <div class="pastilles-demo" aria-hidden="true">
-              <div><strong>12&nbsp;%</strong><span>Similitudes</span></div>
-              <div><strong>18&nbsp;%</strong><span>Indice d’IA</span></div>
-              <div><strong>0&nbsp;%</strong><span>Texte altéré</span></div>
-            </div>
-          </div>
-          <p class="visuel-note">Illustration, pas un résultat</p>
+      </section>
+
+      <section class="section" id="une" aria-labelledby="titre-une">
+        <div class="section-entete">
+          <p class="surtitre">À la une</p>
+          <h2 id="titre-une">Les textes à lire d’abord</h2>
         </div>
+        <a class="carte-une carte-une-principale" href="guides/test-detecteur-ia-25-textes.html">
+          <span class="badge">Étude</span>
+          <strong>Test maison du détecteur d’IA sur 25 textes</strong>
+          <span>Scores réels du moteur local. Une note humaine à 40,5&nbsp;%, une lettre juridique à 0&nbsp;%, et des textes trop courts pour un pourcentage.</span>
+          <span class="lecture">8 min de lecture</span>
+        </a>
+        <div class="cartes-une">
+          <a class="carte-une" href="guides/score-detection-ia-interpretation.html">
+            <span class="badge">Étudiants</span>
+            <strong>Lire un score de détection d’IA</strong>
+            <span>Un pourcentage est un ratio de passages signalés, pas une preuve.</span>
+            <span class="lecture">6 min de lecture</span>
+          </a>
+          <a class="carte-une" href="guides/faux-positifs-detection-ia.html">
+            <span class="badge">Enseignants</span>
+            <strong>Faux positifs en détection d’IA</strong>
+            <span>Pourquoi un texte humain peut être signalé, et comment vérifier avant de conclure.</span>
+            <span class="lecture">5 min de lecture</span>
+          </a>
+          <a class="carte-une" href="guides/etudiant-accuse-ia-a-tort.html">
+            <span class="badge">Étudiants</span>
+            <strong>Accusé à tort d’avoir utilisé l’IA</strong>
+            <span>Historique de versions, brouillons, oral, et dialogue avec l’enseignant.</span>
+            <span class="lecture">5 min de lecture</span>
+          </a>
+          <a class="carte-une" href="guides/plagiat-similitude-ia-differences.html">
+            <span class="badge">Plagiat</span>
+            <strong>Plagiat, similitude et texte généré</strong>
+            <span>Trois notions à ne plus confondre, avec les cas où un taux haut n’est pas un plagiat.</span>
+            <span class="lecture">5 min de lecture</span>
+          </a>
+          <a class="carte-une" href="guides/guide-enseignants-evaluation-ia.html">
+            <span class="badge">Enseignants</span>
+            <strong>Évaluer un devoir face aux outils d’IA</strong>
+            <span>Une grille qualitative, des étapes, et un dialogue, sans se fier à un seul score.</span>
+            <span class="lecture">5 min de lecture</span>
+          </a>
+          <a class="carte-une" href="guides/tournures-lourdes-francais.html">
+            <span class="badge">Style</span>
+            <strong>Quinze tournures lourdes en français</strong>
+            <span>Pléonasmes, périphrases et connecteurs, avec des exemples avant et après.</span>
+            <span class="lecture">5 min de lecture</span>
+          </a>
+        </div>
+        <p><a class="bouton secondaire" href="guides/">Voir les 15 guides</a></p>
       </section>
 
       <section class="section" id="lectures" aria-labelledby="titre-lectures">
         <div class="section-entete">
           <p class="surtitre">Les quatre lectures</p>
           <h2 id="titre-lectures">Ce que la page regarde</h2>
-          <p>Un mémoire, un devoir, un article, un passage collé. Chaque lecture éclaire un aspect différent. Aucune ne tient lieu de jugement.</p>
         </div>
         <ol class="lectures">
           <li>
             <span class="num">01</span>
             <h3>Écriture automatique</h3>
-            <p>Des indices de style&nbsp;: phrases d’une longueur trop régulière, formules passe-partout, connecteurs en tête de phrase. Le pourcentage ne retient que les passages au-dessus d’un seuil, et vous pouvez corriger le classement à la main. Ce n’est pas un modèle entraîné, et ce n’est pas une preuve.</p>
+            <p>Des indices de style, pas un modèle entraîné. Le pourcentage n’est pas une preuve.</p>
           </li>
           <li>
             <span class="num">02</span>
             <h3>Similitudes</h3>
-            <p>Le texte est comparé aux sources que vous déposez&nbsp;: un cours, une page, une autre copie. Les citations entre guillemets sortent du taux. Une recherche web, si vous la lancez, interroge un service à part&nbsp;: une page ne compte que lorsque la phrase y figure vraiment.</p>
+            <p>Comparaison avec les sources que vous déposez. Les citations entre guillemets sortent du taux.</p>
           </li>
           <li>
             <span class="num">03</span>
             <h3>Textes altérés</h3>
-            <p>Lettres d’un autre alphabet qui ressemblent au latin, caractères invisibles, espaces inhabituels, texte passé en blanc dans un fichier .docx. Ce sont des manipulations du fichier, pas des questions de style.</p>
+            <p>Lettres déguisées, caractères invisibles, texte blanc dans un .docx.</p>
           </li>
           <li>
             <span class="num">04</span>
             <h3>Réécriture pour la clarté</h3>
-            <p>Des suggestions, une par une&nbsp;: clichés, tournures abstraites, rythme mécanique. Vous gardez la main sur chaque changement. C’est une aide au style. Si une idée vient d’ailleurs, la source reste à citer.</p>
+            <p>Des suggestions une par une. Une source reste à citer.</p>
           </li>
         </ol>
       </section>
@@ -290,15 +313,6 @@
         </div>
       </section>
 
-      <section class="section" id="guides" aria-labelledby="titre-guides">
-        <div class="section-entete">
-          <p class="surtitre">Guides</p>
-          <h2 id="titre-guides">Lire avant de conclure</h2>
-          <p>Des guides pour situer un indice d’écriture automatique, un taux de similitude, un caractère caché, une citation, ou une phrase à clarifier. L’étude sur 25 textes publie les scores réels du moteur local.</p>
-        </div>
-        <p><a class="bouton secondaire" href="guides/">Tous les guides</a> <a class="bouton secondaire" href="guides/test-detecteur-ia-25-textes.html">Lire l’étude sur 25 textes</a></p>
-      </section>
-
       <section class="section questions" id="questions" aria-labelledby="titre-questions">
         <div class="section-entete">
           <p class="surtitre">Questions</p>
@@ -369,7 +383,7 @@
       <p class="pied-fin">© <span class="js-marque">Alinéa</span> · Hébergé par GitHub Pages · Lecture des PDF&nbsp;: PDF.js, Mozilla, Apache 2.0</p>
     </div>
   </footer>
-  <script src="assets/config.js?v=20261219r3"></script>
-  <script src="assets/site.js?v=20261219r3"></script>
+  <script src="assets/config.js?v=20261220r1"></script>
+  <script src="assets/site.js?v=20261220r1"></script>
 </body>
 </html>

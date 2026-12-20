@@ -1,11 +1,11 @@
-import { analyserDocument, chargerTexte } from "./lib/analyse.js?v=20261219r3";
-import { classerPages, RECHERCHE_URL_DEFAUT } from "./lib/web.js?v=20261219r3";
-import { EXEMPLE_DOCUMENT, EXEMPLE_SOURCE, EXEMPLE_SOURCE_NOM } from "./lib/exemple.js?v=20261219r3";
-import { decoderTexte, ouvrirFichier } from "./lib/extraction.js?v=20261219r3";
-import { genererRapport } from "./lib/rapport.js?v=20261219r3";
-import { appliquerSuggestion, suggerer } from "./lib/reecriture.js?v=20261219r3";
-import { nb, t, tn } from "./lib/i18n.js?v=20261219r3";
-import { indiceFr, listeSuggestions, niveauIndice, panneauAlt, panneauIa, panneauSim, pctFr, libelleCouleur } from "./lib/vue.js?v=20261219r3";
+import { analyserDocument, chargerTexte } from "./lib/analyse.js?v=20261220r1";
+import { classerPages, RECHERCHE_URL_DEFAUT } from "./lib/web.js?v=20261220r1";
+import { EXEMPLE_DOCUMENT, EXEMPLE_SOURCE, EXEMPLE_SOURCE_NOM } from "./lib/exemple.js?v=20261220r1";
+import { decoderTexte, ouvrirFichier } from "./lib/extraction.js?v=20261220r1";
+import { genererRapport } from "./lib/rapport.js?v=20261220r1";
+import { appliquerSuggestion, suggerer } from "./lib/reecriture.js?v=20261220r1";
+import { nb, t, tn } from "./lib/i18n.js?v=20261220r1";
+import { indiceFr, listeSuggestions, niveauIndice, panneauAlt, panneauIa, panneauSim, pctFr, libelleCouleur } from "./lib/vue.js?v=20261220r1";
 
 const $ = (sel) => document.querySelector(sel);
 const ONGLET_IDS = ["texte", "ia", "sim", "alt", "reecriture", "rapport"];
@@ -176,7 +176,8 @@ function lancerAnalyse() {
 }
 
 function urlRecherche() {
-  return RECHERCHE_URL_DEFAUT;
+  const depuisConfig = String(window.SITE?.rechercheUrl || "").trim();
+  return depuisConfig || RECHERCHE_URL_DEFAUT;
 }
 
 async function rechercheWeb() {
@@ -218,7 +219,7 @@ async function rechercheWeb() {
   } catch (err) {
     const reseau = err?.name === "TypeError" || err?.name === "TimeoutError" || err?.name === "AbortError";
     etatWeb.textContent = reseau
-      ? t("Le service n’a pas répondu. L’analyse locale n’a pas changé. Vérifiez l’adresse, ou le fait que ce service autorise cette page.")
+      ? t("Le service de recherche n’a pas répondu. L’analyse locale n’a pas changé. Vous pouvez continuer sans cette recherche.")
       : `${t("Recherche interrompue. L’analyse locale n’a pas changé.")} ${err.message || ""}`;
     return;
   } finally {
