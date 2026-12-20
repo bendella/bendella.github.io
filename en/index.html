@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <script src="/assets/theme-init.js?v=20261219r3"></script>
+  <script src="/assets/theme-init.js?v=20261220r1"></script>
   <title data-suffix=" — Free AI and plagiarism detector in the browser">Alinéa — Free AI and plagiarism detector in the browser</title>
   <meta name="description" content="Alinéa AI and plagiarism detector: signs of automated writing, similarities and hidden characters. Free, no account, the analysis stays in your browser.">
   <meta name="google-adsense-account" content="ca-pub-7755631380768066">
@@ -31,7 +31,7 @@
   <link rel="apple-touch-icon" href="/assets/apple-touch.png">
   <link rel="preload" href="/assets/fonts/fraunces-600.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/figtree-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/site.css?v=20261219r3">
+  <link rel="stylesheet" href="/assets/site.css?v=20261220r1">
   <link rel="prefetch" href="/en/detecteur/">
   <script type="application/ld+json">
   {
@@ -146,71 +146,94 @@
   </header>
   <main id="contenu" tabindex="-1">
     <div class="cadre">
-      <section class="hero">
+      <section class="hero hero-compact">
         <div class="hero-texte">
           <h1>Free AI and plagiarism detector</h1>
-          <p class="hero-affiche">Four readings of the <em>same</em> text.</p>
-          <p class="lede">Signs of automated writing, similarities with your sources, disguised characters, and rewriting for clarity. The computation stays on your device.</p>
+          <p class="hero-affiche">Read a text, <em>then</em> conclude.</p>
+          <p class="lede">A local tool, and guides for reading a score without treating it as proof.</p>
           <div class="hero-actions">
-            <a class="bouton" href="/en/detecteur/">Open the tool</a>
-            <a class="bouton secondaire" href="#demarche">How the page works</a>
+            <a class="bouton" href="/en/detecteur/">Analyze a text</a>
           </div>
-          <ul class="faits">
-            <li>Built for French and English</li>
-            <li>No account</li>
-            <li>Printable report</li>
-          </ul>
         </div>
-        <div>
-          <div class="hero-visuel">
-            <div class="feuille" aria-hidden="true">
-              <div class="feuille-barre"><span>Paper</span><span>sample</span></div>
-              <div class="ligne"></div>
-              <div class="ligne courte"></div>
-              <div class="ligne marque"></div>
-              <div class="ligne moy"></div>
-              <div class="ligne violet"></div>
-              <div class="ligne"></div>
-              <div class="ligne vague"></div>
-              <div class="ligne courte"></div>
-              <p class="feuille-legende">Highlight, underline, wavy line: three families of marks, to be read together.</p>
-            </div>
-            <div class="pastilles-demo" aria-hidden="true">
-              <div><strong>12&nbsp;%</strong><span>Similarities</span></div>
-              <div><strong>18&nbsp;%</strong><span>AI score</span></div>
-              <div><strong>0&nbsp;%</strong><span>Altered text</span></div>
-            </div>
-          </div>
-          <p class="visuel-note">Illustration, not a result</p>
+      </section>
+
+      <section class="section" id="une" aria-labelledby="titre-une">
+        <div class="section-entete">
+          <p class="surtitre">Featured</p>
+          <h2 id="titre-une">The texts to read first</h2>
         </div>
+        <a class="carte-une carte-une-principale" href="/en/guides/test-detecteur-ia-25-textes.html">
+          <span class="badge">Study</span>
+          <strong>In-house test of the AI detector on 25 texts</strong>
+          <span>Real scores from the local engine. A human note at 40.5%, a legal letter at 0%, and texts too short for a percentage.</span>
+          <span class="lecture">8 min read</span>
+        </a>
+        <div class="cartes-une">
+          <a class="carte-une" href="/guides/score-detection-ia-interpretation.html">
+            <span class="badge">Students</span>
+            <strong>Reading an AI detection score</strong>
+            <span>A percentage is a ratio of flagged passages, not proof.</span>
+            <span class="lecture">6 min read</span>
+          </a>
+          <a class="carte-une" href="/guides/faux-positifs-detection-ia.html">
+            <span class="badge">Teachers</span>
+            <strong>False positives in AI detection</strong>
+            <span>Why a human text can be flagged, and how to check before concluding.</span>
+            <span class="lecture">5 min read</span>
+          </a>
+          <a class="carte-une" href="/guides/etudiant-accuse-ia-a-tort.html">
+            <span class="badge">Students</span>
+            <strong>Wrongly accused of using AI</strong>
+            <span>Version history, drafts, an oral check, and a conversation with the teacher.</span>
+            <span class="lecture">5 min read</span>
+          </a>
+          <a class="carte-une" href="/guides/plagiat-similitude-ia-differences.html">
+            <span class="badge">Plagiarism</span>
+            <strong>Plagiarism, similarity and generated text</strong>
+            <span>Three notions that should not be confused, including cases where a high rate is not plagiarism.</span>
+            <span class="lecture">5 min read</span>
+          </a>
+          <a class="carte-une" href="/guides/guide-enseignants-evaluation-ia.html">
+            <span class="badge">Teachers</span>
+            <strong>Assessing a paper when AI tools exist</strong>
+            <span>A qualitative grid, steps, and a conversation, without relying on a single score.</span>
+            <span class="lecture">5 min read</span>
+          </a>
+          <a class="carte-une" href="/guides/tournures-lourdes-francais.html">
+            <span class="badge">Style</span>
+            <strong>Fifteen heavy turns of phrase in French</strong>
+            <span>Redundancies, roundabout phrases and connectors, with before-and-after examples.</span>
+            <span class="lecture">5 min read</span>
+          </a>
+        </div>
+        <p><a class="bouton secondaire" href="/en/guides/">See all 15 guides</a></p>
       </section>
 
       <section class="section" id="lectures" aria-labelledby="titre-lectures">
         <div class="section-entete">
           <p class="surtitre">The four readings</p>
           <h2 id="titre-lectures">What the page looks at</h2>
-          <p>A thesis, an assignment, an article, a pasted passage. Each reading sheds light on a different aspect. None of them replaces judgment.</p>
         </div>
         <ol class="lectures">
           <li>
             <span class="num">01</span>
             <h3>Automated writing</h3>
-            <p>Style signals: sentences of overly regular length, stock phrases, connectors at the start of sentences. The percentage only counts passages above a threshold, and you can correct the classification by hand. This is not a trained model, and it is not proof.</p>
+            <p>Style clues, not a trained model. The percentage is not proof.</p>
           </li>
           <li>
             <span class="num">02</span>
             <h3>Similarities</h3>
-            <p>The text is compared with the sources you add: a course, a web page, another paper. Quotations in quotation marks are left out of the rate. A web search, if you run it, queries a separate service: a page only counts when the sentence really appears in it.</p>
+            <p>Comparison with the sources you add. Quotations in quotation marks are left out of the rate.</p>
           </li>
           <li>
             <span class="num">03</span>
             <h3>Altered text</h3>
-            <p>Letters from another alphabet that look Latin, invisible characters, unusual spaces, text turned white in a .docx file. These are manipulations of the file, not matters of style.</p>
+            <p>Disguised letters, invisible characters, white text in a .docx.</p>
           </li>
           <li>
             <span class="num">04</span>
             <h3>Rewriting for clarity</h3>
-            <p>Suggestions, one at a time: clichés, abstract phrasing, mechanical rhythm. You stay in control of every change. It is a style aid. If an idea comes from elsewhere, the source still has to be cited.</p>
+            <p>Suggestions one at a time. A source still has to be cited.</p>
           </li>
         </ol>
       </section>
@@ -290,15 +313,6 @@
         </div>
       </section>
 
-      <section class="section" id="guides" aria-labelledby="titre-guides">
-        <div class="section-entete">
-          <p class="surtitre">Guides</p>
-          <h2 id="titre-guides">Read before you conclude</h2>
-          <p>Guides for placing a sign of automated writing, a similarity rate, a hidden character, a citation, or a sentence to clarify. The study of 25 texts publishes the real scores of the local engine.</p>
-        </div>
-        <p><a class="bouton secondaire" href="/en/guides/">All guides</a> <a class="bouton secondaire" href="/en/guides/test-detecteur-ia-25-textes.html">Read the study of 25 texts</a></p>
-      </section>
-
       <section class="section questions" id="questions" aria-labelledby="titre-questions">
         <div class="section-entete">
           <p class="surtitre">Questions</p>
@@ -369,8 +383,8 @@
       <p class="pied-fin">© <span class="js-marque">Alinéa</span> · Hosted by GitHub Pages · PDF reading: PDF.js, Mozilla, Apache 2.0</p>
     </div>
   </footer>
-  <script src="/assets/i18n/en.js?v=20261219r3"></script>
-  <script src="/assets/config.js?v=20261219r3"></script>
-  <script src="/assets/site.js?v=20261219r3"></script>
+  <script src="/assets/i18n/en.js?v=20261220r1"></script>
+  <script src="/assets/config.js?v=20261220r1"></script>
+  <script src="/assets/site.js?v=20261220r1"></script>
 </body>
 </html>

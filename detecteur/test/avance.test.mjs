@@ -28,6 +28,9 @@ test("aucun bloc de modèle de langage dans la page de l’outil", () => {
   assert.match(page, /id="recherche-lancer"/);
   assert.doesNotMatch(page, /recherche-adresse|recherche-url|Adresse du service/);
   assert.match(app, /RECHERCHE_URL_DEFAUT/);
+  const web = readFileSync(new URL("../lib/web.js", import.meta.url), "utf8");
+  assert.match(web, /https:\/\/api\.detecteuriaplagiat\.com\/api\/recherche/);
+  assert.doesNotMatch(web, /bendella|vercel\.app/);
 });
 
 test("les fichiers publiés ne citent ni OpenRouter ni gpt-4o-mini", () => {

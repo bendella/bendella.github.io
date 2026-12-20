@@ -18,24 +18,25 @@ function fichiers(dir, acc = []) {
     if (nom === ".git" || nom === "node_modules") continue;
     const chemin = join(dir, nom);
     if (statSync(chemin).isDirectory()) fichiers(chemin, acc);
-    else if (/\.(html|xml|js|json|md)$/.test(nom)) acc.push(chemin);
+    else if (/\.(html|xml|js|css|json|md)$/.test(nom)) acc.push(chemin);
   }
   return acc;
 }
 
 test("ni le nom ni la ville de l'éditeur dans les pages publiées", () => {
   const racine = new URL(".", RACINE).pathname;
-  const ignores = ["/traductions/", "/outils/", "/.git/", "/api/", "/detecteur/test/", "/README.md"];
+  const ignores = ["/traductions/", "/outils/", "/.git/", "/api/", "/detecteur/test/", "/README.md", "/package.json"];
   for (const fichier of fichiers(racine)) {
     if (ignores.some((p) => fichier.includes(p) || fichier.endsWith("/README.md"))) continue;
     const texte = readFileSync(fichier, "utf8");
     assert.doesNotMatch(texte, /Abdeljalil|Oujda/, fichier);
     const sansCompte = texte
       .replaceAll("bendella2004@gmail.com", "")
-      .replaceAll("bendella2004", "")
-      .replaceAll("bendella.github.io", "")
-      .replaceAll("bendella-github-io", "");
-    assert.doesNotMatch(sansCompte, /Bendella/i, fichier);
+      .replaceAll("bendella2004", "");
+    assert.doesNotMatch(sansCompte, /bendella/i, fichier);
+    if (/\.(html|js|css|xml)$/.test(fichier)) {
+      assert.doesNotMatch(texte, /bendella-github-io\.vercel\.app/, fichier);
+    }
   }
 });
 

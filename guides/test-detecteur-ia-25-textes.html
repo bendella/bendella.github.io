@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <script src="../assets/theme-init.js?v=20261219r3"></script>
+  <script src="../assets/theme-init.js?v=20261220r1"></script>
   <title data-suffix=" — Test maison du détecteur d’IA sur 25 textes">Alinéa — Test maison du détecteur d’IA sur 25 textes</title>
   <meta name="description" content="Vingt-cinq textes français passés dans le moteur local d’Alinéa. Scores réels, textes trop courts, faux positif et limites de l’indice de style.">
   <meta name="google-adsense-account" content="ca-pub-7755631380768066">
@@ -25,7 +25,7 @@
   <meta name="theme-color" content="#141210" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon.ico" sizes="any">
-  <link rel="stylesheet" href="../assets/site.css?v=20261219r3">
+  <link rel="stylesheet" href="../assets/site.css?v=20261220r1">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -46,6 +46,39 @@
       "name": "Alinéa",
       "url": "https://detecteuriaplagiat.com/"
     }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Ces 25 textes suffisent-ils à valider le détecteur ?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Non. C’est un test maison, sur des textes écrits pour l’étude. Il montre comment le moteur se comporte sur ces 25 textes. Il ne mesure pas un taux d’erreur sur des copies réelles." }
+      },
+      {
+        "@type": "Question",
+        "name": "Pourquoi certains textes n’ont-ils pas de pourcentage ?",
+        "acceptedAnswer": { "@type": "Answer", "text": "En dessous de 50 mots, l’indice n’est pas calculé. Avec moins de trois passages, la page montre un indice moyen, sans pourcentage. C’est le cas de H3, H5, X3, X4, X5 et X8. X7, avec 12 mots, n’a aucun indice." }
+      },
+      {
+        "@type": "Question",
+        "name": "Un texte humain peut-il dépasser 0 % ?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Oui. Dans cette série, la note X6, écrite comme un texte humain avec quelques formules toutes faites, obtient 40,5 %. Un passage sur trois est signalé." }
+      },
+      {
+        "@type": "Question",
+        "name": "Le français juridique a-t-il été signalé ici ?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Non. La lettre juridique X2 obtient 0 %, et le courrier administratif H5 n’a pas de pourcentage. Cette série ne montre pas de faux positif sur ces deux textes." }
+      },
+      {
+        "@type": "Question",
+        "name": "Peut-on refaire le calcul ?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Oui. Le moteur est déterministe. Les mêmes textes, sans source ajoutée, redonnent les mêmes scores. Le détail des seuils est expliqué dans le guide sur la vérification d’un texte." }
+      }
+    ]
   }
   </script>
   <!--langues-tete-->
@@ -220,7 +253,7 @@
       <p class="pied-fin">© <span class="js-marque">Alinéa</span> · Hébergé par GitHub Pages</p>
     </div>
   </footer>
-  <script src="../assets/config.js?v=20261219r3"></script>
-  <script src="../assets/site.js?v=20261219r3"></script>
+  <script src="../assets/config.js?v=20261220r1"></script>
+  <script src="../assets/site.js?v=20261220r1"></script>
 </body>
 </html>

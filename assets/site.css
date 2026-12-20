@@ -273,6 +273,32 @@ textarea, input[type="text"], input[type="password"], input[type="url"], input[t
 textarea { min-height: 180px; resize: vertical; }
 input[type="checkbox"] { width: 1.1rem; height: 1.1rem; margin-top: 0.2rem; accent-color: var(--accent); }
 
+.hero-compact { grid-template-columns: 1fr; padding-top: 28px; padding-bottom: 8px; }
+.hero-compact .hero-affiche { font-size: clamp(2.1rem, 4.6vw, 3.4rem); }
+.cartes-une { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 14px 0; }
+.carte-une {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 16px;
+  border: 1px solid var(--filet);
+  border-radius: 12px;
+  text-decoration: none;
+  color: inherit;
+  background: var(--carte);
+}
+.carte-une strong { font-family: var(--serif); font-size: 1.15rem; font-weight: 600; }
+.carte-une span { color: var(--encre-douce); }
+.carte-une .badge {
+  align-self: flex-start;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.carte-une .lecture { font-size: 0.85rem; }
+.carte-une-principale { margin-top: 8px; }
+.carte-une-principale strong { font-size: 1.45rem; }
 .hero {
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(260px, 0.85fr);
@@ -660,7 +686,7 @@ section[id], .question { scroll-margin-top: 84px; }
 }
 
 @media (max-width: 900px) {
-  .hero, .lectures, .etapes, .limites, .prive-grille, .pied-grille { grid-template-columns: 1fr; }
+  .hero, .lectures, .etapes, .limites, .prive-grille, .pied-grille, .cartes-une { grid-template-columns: 1fr; }
   .lectures li:nth-child(odd),
   .lectures li:nth-child(even) {
     border-inline-end: 0;

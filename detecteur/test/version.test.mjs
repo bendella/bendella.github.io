@@ -93,5 +93,5 @@ test("scripts et modules du site partagent une seule version de cache", () => {
     versions.add(m[1]);
   }
   assert.equal(versions.size, 1);
-  assert.equal([...versions][0], "20261219r3");
+  assert.equal([...versions][0], "20261220r1");
 });

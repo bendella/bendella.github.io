@@ -33,6 +33,8 @@ window.SITE = {
   // déposée. Vide, aucune mention n’est affichée (ne rien annoncer de faux).
   cndp: "",
   url: "https://detecteuriaplagiat.com",
+  // Recherche web facultative. L’analyse locale n’appelle pas cette adresse.
+  rechercheUrl: "https://api.detecteuriaplagiat.com/api/recherche",
   publicite: {
     adsense: {
       client: "ca-pub-7755631380768066",

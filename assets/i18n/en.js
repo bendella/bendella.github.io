@@ -248,5 +248,6 @@ window.TRADUCTIONS = {
  "L’outil n’a pas démarré dans ce navigateur. Rechargez la page ; si rien ne change, mettez le navigateur à jour ou essayez Chrome ou Firefox.": "The tool did not start in this browser. Reload the page; if nothing changes, update the browser or try Chrome or Firefox.",
  "le module principal ne s’est pas exécuté": "the main module did not run",
  "En savoir plus": "Learn more",
- "Information sur les cookies": "Cookie information"
+ "Information sur les cookies": "Cookie information",
+ "Le service de recherche n’a pas répondu. L’analyse locale n’a pas changé. Vous pouvez continuer sans cette recherche.": "The search service did not answer. The local analysis has not changed. You can continue without this search."
 };
